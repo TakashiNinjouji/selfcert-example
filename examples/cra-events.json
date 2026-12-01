@@ -1,0 +1,4 @@
+[
+  {"id":"SYNTHETIC-001","kind":"actively-exploited","awareAt":"2026-12-01T00:00:00Z","fixAvailableAt":"2026-12-03T00:00:00Z"},
+  {"id":"SYNTHETIC-002","kind":"severe-incident","awareAt":"2026-12-01T00:00:00Z","notifiedAt":"2026-12-02T00:00:00Z"}
+]

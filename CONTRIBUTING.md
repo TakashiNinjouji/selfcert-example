@@ -1,0 +1,4 @@
+# Contributing
+Read POLICY.md and SECURITY.md. Submit changes by pull request with tests, REUSE annotations and dependency impact. Confirm rights to contribute under Apache-2.0. Do not submit confidential material. Maintain upstream attribution. Prefer contributing fixes and improvements upstream rather than maintaining private forks; follow the upstream project's contribution rules, licensing and review process. Record upstream PR links or rationale if upstream contribution is not feasible. Maintainer reviews license obligations and security implications before merge. Participants assigned program duties record policy awareness and competence in compliance records.
+
+All contributions require a Developer Certificate of Origin (DCO) 1.1 sign-off (`git commit -s`). See https://developercertificate.org/. No CLA is required. CI enforcement is a remaining acceptance criterion.

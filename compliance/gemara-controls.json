@@ -1,0 +1,132 @@
+{
+  "metadata": {
+    "id": "SELFCERT",
+    "type": "ControlCatalog",
+    "gemara-version": "1.6.0",
+    "description": "Project technical controls; not the complete ISO checklists",
+    "author": {
+      "id": "selfcert-example",
+      "name": "selfcert-example contributors",
+      "type": "Human"
+    },
+    "applicability-groups": [
+      {
+        "id": "project",
+        "title": "Project",
+        "description": "Source distribution and CI checks"
+      }
+    ]
+  },
+  "title": "selfcert-example technical controls",
+  "groups": [
+    {
+      "id": "project",
+      "title": "Project",
+      "description": "Source distribution and CI checks"
+    }
+  ],
+  "controls": [
+    {
+      "id": "REUSE",
+      "title": "Project file attribution",
+      "objective": "Project file attribution",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "REUSE-01",
+          "text": "The project MUST pass the project file attribution check.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    },
+    {
+      "id": "BUILD",
+      "title": "Locked Rust build and tests",
+      "objective": "Locked Rust build and tests",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "BUILD-01",
+          "text": "The project MUST pass the locked rust build and tests check.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    },
+    {
+      "id": "SBOM",
+      "title": "SPDX 3 model validation",
+      "objective": "SPDX 3 model validation",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "SBOM-01",
+          "text": "The project MUST pass the spdx 3 model validation check.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    },
+    {
+      "id": "LICENSE",
+      "title": "Dependency license gate",
+      "objective": "Dependency license gate",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "LICENSE-01",
+          "text": "The project MUST pass the dependency license gate check.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    },
+    {
+      "id": "AUDIT",
+      "title": "Known vulnerability scan",
+      "objective": "Known vulnerability scan",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "AUDIT-01",
+          "text": "The project MUST pass the known vulnerability scan check.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    },
+    {
+      "id": "BINARY",
+      "title": "GNU binary build and inventory",
+      "objective": "Collect target-specific binary evidence and validate build SBOM",
+      "group": "project",
+      "state": "Active",
+      "assessment-requirements": [
+        {
+          "id": "BINARY-01",
+          "text": "The GNU binary MUST build, execute, and have a validated build SBOM and distribution inventory.",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ]
+    }
+  ]
+}

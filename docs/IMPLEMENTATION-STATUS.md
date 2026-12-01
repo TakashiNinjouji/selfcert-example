@@ -1,0 +1,36 @@
+# Alpha implementation status — 2026-12-01
+
+This snapshot is incomplete and deliberately fail-closed. No declaration, publication or actual conformance is claimed. The agreed scope is source and x86-64 GNU binary, single maintainer, automatic declaration with separate manual publication approval. F01–F06 are recorded as first-party assertions only; all per-item reviews remain pending. The crate allowlist is provisional (Apache-2.0, MIT), not a comprehensive compatibility determination. Native/static and dynamic dependency review remains mandatory.
+
+| ID | Acceptance criterion | Status |
+|---|---|---|
+| A14 | 69 substantive deterministic rules | Existing review-record checker only; incomplete |
+| A15 | Gemara effective requirements | Pending |
+| A16 | GitHub API evidence | Pending |
+| A17 | OPA evaluation | Pending; Python provisional gate |
+| A18 | License obligations as code | Existing inventory/review gate; partial |
+| A19 | Evidence expiry/invalidation | Existing digest/age checks; partial |
+| A20 | Enforcement records | Blocker report only; partial |
+| A21 | Exception issues | Pending |
+| A22 | Release | Superseded: manual publication approval; candidate path blocked |
+| A23 | Signed continuous status | Pending |
+| A24 | Declaration delegation | Intent recorded; authentication pending |
+| A25 | Declaration lifecycle | Pending |
+| A26 | External replay | Partial local checks |
+| A27 | End-to-end cases | Offline fixtures only |
+| A28 | Telco 1.2 draft | UNKNOWN; full mapping and validator pending |
+| A29 | CISA 2026 | UNKNOWN; full mapping and validator pending |
+| A30 | BSI 2.1.0 | UNKNOWN; full mapping and validator pending |
+| A31 | Separate source/binary guideline evaluation | Report structure only |
+| A32 | SHA-256 and SHA-512 | Binary generation and local checking implemented; real build pending |
+| A33 | Delivery scope and dependency consistency | Partial local checks; static completeness unresolved |
+| A34 | SBOM signature | Existing candidate attestation workflow only; untested |
+| A35 | Gemara quality integration | Pending |
+| A36 | SBOM quality gate | Python fail-closed placeholder; OPA pending |
+| A37 | External guideline replay | Pending |
+
+CRA-inspired policy: six-hour monitoring schedule, severity-specific triage/remediation targets, Article 14 deadline calculator (24h/72h/14d or one calendar month). The calculator accepts simulated events only; no actual reports. Monitoring published release and real vulnerability tracking remain pending. Reference: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+
+External validation targets: https://github.com/OpenChain-Project/Telco-WG/blob/main/OpenChain-Telco-SBOM-Guide_1.2_DRAFT_EN.md ; https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom ; https://github.com/spdx/ntia-conformance-checker . Pin revisions before claiming conformance. The local checks do not substitute for these profiles.
+
+Local authoring environment lacks Cargo, CUE and OPA. Official schemas and GitHub CI execution remain unverified. No repository push or release performed.

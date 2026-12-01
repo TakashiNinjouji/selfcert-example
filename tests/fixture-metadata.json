@@ -1,0 +1,43 @@
+{
+  "packages": [
+    {
+      "id": "demo-root",
+      "name": "selfcert-example",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "demo-dependency",
+      "name": "fictional-helper",
+      "version": "0.0.1",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "id": "demo-transitive",
+      "name": "fictional-transitive",
+      "version": "0.0.1",
+      "license": "MIT"
+    }
+  ],
+  "resolve": {
+    "root": "demo-root",
+    "nodes": [
+      {
+        "id": "demo-root",
+        "dependencies": [
+          "demo-dependency"
+        ]
+      },
+      {
+        "id": "demo-dependency",
+        "dependencies": [
+          "demo-transitive"
+        ]
+      },
+      {
+        "id": "demo-transitive",
+        "dependencies": []
+      }
+    ]
+  }
+}

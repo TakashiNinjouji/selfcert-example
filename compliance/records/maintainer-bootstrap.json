@@ -1,0 +1,40 @@
+{
+  "subject": "selfcert-example",
+  "reviewer": "TakashiNinjouji",
+  "name": "Takashi Ninjouji",
+  "reviewedAt": "2026-12-01",
+  "validUntil": "2027-12-01",
+  "source": "Maintainer responses in design consultation; first-party assertions, not independently authenticated",
+  "facts": {
+    "F01": {
+      "answer": "confirmed",
+      "statement": "Accepts responsibility for license and security management"
+    },
+    "F02": {
+      "answer": "confirmed",
+      "statement": "Can secure time, tools and funding"
+    },
+    "F03": {
+      "answer": "confirmed",
+      "statement": "Self-assesses competence based on training and experience"
+    },
+    "F04": {
+      "answer": "confirmed",
+      "statement": "Understands policy, objectives, roles and consequences"
+    },
+    "F05": {
+      "answer": "confirmed",
+      "statement": "Can access legal expertise via local bar association"
+    },
+    "F06": {
+      "answer": "confirmed",
+      "statement": "Can perform security assessment or obtain expert assistance"
+    }
+  },
+  "trainingEvidence": "compliance/TRAINING.md",
+  "invalidateOn": [
+    "maintainer change",
+    "material policy or scope change",
+    "competency change"
+  ]
+}

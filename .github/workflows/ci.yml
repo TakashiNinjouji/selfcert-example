@@ -1,0 +1,129 @@
+name: Self-certification evidence PoC
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      package_candidate:
+        description: Build reviewed binary distribution candidate (public Actions artifact)
+        type: boolean
+        default: false
+      draft_release:
+        description: Sign reviewed candidate and create an unpublished draft prerelease
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install tools
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          python -m pip install 'reuse==5.1.1' 'pyshacl==0.30.1' 'rdflib==7.1.4'
+          cargo install cargo-deny --locked
+          cargo install cargo-audit --locked
+          cargo install cargo-auditable --version 0.7.7 --locked
+          cargo install rust-audit-info --version 0.5.4 --locked
+          rustup target add x86_64-unknown-linux-gnu
+          mkdir -p .cache output
+          curl -fsSL https://spdx.org/rdf/3.0.1/spdx-context.jsonld -o .cache/context.jsonld
+          curl -fsSL https://spdx.org/rdf/3.0.1/spdx-model.ttl -o .cache/model.ttl
+      - name: Evaluate technical controls
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/run_checks.py
+          python scripts/assess_checklist.py
+          python scripts/sbom_quality.py
+          python scripts/decision.py > output/decision.json
+          python scripts/cra.py examples/cra-events.json 2026-12-04T00:00:00Z > output/cra-simulation.json
+      - name: Validate Gemara documents against pinned schema
+        run: |
+          go install cuelang.org/go/cmd/cue@v0.14.2
+          git clone --depth 1 --branch v1.6.0 https://github.com/gemaraproj/gemara .cache/gemara
+          cd .cache/gemara
+          "$(go env GOPATH)/bin/cue" vet -c -d '#ControlCatalog' . ../../compliance/gemara-controls.json
+          "$(go env GOPATH)/bin/cue" vet -c -d '#EvaluationLog' . ../../output/gemara-evaluation.json
+          "$(go env GOPATH)/bin/cue" vet -c -d '#ControlCatalog' . ../../compliance/gemara-checklist-controls.json
+          "$(go env GOPATH)/bin/cue" vet -c -d '#EvaluationLog' . ../../output/gemara-checklist-evaluation.json
+      - name: Package reviewed candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && github.ref == 'refs/heads/main'
+        run: |
+          test "$(jq -r .releaseStatus output/decision.json)" = READY
+          python scripts/distribution.py package
+      - name: Bind evidence
+        if: always()
+        run: |
+          mkdir -p output
+          cp -r compliance output/program-records
+          cp POLICY.md CONTRIBUTING.md SECURITY.md deny.toml output/
+          python scripts/manifest.py create
+          python scripts/manifest.py verify
+          echo 'Self-certification: NOT DECLARED (implementation gates incomplete)' >> "$GITHUB_STEP_SUMMARY"
+          if test -f output/readiness.json; then jq -r '"Technical result: " + .technicalResult + " / Pending checklist items: " + (.pending|tostring)' output/readiness.json >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Verify distribution candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && github.ref == 'refs/heads/main'
+        run: python scripts/verify_release.py output
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: compliance-evidence
+          path: output/
+      - name: Enforce technical checks
+        run: test "$(jq -r .technicalResult output/readiness.json)" = Passed
+
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && inputs.draft_release && github.ref == 'refs/heads/main' && github.repository == 'TakashiNinjouji/selfcert-example'
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    environment: release-review
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: compliance-evidence
+          path: output
+      - name: Verify reviewed candidate
+        run: |
+          python scripts/verify_release.py output > verification-report.json
+          test "$(jq -r .commit output/binary-info.json)" = "$GITHUB_SHA"
+          test "$(cat VERSION)" = 0.1.0-alpha.1
+          test "$(jq -r .technicalResult output/readiness.json)" = Passed
+          jq -n --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{commit:$commit,runId:$run,kind:"reviewed-distribution-candidate",conformance:"NOT_DECLARED"}' > predicate.json
+      - name: Attest evidence manifest
+        id: evidence_attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: output/manifest.json
+          predicate-type: https://github.com/TakashiNinjouji/selfcert-example/predicates/distribution-candidate/v1
+          predicate-path: predicate.json
+      - name: Attest archive with build SBOM
+        id: sbom_attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: output/selfcert-example-linux-x86_64-gnu.tar.gz
+          predicate-type: https://spdx.dev/Document/v3
+          predicate-path: output/sbom-binary.spdx.json
+      - name: Verify signatures and prepare unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh attestation verify output/manifest.json --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" --predicate-type https://github.com/TakashiNinjouji/selfcert-example/predicates/distribution-candidate/v1 --bundle '${{ steps.evidence_attestation.outputs.bundle-path }}'
+          gh attestation verify output/selfcert-example-linux-x86_64-gnu.tar.gz --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" --predicate-type https://spdx.dev/Document/v3 --bundle '${{ steps.sbom_attestation.outputs.bundle-path }}'
+          cp '${{ steps.evidence_attestation.outputs.bundle-path }}' evidence-attestation.jsonl
+          cp '${{ steps.sbom_attestation.outputs.bundle-path }}' sbom-attestation.jsonl
+          tar -czf selfcert-compliance-evidence.tar.gz -C output .
+          gh release create v0.1.0-alpha.1 --target "$GITHUB_SHA" --draft --prerelease --title 'v0.1.0-alpha.1 — development candidate' --notes 'Unpublished candidate. NOT_DECLARED. Full Alpha completion criteria remain outstanding. Do not publish as a completed PoC.' output/selfcert-example-linux-x86_64-gnu.tar.gz output/sbom-source.spdx.json output/sbom-binary.spdx.json output/manifest.json selfcert-compliance-evidence.tar.gz evidence-attestation.jsonl sbom-attestation.jsonl verification-report.json

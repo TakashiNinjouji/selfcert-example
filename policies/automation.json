@@ -1,0 +1,16 @@
+{
+  "repository": "TakashiNinjouji/selfcert-example",
+  "target": "x86_64-unknown-linux-gnu",
+  "reviewMonths": 12,
+  "retentionYears": 3,
+  "support": "latest-release-only",
+  "contribution": "DCO-1.1",
+  "declarationMode": "automatic",
+  "releaseApproval": "required",
+  "monitorIntervalHours": 6,
+  "triageHours": {"actively-exploited":24,"critical":24,"high":72,"medium":168,"low":336,"unknown":72},
+  "remediationDays": {"critical":7,"high":30,"medium":90,"low":180},
+  "craReporting": "simulation-only",
+  "approvedCrateLicenses": ["Apache-2.0","MIT"],
+  "requiredQualityProfiles": ["SPDX-3.0.1","Telco-1.2-draft","CISA-2026","BSI-2.1.0"]
+}
