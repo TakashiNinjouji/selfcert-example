@@ -14,10 +14,19 @@ def export(m):
         if k in seen: continue
         seen.add(k); todo.extend(nodes[k]['dependencies'])
     base='https://github.com/TakashiNinjouji/selfcert-example/spdx/selfcert-example/'+hashlib.sha256(json.dumps(sorted(seen)).encode()).hexdigest()+'/'
-    ci='_:creationinfo'; g=[{'type':'CreationInfo','@id':ci,'specVersion':'3.0.1','created':datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z'),'createdBy':[base+'tool']}]
+    ci = '_:creationinfo'
+    creator_id = base + 'creator'
+    g = [{
+        'type': 'CreationInfo',
+        '@id': ci,
+        'specVersion': '3.0.1',
+        'created': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z'),
+        'createdBy': [creator_id],
+    }]
     def add(t,i,**kw):
         g.append({'type':t,'spdxId':i,'creationInfo':ci,**kw}); return i
     add('Tool',base+'tool',name='cargo-metadata-poc-exporter')
+    add('Organization', creator_id, name='selfcert-example contributors')
     ids={k:base+'package/'+hashlib.sha256(k.encode()).hexdigest() for k in seen}
     def rel(a,b,t):
         add('Relationship',base+'relationship/'+hashlib.sha256((a+' '+t+' '+b).encode()).hexdigest(),**{'from':a,'to':[b],'relationshipType':t})
@@ -25,7 +34,11 @@ def export(m):
         p=pkgs[k]; kw={'name':p['name'],'software_packageVersion':p['version']}
         add('software_Package',ids[k],**kw)
         if p.get('license'):
-            lid=add('simpleLicensing_LicenseExpression',ids[k]+'/declared-license',licenseExpression=p['license'])
+            lid = add(
+                'simplelicensing_LicenseExpression',
+                ids[k] + '/declared-license',
+                simplelicensing_licenseExpression=p['license'],
+            )
             rel(ids[k],lid,'hasDeclaredLicense')
         for dep in sorted(set(nodes[k]['dependencies'])): rel(ids[k],ids[dep],'dependsOn')
     members=[e['spdxId'] for e in g if 'spdxId' in e]

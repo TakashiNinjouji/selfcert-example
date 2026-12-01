@@ -1,0 +1,19 @@
+# Python 3.12 development environment, including transitive dependencies.
+attrs==26.1.0
+binaryornot==0.6.0
+boolean.py==5.0
+click==8.5.1
+html5rdf==1.2.1
+Jinja2==3.1.6
+license-expression==30.4.4
+MarkupSafe==3.0.4
+owlrl==7.1.4
+packaging==26.4
+prettytable==3.19.0
+pyparsing==3.3.3
+pyshacl==0.30.1
+python-debian==1.1.1
+rdflib==7.1.4
+reuse==5.1.1
+tomlkit==0.15.3
+wcwidth==0.9.5

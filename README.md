@@ -5,7 +5,26 @@ A personal open source proof of concept by Takashi Ninjouji demonstrating eviden
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
 ## Run
-Install stable Rust and Git. Run `cargo generate-lockfile`, review and commit Cargo.lock before pushing. `cargo run --locked` prints a JSON Hello World using serde_json. Enable GitHub Issues and private vulnerability reporting. GitHub Actions runs REUSE, build/test, SPDX 3.0.1 JSON-LD generation and SHACL validation, cargo-deny, cargo-audit, and Gemara CUE schema validation. Download compliance-evidence from the Actions run. The technical checks do not establish overall program conformance.
+On x86-64 Linux, install rustup, Python 3.12.14, Go 1.26.11, Git, curl,
+binutils, a C toolchain and jq. CI uses Ubuntu 24.04. Run from the repository root:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+bash scripts/bootstrap-ci.sh
+python -m unittest discover -s tests -v
+python scripts/run_checks.py
+python scripts/assess_checklist.py
+jq -e '.technicalResult == "Passed"' output/readiness.json
+```
+
+The bootstrap uses `rust-toolchain.toml`, `Cargo.lock` and
+`requirements-dev.txt`. Update pins in a reviewed change and rerun CI.
+RustSec advisory data is refreshed at evaluation time. GitHub Actions also
+validates the Gemara catalogs and evaluation logs. Download
+`compliance-evidence` on success or `ci-diagnostics` when a failed step produced
+diagnostics. Enable GitHub Issues and private vulnerability reporting. Program
+conformance requires the applicable operational evidence and maintainer review.
 
 ## Program
 Read [POLICY.md](POLICY.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [training records](compliance/TRAINING.md), [threat review](compliance/THREATS.md), [official references](compliance/SOURCES.md) and [declaration status](compliance/DECLARATION.md). The checklist JSON uses ordinal positions in the two 2025-08-18 checklists, not ISO clause numbers. All manual items start pending; technical evidence is mapped separately. Review each item against the official text and append dated evidence and maintainer decisions. Record actual awareness, resources, competence, inquiries, vulnerability actions and release obligations. Do not publish a real declaration until all requirements are met. Scope includes source and x86-64 GNU binary distribution. CI artifacts expire: archive approved records separately.

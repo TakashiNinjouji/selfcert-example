@@ -20,39 +20,42 @@ jobs:
   evaluate:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.11'
+          cache: false
       - name: Install tools
+        shell: bash
         run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
-          python -m pip install 'reuse==5.1.1' 'pyshacl==0.30.1' 'rdflib==7.1.4'
-          cargo install cargo-deny --locked
-          cargo install cargo-audit --locked
-          cargo install cargo-auditable --version 0.7.7 --locked
-          cargo install rust-audit-info --version 0.5.4 --locked
-          rustup target add x86_64-unknown-linux-gnu
           mkdir -p .cache output
-          curl -fsSL https://spdx.org/rdf/3.0.1/spdx-context.jsonld -o .cache/context.jsonld
-          curl -fsSL https://spdx.org/rdf/3.0.1/spdx-model.ttl -o .cache/model.ttl
+          bash scripts/bootstrap-ci.sh 2>&1 | tee output/bootstrap.log
       - name: Evaluate technical controls
+        shell: bash
         run: |
-          python -m unittest discover -s tests -v
+          python -m unittest discover -s tests -v 2>&1 | tee output/python-tests.log
           python scripts/run_checks.py
           python scripts/assess_checklist.py
           python scripts/sbom_quality.py
           python scripts/decision.py > output/decision.json
           python scripts/cra.py examples/cra-events.json 2026-12-04T00:00:00Z > output/cra-simulation.json
       - name: Validate Gemara documents against pinned schema
+        shell: bash
         run: |
-          go install cuelang.org/go/cmd/cue@v0.14.2
-          git clone --depth 1 --branch v1.6.0 https://github.com/gemaraproj/gemara .cache/gemara
-          cd .cache/gemara
-          "$(go env GOPATH)/bin/cue" vet -c -d '#ControlCatalog' . ../../compliance/gemara-controls.json
-          "$(go env GOPATH)/bin/cue" vet -c -d '#EvaluationLog' . ../../output/gemara-evaluation.json
-          "$(go env GOPATH)/bin/cue" vet -c -d '#ControlCatalog' . ../../compliance/gemara-checklist-controls.json
-          "$(go env GOPATH)/bin/cue" vet -c -d '#EvaluationLog' . ../../output/gemara-checklist-evaluation.json
+          (
+            cd .cache/gemara
+            ../bin/cue vet -c -d '#ControlCatalog' . ../../compliance/gemara-controls.json
+            ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-evaluation.json
+            ../bin/cue vet -c -d '#ControlCatalog' . ../../compliance/gemara-checklist-controls.json
+            ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-checklist-evaluation.json
+          ) 2>&1 | tee output/gemara.log
+      - name: Enforce technical checks
+        run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
       - name: Package reviewed candidate
         if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && github.ref == 'refs/heads/main'
         run: |
@@ -71,13 +74,21 @@ jobs:
       - name: Verify distribution candidate
         if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && github.ref == 'refs/heads/main'
         run: python scripts/verify_release.py output
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
           name: compliance-evidence
           path: output/
-      - name: Enforce technical checks
-        run: test "$(jq -r .technicalResult output/readiness.json)" = Passed
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-diagnostics
+          path: |
+            output/*.log
+            output/technical-results.json
+            output/gemara-evaluation.json
+          if-no-files-found: ignore
 
   draft:
     if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && inputs.draft_release && github.ref == 'refs/heads/main' && github.repository == 'TakashiNinjouji/selfcert-example'
@@ -89,10 +100,10 @@ jobs:
       attestations: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: compliance-evidence
           path: output
@@ -105,14 +116,14 @@ jobs:
           jq -n --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{commit:$commit,runId:$run,kind:"reviewed-distribution-candidate",conformance:"NOT_DECLARED"}' > predicate.json
       - name: Attest evidence manifest
         id: evidence_attestation
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: output/manifest.json
           predicate-type: https://github.com/TakashiNinjouji/selfcert-example/predicates/distribution-candidate/v1
           predicate-path: predicate.json
       - name: Attest archive with build SBOM
         id: sbom_attestation
-        uses: actions/attest@v4
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: output/selfcert-example-linux-x86_64-gnu.tar.gz
           predicate-type: https://spdx.dev/Document/v3
