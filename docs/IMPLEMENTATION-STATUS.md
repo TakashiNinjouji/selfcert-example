@@ -22,8 +22,8 @@ This snapshot is incomplete and deliberately fail-closed. No declaration, public
 | A29 | CISA 2026 | UNKNOWN; full mapping and validator pending |
 | A30 | BSI 2.1.0 | UNKNOWN; full mapping and validator pending |
 | A31 | Separate source/binary guideline evaluation | Report structure only |
-| A32 | SHA-256 and SHA-512 | Both digests generated for the locally built GNU executable; reviewed distribution archive pending |
-| A33 | Delivery scope and dependency consistency | Partial local checks; static completeness unresolved |
+| A32 | SHA-256 and SHA-512 | Both executable digests generated and verified; candidate verifier tested with synthetic archives |
+| A33 | Delivery scope and dependency consistency | Cargo package identities and edges, embedded observations, and external ELF links checked; static completeness unresolved |
 | A34 | SBOM signature | Existing candidate attestation workflow only; untested |
 | A35 | Gemara quality integration | Pending |
 | A36 | SBOM quality gate | Python fail-closed placeholder; OPA pending |
@@ -45,8 +45,9 @@ and license expression fields.
 failed in Gemara validation and skipped the existing evidence upload.
 Locally, CUE 0.14.2 rejected the v0.15.1 language version used by Gemara v1.6.0.
 The updated workflow pins CUE 0.15.1 and uploads diagnostic logs separately
-on failure. Confirm execution and artifact retention on a GitHub run of the
-updated workflow.
+on failure. [Main run 46753670909](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
+passed after M1 merged and uploaded the compliance evidence. The failure
+diagnostics step was skipped in that successful run.
 
 Local verification on x86-64 Linux with Rust 1.100.1, Python 3.12.14 and Go
 1.26.11 passed the locked target build, executable smoke test, 15 Python
@@ -56,6 +57,23 @@ both Gemara catalogs and evaluation logs passed CUE validation, and the
 evidence manifest verified. The program checklist still has 69 pending
 items and the policy decision remains blocked.
 
-M1 exit evidence requires a run of the updated workflow on GitHub. After M1,
-begin M2 by reconciling the locked Cargo and ELF inventories with actual
-third-party license texts and native and toolchain distribution obligations.
+## M2 build and SBOM evidence
+
+The source SBOM covers the lock-resolved Cargo graph. The build SBOM retains
+target-resolved context and identifies observations from the executable's
+embedded Cargo inventory. Checks compare package identities and edges, match
+the resolution to Cargo.lock, and compare the executable's ELF and embedded
+observations to the recorded evidence. The executable is the distribution
+artifact. Its direct ELF dependencies are external links with unknown
+installed versions. The Rust compiler identity is recorded alongside the
+standard library toolchain input.
+
+Local x86-64 GNU validation passed the six technical checks, both official
+SPDX 3.0.1 SHACL validations, and both SBOM consistency checks. The Python
+suite exercises missing Cargo packages and edges, changed external link scope
+and executable tampering, including a mismatched SHA-512 in a synthetic
+candidate archive.
+
+Native/static linker input completeness and actual third-party distribution
+obligations remain open. A reviewed distribution archive requires the
+maintainer's real component review; candidate verification used fixtures.

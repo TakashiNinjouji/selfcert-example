@@ -11,9 +11,11 @@
 
 - `selfcert-example-linux-x86_64-gnu.tar.gz`
 - `sbom-source.spdx.json` (source dependency graph)
-- `sbom-binary.spdx.json` (build SBOM with binary file SHA-256 and observed ELF dependencies)
+- `sbom-binary.spdx.json` (build SBOM with executable SHA-256 and SHA-512, embedded Cargo observations, and external ELF links)
 - `manifest.json`, `selfcert-compliance-evidence.tar.gz`
 - `evidence-attestation.jsonl`, `sbom-attestation.jsonl`, `verification-report.json`
 - Future completed Alpha assets: CDXA, SPDX 3.1, gap report, standard-specific conformance results, complete provenance, signed declaration only if actually approved.
 
-The source SBOM may include build/dev dependencies. The build SBOM retains target-resolved context and flags embedded runtime observations; it is not an exhaustive static-link or deployed inventory. The GNU executable is linked against external system libraries not shipped by this project. ABI and supported OS must be documented from actual build results. All third-party obligations still require review. Tool versions/actions and model contents should be pinned by digest before final Alpha. This snapshot has not run on GitHub.
+The source SBOM may include build and dev dependencies. The build SBOM distinguishes target-resolved context from embedded build and runtime observations. The executable is the distribution artifact, and its direct ELF links describe external system libraries. The embedded inventory can overreport linked Rust code, and the ELF inspection covers direct links. The exact static-link inventory, full deployed dependency closure, supported OS ABI and third-party obligations still require review.
+
+For local verification, run `python scripts/run_checks.py` followed by `python scripts/sbom_quality.py` after bootstrapping the CI tools. Inspect `output/technical-results.json` for the build and SHACL outcomes and `output/sbom-quality.json` for inventory and digest checks. The consistency command exits with a failure status if either SBOM fails those checks.
