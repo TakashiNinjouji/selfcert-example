@@ -2,7 +2,7 @@
 """Gather original license evidence and gate binary distribution on a bound human review."""
 import hashlib,json,shutil,sys,tarfile,datetime
 from pathlib import Path
-from binary import TARGET,sha,dump
+from binary import TARGET,sha,dump,executable_hashes
 OUT=Path('output'); RECORD=Path('compliance/records/binary-review.json')
 def collect():
     meta=json.loads((OUT/'cargo-metadata-target.json').read_text()); dest=OUT/'third-party'; dest.mkdir(exist_ok=True)
@@ -42,7 +42,9 @@ def gate():
     return r
 
 def package():
-    r=gate(); b=Path('target')/TARGET/'release/selfcert-example'; info=json.loads((OUT/'binary-info.json').read_text()); assert sha(b)==info['sha256']
+    r=gate(); b=Path('target')/TARGET/'release/selfcert-example'; info=json.loads((OUT/'binary-info.json').read_text())
+    if any(info.get(algorithm) != value for algorithm, value in executable_hashes(b.read_bytes()).items()):
+        raise ValueError('Executable changed since evidence collection')
     root=Path('.cache/package/selfcert-example'); shutil.rmtree(root,ignore_errors=True); root.mkdir(parents=True)
     shutil.copy2(b,root/'selfcert-example'); shutil.copy2('LICENSE',root/'LICENSE'); shutil.copytree('LICENSES',root/'LICENSES'); shutil.copytree(OUT/'third-party',root/'third-party'); shutil.copy2(OUT/'sbom-binary.spdx.json',root/'sbom.spdx.json'); shutil.copy2(OUT/'binary-info.json',root/'build-info.json')
     (root/'SOURCE.md').write_text('Source: https://github.com/TakashiNinjouji/selfcert-example/tree/'+info['commit']+'\nSee reviewed obligations and accompanying third-party material.\n')

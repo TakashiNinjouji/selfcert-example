@@ -1,36 +1,141 @@
 # SPDX-License-Identifier: Apache-2.0
 """Local consistency checks, not complete external guideline validators."""
-import hashlib,json,sys
+import json
+import subprocess
+import tomllib
 from pathlib import Path
 
-def digest(p,algorithm): return hashlib.new(algorithm,p.read_bytes()).hexdigest()
-def check(doc,metadata,kind,info=None,binary=None):
-    graph=doc['@graph']; ids=[e['spdxId'] for e in graph if 'spdxId' in e]; idset=set(ids)
-    packages={(e.get('name'),e.get('software_packageVersion')) for e in graph if e['type']=='software_Package'}
-    nodes={x['id']:x for x in metadata['resolve']['nodes']}; todo=[metadata['resolve']['root']]; seen=set()
-    while todo:
-        n=todo.pop()
-        if n in seen: continue
-        seen.add(n);todo.extend(nodes[n]['dependencies'])
-    expected={(p['name'],p['version']) for p in metadata['packages'] if p['id'] in seen}
-    checks={'uniqueIds':len(ids)==len(idset),'resolvedPackages':expected<=packages,'relationshipReferences':all(e['from'] in idset and set(e['to'])<=idset for e in graph if e['type']=='Relationship')}
-    boms=[e for e in graph if e['type']=='software_Sbom']; checks['context']=len(boms)==1 and boms[0]['software_sbomType']==[kind]
-    if kind=='build':
-        files=[e for e in graph if e['type']=='software_File' and e.get('name')=='selfcert-example']; hashes={x['algorithm']:x['hashValue'] for x in files[0].get('verifiedUsing',[])} if len(files)==1 else {}
-        checks['binaryHashes']=all(hashes.get(a)==info.get(a)==digest(binary,a) for a in ('sha256','sha512'))
-        names={e['spdxId']:e.get('name') for e in graph if 'spdxId' in e}
-        links={names.get(t) for e in graph if e.get('relationshipType')=='hasDynamicLink' for t in e['to']}
-        checks['dynamicLinks']=links==set(info['needed'])
-    return {'status':'PASS' if all(checks.values()) else 'FAIL','checks':checks}
+from binary import (
+    EXTERNAL_LIBRARY, RUST_STD, TARGET, binary_base, binary_id, call,
+    cargo_observation, embedded_kinds, executable_hashes, inspect_elf, matches_executable, sha,
+)
+from export import cargo_graph, graph_base, package_identity, package_ids, package_url
+
+
+def check(doc, metadata, kind, info=None, binary=None, audit=None):
+    root, packages, dependencies = cargo_graph(metadata)
+    ids = package_ids(graph_base(packages), packages)
+    if kind == 'build':
+        base = binary_base(packages, info)
+        ids = {key: binary_id(base, spdx_id) for key, spdx_id in ids.items()}
+    graph = doc['@graph']
+    elements = [node for node in graph if 'spdxId' in node]
+    by_id = {node['spdxId']: node for node in elements}
+    cargo_ids = set(ids.values())
+    package_nodes = {node['spdxId'] for node in graph if node['type'] == 'software_Package'}
+    relationships = {
+        (node['relationshipType'], node['from'], target)
+        for node in graph if node['type'] == 'Relationship'
+        for target in node['to']
+    }
+    expected_edges = {
+        ('dependsOn', ids[key], ids[dep])
+        for key, deps in dependencies.items() for dep in deps
+    }
+    actual_edges = {edge for edge in relationships if edge[0] == 'dependsOn' and edge[1] in cargo_ids}
+    expected_packages = set(cargo_ids)
+    boms = [node for node in graph if node['type'] == 'software_Sbom']
+    documents = [node for node in graph if node['type'] == 'SpdxDocument']
+    root_id = ids[root]
+    checks = {
+        'uniqueIds': len(elements) == len(by_id),
+        'resolvedPackages': all(
+            by_id.get(ids[key], {}).get('type') == 'software_Package'
+            and by_id[ids[key]].get('name') == package['name']
+            and by_id[ids[key]].get('software_packageVersion') == package['version']
+            and by_id[ids[key]].get('software_packageUrl') == package_url(package)
+            for key, package in packages.items()
+        ),
+        'dependencyEdges': actual_edges == expected_edges,
+        'relationshipReferences': all(source in by_id and target in by_id for _, source, target in relationships),
+    }
+    if kind == 'build':
+        root_id = base + 'executable'
+        std_id = base + 'rust-std'
+        external = {base + 'external/' + name: name for name in info['needed']}
+        expected_packages.update(external)
+        expected_packages.add(std_id)
+        files = [node for node in graph if node['type'] == 'software_File']
+        checks['binaryHashes'] = (
+            len(files) == 1 and files[0]['spdxId'] == root_id
+            and matches_executable(files[0], info, executable_hashes(binary.read_bytes()))
+        )
+        checks['distributionArtifact'] = {
+            edge for edge in relationships if edge[0] == 'hasDistributionArtifact'
+        } == {('hasDistributionArtifact', ids[root], root_id)}
+        checks['dynamicLinks'] = (
+            {edge for edge in relationships if edge[0] == 'hasDynamicLink'}
+            == {('hasDynamicLink', root_id, spdx_id) for spdx_id in external}
+            and all(
+                by_id.get(spdx_id, {}).get('name') == name
+                and by_id[spdx_id].get('comment') == EXTERNAL_LIBRARY
+                and 'software_packageVersion' not in by_id[spdx_id]
+                for spdx_id, name in external.items()
+            )
+            and not any(
+                target in external and relationship in ('contains', 'hasDistributionArtifact')
+                for relationship, _, target in relationships
+            )
+        )
+        checks['rustToolchain'] = (
+            ('dependsOn', root_id, std_id) in relationships
+            and by_id.get(std_id, {}).get('name') == RUST_STD
+            and by_id[std_id].get('comment') == info['rustc']
+        )
+        kinds = embedded_kinds(metadata, audit)
+        checks['embeddedCargo'] = all(
+            by_id.get(ids[key], {}).get('comment') == cargo_observation(kinds.get(key))
+            for key in packages
+        )
+    checks['packageSet'] = package_nodes == expected_packages
+    checks['context'] = (
+        len(boms) == len(documents) == 1 and boms[0]['software_sbomType'] == [kind]
+        and boms[0]['rootElement'] == [root_id] and root_id in by_id
+        and documents[0]['rootElement'] == [boms[0]['spdxId']]
+        and set(documents[0]['element']) == by_id.keys() - {documents[0]['spdxId']}
+        and set(boms[0]['element']) == by_id.keys() - {documents[0]['spdxId'], boms[0]['spdxId']}
+    )
+    return report(checks)
+
+
+def report(checks):
+    return {'status': 'PASS' if all(checks.values()) else 'FAIL', 'checks': checks}
 
 def main():
     out=Path('output'); load=lambda n:json.loads((out/n).read_text())
     reports={}
     for label,kind,m in [('source','source','cargo-metadata.json'),('binary','build','cargo-metadata-target.json')]:
-        try: reports[label]=check(load('sbom-'+label+'.spdx.json'),load(m),kind,load('binary-info.json') if kind=='build' else None,Path('target/x86_64-unknown-linux-gnu/release/selfcert-example') if kind=='build' else None)
-        except (OSError,ValueError,KeyError,TypeError) as e: reports[label]={'status':'ERROR','reason':str(e)}
+        try:
+            metadata = load(m)
+            doc = load('sbom-'+label+'.spdx.json')
+            lock = out / 'Cargo.lock'
+            lock_packages = {package_identity(pkg) for pkg in tomllib.loads(lock.read_text())['package']}
+            _, resolved, _ = cargo_graph(metadata)
+            lock_sha = sha(lock)
+            locked = lock_sha == sha(Path('Cargo.lock')) and all(
+                package_identity(package) in lock_packages for package in resolved.values()
+            )
+            if kind == 'build':
+                executable = Path('target') / TARGET / 'release/selfcert-example'
+                info = load('binary-info.json')
+                audit = load('embedded-dependencies.json')
+                observed, _ = inspect_elf(executable)
+                checks = check(doc, metadata, kind, info, executable, audit)['checks']
+                checks['elfEvidence'] = info['target'] == TARGET and all(
+                    info.get(key) == value for key, value in observed.items()
+                )
+                checks['embeddedEvidence'] = audit == json.loads(call('rust-audit-info', str(executable)))
+                locked = locked and lock_sha == info['lockSha256']
+            else:
+                checks = check(doc, metadata, kind)['checks']
+            checks['lockedResolution'] = locked
+            reports[label] = report(checks)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as e:
+            reports[label] = {'status':'ERROR','reason':str(e)}
     # Explicit fail closed: external validators not yet integrated or verified.
     profiles={n:{'source':'UNKNOWN','binary':'UNKNOWN','reason':'Full requirement mapping and validator integration pending'} for n in ['Telco-1.2-draft','CISA-2026','BSI-2.1.0']}
     result={'localConsistency':reports,'profiles':profiles,'qualityGate':'NOT_READY'}
     (out/'sbom-quality.json').write_text(json.dumps(result,indent=2)+'\n')
-if __name__=='__main__': main()
+    return 0 if all(result['status'] == 'PASS' for result in reports.values()) else 1
+
+if __name__=='__main__': raise SystemExit(main())
