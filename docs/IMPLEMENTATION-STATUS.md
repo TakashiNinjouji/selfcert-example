@@ -1,42 +1,11 @@
-# Alpha implementation status — 2026-12-02
+# Alpha implementation status
 
-This snapshot is incomplete and deliberately fail-closed. No declaration, publication or actual conformance is claimed. The agreed scope is source and x86-64 GNU binary, single maintainer, automatic declaration with separate manual publication approval. F01–F06 are recorded as first-party assertions only; all per-item reviews remain pending. The crate allowlist is provisional (Apache-2.0, MIT), not a comprehensive compatibility determination. Native/static and dynamic dependency review remains mandatory.
-
-| ID | Acceptance criterion | Status |
-|---|---|---|
-| A14 | 69 substantive deterministic rules | Existing review-record checker only; incomplete |
-| A15 | Gemara effective requirements | Pending |
-| A16 | GitHub API evidence | Pending |
-| A17 | OPA evaluation | Pending; Python provisional gate |
-| A18 | License obligations as code | Existing inventory/review gate; partial |
-| A19 | Evidence expiry/invalidation | Existing digest/age checks; partial |
-| A20 | Enforcement records | Blocker report only; partial |
-| A21 | Exception issues | Pending |
-| A22 | Release | Superseded: manual publication approval; candidate path blocked |
-| A23 | Signed continuous status | Pending |
-| A24 | Declaration delegation | Intent recorded; authentication pending |
-| A25 | Declaration lifecycle | Pending |
-| A26 | External replay | Partial local checks |
-| A27 | End-to-end cases | Offline fixtures only |
-| A28 | Telco 1.2 draft | UNKNOWN; full mapping and validator pending |
-| A29 | CISA 2026 | UNKNOWN; full mapping and validator pending |
-| A30 | BSI 2.1.0 | UNKNOWN; full mapping and validator pending |
-| A31 | Separate source/binary guideline evaluation | Report structure only |
-| A32 | SHA-256 and SHA-512 | Both executable digests generated and verified; candidate verifier tested with synthetic archives |
-| A33 | Delivery scope and dependency consistency | Cargo package identities and edges, embedded observations, and external ELF links checked; static completeness unresolved |
-| A34 | SBOM signature | Existing candidate attestation workflow only; untested |
-| A35 | Gemara quality integration | Pending |
-| A36 | SBOM quality gate | Python fail-closed placeholder; OPA pending |
-| A37 | External guideline replay | Pending |
-
-CRA-inspired policy: six-hour monitoring schedule, severity-specific triage/remediation targets, Article 14 deadline calculator (24h/72h/14d or one calendar month). The calculator accepts simulated events only; no actual reports. Monitoring published release and real vulnerability tracking remain pending. Reference: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
-
-External validation targets: https://github.com/OpenChain-Project/Telco-WG/blob/main/OpenChain-Telco-SBOM-Guide_1.2_DRAFT_EN.md ; https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom ; https://github.com/spdx/ntia-conformance-checker . Pin revisions before claiming conformance. The local checks do not substitute for these profiles.
+Status through the M2 merge on 2026-12-02 JST. The target is `v0.1.0-alpha.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [Alpha acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## M1 development and CI baseline
 
 The checked-out initial revision `16940cf` already contains Cargo.lock and
-pins Rust 1.100.1 for x86-64 GNU. The current patch retains both and adds
+pins Rust 1.100.1 for x86-64 GNU. M1 retained both and added
 version-pinned Python development dependencies and a shared CI bootstrap.
 The source and build SBOM exporters share the corrected SPDX 3.0.1 creator
 and license expression fields.
@@ -54,8 +23,7 @@ Local verification on x86-64 Linux with Rust 1.100.1, Python 3.12.14 and Go
 tests, REUSE lint and all six technical checks. Cargo's test command
 completed with zero Rust unit tests. Both SPDX SBOMs passed SHACL validation,
 both Gemara catalogs and evaluation logs passed CUE validation, and the
-evidence manifest verified. The program checklist still has 69 pending
-items and the policy decision remains blocked.
+evidence manifest verified. These are results from the M1 revision.
 
 ## M2 build and SBOM evidence
 
@@ -69,11 +37,38 @@ installed versions. The Rust compiler identity is recorded alongside the
 standard library toolchain input.
 
 Local x86-64 GNU validation passed the six technical checks, both official
-SPDX 3.0.1 SHACL validations, and both SBOM consistency checks. The Python
-suite exercises missing Cargo packages and edges, changed external link scope
-and executable tampering, including a mismatched SHA-512 in a synthetic
-candidate archive.
+SPDX 3.0.1 SHACL validations, both SBOM consistency checks and all 20 Python
+tests. Tests cover missing Cargo packages and edges, external link scope and
+executable tampering, including a mismatched SHA-512 in a synthetic candidate
+archive. On real local build artifacts, removing `serde_json` from the source
+graph and changing one byte in a copy of the executable each failed the
+corresponding consistency check.
 
-Native/static linker input completeness and actual third-party distribution
-obligations remain open. A reviewed distribution archive requires the
-maintainer's real component review; candidate verification used fixtures.
+[Main run 46761827360](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+passed for merge commit `f0ceae9`, including the Gemara schema and technical
+gates. GitHub reports a successful upload of
+[`compliance-evidence`](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360/artifacts/15547763930).
+The run skipped packaging, candidate verification and the draft release job.
+
+The local executable directly linked `ld-linux-x86-64.so.2`, `libc.so.6`
+and `libgcc_s.so.1`. The local distribution inventory collected documentation
+for five Cargo dependencies and zero Rust toolchain notices. The installed
+toolchain provides `COPYRIGHT-library.html`, which the `LICENSE*` collection
+pattern misses. The native and static inputs, actual third-party obligations
+and a reviewed candidate archive remain open. [Binary review procedure](BINARY-RELEASE.md)
+
+## M3 through M8
+
+| Area | Checked or implemented | Open |
+| --- | --- | --- |
+| M3 SBOM quality | Source and build consistency reports ran in CI. Telco 1.2 draft, CISA 2026 and BSI TR-03183-2 v2.1.0 results are `UNKNOWN`. | Exact references, per-profile applicability and validation, SBOM signature verification, Gemara quality records, OPA gating and replay. |
+| M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Mapping audit, substantive rules, effective requirements, GitHub operational evidence and all 69 item decisions. |
+| M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
+| M6 Assurance exports | Export scope and concepts are documented. | CDXA and SPDX 3.1 exporters, validation, gap report and synthetic private-policy scenario. |
+| M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. | Authenticated standing delegation, signed status and declaration, independent replay, and trust and recovery cases. |
+| M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable Alpha evidence. |
+
+The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
+obligations still require review. The CRA-inspired calculator runs simulated
+events and sends no reports. External profile drafts and validator revisions
+remain candidates for M3 research. [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)

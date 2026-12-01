@@ -2,22 +2,49 @@
 
 This is a development snapshot, not a completed Alpha or an actual conformance declaration. The only binary target is `x86_64-unknown-linux-gnu` (Ubuntu 24.04 runner). Source and binary distribution are in scope. Windows, macOS, musl and AArch64 are excluded.
 
-| ID | Required evidence / acceptance criterion | Status in snapshot |
-|---|---|---|
-| A01 | Locked Cargo build and tests, executable outputs JSON Hello World | Workflow added; real execution pending |
-| A02 | REUSE lint, source SPDX 3.0.1 JSON-LD and official SHACL pass | Existing implementation; real execution pending |
-| A03 | GNU ELF64 x86-64 target, embedded Cargo inventory, DT_NEEDED, loader, GLIBC symbols, rustc identity, executable SHA-256 and SHA-512; official SHACL pass for build SBOM | Implemented; fixture tested; real execution pending |
-| A04 | Native/static input inventory and dynamic external dependencies reviewed; completeness limits documented; target-specific license and vulnerability review | Partial; native static identity and actual review pending |
-| A05 | Archive includes executable, original notices, license texts, required source and other deliverables, target SBOM, review and checksums; archive/standalone SBOM and executable hashes agree | Packaging gate implemented; real review and test pending |
-| A06 | Actual program evidence and maintainer decisions for all 34+35 checklist questions; no stale or unresolved evidence | 69 mapped; all decisions pending |
-| A07 | Gemara technical and checklist catalogs/logs validate against pinned CUE | CI configured, not verified |
-| A08 | CDXA 1.7 and SPDX 3.1 assurance outputs generated, schema validated and traced to all assessments; gap report | Not implemented |
-| A09 | Build provenance and signed evidence/declaration, approver identity and scope bound, third-party verification | Candidate attestations configured, full provenance and declaration not implemented |
-| A10 | Independent verification of signatures, schema, evidence and assessment replay; negative tests | Local archive verifier and fixture tests; full independent verification pending |
-| A11 | Public and synthetic private policy scenarios, no confidential data published | Not implemented |
-| A12 | Scheduled checks for all supported released revisions, advisory tracking, review/expiry handling, durable release evidence | Partial; six-hour current-branch CI only |
-| A13 | Release of source and GNU archive, two SBOMs, evaluation, assurance, evidence and verified attestations; no unsupported declaration | Draft workflow retained but blocked by readiness gate; final publication not enabled |
+The criteria below describe required outcomes. Consult the current progress and
+evidence separately. [Implementation status](IMPLEMENTATION-STATUS.md) · [Roadmap](ROADMAP.md)
+
+| ID | Required evidence or acceptance criterion |
+| --- | --- |
+| A01 | Locked Cargo build and tests. Executable outputs JSON Hello World. |
+| A02 | REUSE lint, source SPDX 3.0.1 JSON-LD and official SHACL pass. |
+| A03 | GNU ELF64 x86-64 target, embedded Cargo inventory, DT_NEEDED, loader, GLIBC symbols, rustc identity, executable SHA-256 and SHA-512. Official SHACL pass for build SBOM. |
+| A04 | Review native and static inputs and external dynamic dependencies. Document completeness limits and complete a target-specific license and vulnerability review. |
+| A05 | Archive includes executable, original notices, license texts, required source and other deliverables, target SBOM, review and checksums. Archive and standalone SBOMs and executable hashes agree. |
+| A06 | Actual program evidence and maintainer decisions for all 34+35 checklist questions, with current and resolved evidence. |
+| A07 | Gemara technical and checklist catalogs and logs validate against pinned CUE. |
+| A08 | Generate CDXA 1.7 and SPDX 3.1 assurance outputs, validate their schemas, trace all assessments and report semantic gaps. |
+| A09 | Build provenance and signed evidence and declaration, with identity and scope bound and third-party verification. |
+| A10 | Independent verification of signatures, schema, evidence and assessment replay, including negative tests. |
+| A11 | Demonstrate public and synthetic private policy scenarios and keep confidential data out of published artifacts. |
+| A12 | Scheduled checks for all supported released revisions, advisory tracking, review and expiry handling, and durable release evidence. |
+| A13 | Release source and GNU archive, two SBOMs, evaluation, assurance, evidence and verified attestations. Any declaration must be supported and authorized. |
+| A14 | 69 substantive deterministic assessment rules. |
+| A15 | Represent effective requirements in Gemara. |
+| A16 | Collect and validate relevant GitHub API evidence. |
+| A17 | Evaluate policy and evidence in OPA. |
+| A18 | Encode license obligations and link decisions to the actual distribution scope and evidence. |
+| A19 | Enforce evidence expiry and invalidation. |
+| A20 | Generate enforcement records for actionable results. |
+| A21 | Track exceptions and corrective actions. |
+| A22 | Require manual approval of the exact release candidate for publication under the superseding maintainer decision. |
+| A23 | Produce signed continuous status. |
+| A24 | Authenticate and verify declaration delegation. |
+| A25 | Track declaration lifecycle, including invalidation and recovery. |
+| A26 | Support independent external replay. |
+| A27 | Test end-to-end positive, negative and recovery cases. |
+| A28 | Verify applicable OpenChain Telco SBOM Guide 1.2 draft requirements. |
+| A29 | Verify applicable CISA 2026 Minimum Elements requirements. |
+| A30 | Verify applicable BSI TR-03183-2 v2.1.0 requirements. |
+| A31 | Evaluate each guideline independently for the source and build SBOMs. |
+| A32 | Generate and verify SHA-256 and SHA-512 for the executable and candidate archive. |
+| A33 | Verify delivery scope and consistency with dependency and build evidence. |
+| A34 | Verify SBOM signatures and their binding to the reviewed artifacts. |
+| A35 | Integrate SBOM quality results and controls with Gemara. |
+| A36 | Enforce an SBOM quality gate with explicit missing and unresolved states. |
+| A37 | Replay external guideline assessments independently. |
 
 All criteria must be met before claiming a completed Alpha. An actual conformance declaration additionally requires genuine evidence and authorized maintainer affirmation. Neither test fixtures nor workflow signatures establish actual program conformance. No automatic real declaration is generated by this snapshot.
 
-See IMPLEMENTATION-STATUS.md for A14–A37 and the current implementation state.
+The handoff records the intended checks, failure scenarios and approval conditions. [Design and acceptance test matrix](HANDOFF.md#acceptance-test-matrix)
