@@ -1,0 +1,69 @@
+# Experimental roadmap
+
+Target release: `v0.1.0-alpha.1`. Implementation status describes what exists in the repository. Verification status describes what ran and what the result supports. A milestone can contain experimentally verified parts while other acceptance criteria remain open.
+
+Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artifact references appear in the [implementation status](IMPLEMENTATION-STATUS.md). Maintainer decisions and the target design are recorded in the [handoff](HANDOFF.md).
+
+## M1 Development and CI Baseline
+
+- **Objective.** Establish a repeatable x86-64 GNU build and a technical CI job that preserves usable diagnostics.
+- **Implementation.** Implemented. Cargo.lock, Rust, Python dependencies, Actions and the validation inputs are pinned.
+- **Verification.** Experimentally verified. Main CI built and smoke-tested the executable and uploaded evidence after PR #1 merged. A historical failure exposed the original diagnostic loss. The replacement failure-upload step was skipped in successful runs. [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
+- **Acceptance.** A01.
+- **Open question.** How reliably do the failure diagnostics survive bootstrap failures and runner changes?
+
+## M2 Software Supply Chain Evidence
+
+- **Objective.** Generate source and build SPDX 3.0.1 SBOMs and bind their scope to the compilation and the distributed bytes.
+- **Implementation.** Partially implemented. The pipeline collects Cargo, ELF, digest and license-document evidence. It compares locked package identities and edges, identifies embedded observations, and distinguishes external ELF links. A gated packaging path and archive verifier are present.
+- **Verification.** Both SBOMs passed the official SHACL model and local consistency checks. Main CI uploaded evidence after PR #2 merged. The local test suite rejected missing components and tampering. Archive verification used synthetic fixtures. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+- **Acceptance.** A02–A05, A18, A32–A33.
+- **Open questions.** Which Rust and native static linker inputs can be traced to the executable? Which original notices and source or other materials must accompany distribution? How can reviewers inspect an actual candidate under the existing distribution and release controls? [Binary review procedure](BINARY-RELEASE.md)
+
+## M3 SBOM Quality Assessment
+
+- **Objective.** Assess each SBOM independently against versioned guidance, record applicability and gaps, and demonstrate replay.
+- **Implementation.** Partially implemented. Local consistency checks produce source and build results. The Telco 1.2 draft, CISA 2026 and BSI TR-03183-2 v2.1.0 profile results are `UNKNOWN`. Signatures, Gemara quality integration and the OPA gate are pending.
+- **Verification.** Local consistency checks ran on real build artifacts in CI. External profile validation and replay are pending. [Quality checker](../scripts/sbom_quality.py) · [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+- **Acceptance.** A28–A31, A34–A37.
+- **Open questions.** Which exact revisions and mandatory items apply to source and build evidence? Which requirements need evidence outside an SBOM? How should validator failure, missing data and genuine inapplicability be distinguished? [Quality design](HANDOFF.md#63-guideline-quality-profiles-required-for-completed-alpha-not-automatically-iso-requirements)
+
+## M4 Continuous Conformance Assessment
+
+- **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
+- **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
+- **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. All 69 item decisions remain pending. [Checklist mapping](../compliance/checklist.json) · [Assessment tests](../tests/test_checklist.py)
+- **Acceptance.** A06–A07, A14–A17, A19.
+- **Open questions.** Do local fields preserve the meaning and applicability of each original question? Which reviews can be reused after an input changes? How should inaccessible operational evidence be recorded?
+
+## M5 Security and Enforcement
+
+- **Objective.** Monitor supported releases and route findings, expired evidence and unresolved issues through traceable enforcement and recovery.
+- **Implementation.** Partially implemented. RustSec scans run in CI against the checkout. The six-hour workflow is configured, and synthetic CRA deadline scenarios produce simulated results. Released-revision monitoring, exception tracking and lifecycle updates remain open.
+- **Verification.** CI ran dependency scans and the synthetic scenario. Local tests exercised deadline calculations. Actual vulnerability triage, scheduled monitoring of a supported release and corrective-action replay remain unverified. [CI workflow](../.github/workflows/ci.yml) · [Synthetic events](../examples/cra-events.json)
+- **Acceptance.** A12, A20–A21, A25.
+- **Open questions.** How should advisory findings be distinguished from inaccessible feeds and failed scans? What public-safe evidence demonstrates an exception was resolved?
+
+## M6 Interoperable Assurance
+
+- **Objective.** Export canonical assessment results and evidence references to CDXA and experimental SPDX 3.1, with explicit semantic gaps.
+- **Implementation.** Planned. Neither exporter nor a synthetic private-policy end-to-end scenario is implemented.
+- **Verification.** Pending. Model comparison identifies candidate concepts for experiments. There are no generated exports to validate or replay. [Assurance design](HANDOFF.md#8-assurance-declarations-and-signing) · [Experimental findings](FINDINGS.md)
+- **Acceptance.** A08, A11.
+- **Open questions.** Which claims retain the same meaning in both models? Which references can an external verifier resolve when policy inputs are restricted?
+
+## M7 Verifiable Self-Certification
+
+- **Objective.** Bind evidence, workflow identity, scope and authorization, and let a third party verify the resulting assessment and declaration lifecycle.
+- **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Authenticated standing delegation, signed continuous status, declaration issuance and independent replay remain open.
+- **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. Authentic candidate signing, independent replay and verifier rejection cases involving authorization remain unverified. [Manifest](../scripts/manifest.py) · [Archive tests](../tests/test_binary.py)
+- **Acceptance.** A09–A10, A23–A24, A26–A27.
+- **Open questions.** How should verifiers confirm authorization freshness, exact source and workflow identity, and access to the required evidence? What evidence is sufficient for the OpenChain process?
+
+## M8 Integrated PoC Release
+
+- **Objective.** Integrate the validated evidence and release assets for `v0.1.0-alpha.1`, with manual approval of the exact publication candidate.
+- **Implementation.** Partially implemented. A gated draft job exists. The decision script keeps release readiness `BLOCKED` and declaration status `NOT_DECLARED`.
+- **Verification.** Pending for an actual integrated candidate and release. Main CI evidence describes the development workflow. [Decision script](../scripts/decision.py) · [Release procedure](BINARY-RELEASE.md)
+- **Acceptance.** A13, A22 and the preceding applicable Alpha criteria.
+- **Open questions.** How can the first candidate establish durable delivery evidence while preserving the existing readiness and approval gates? How should a reviewer confirm that the exact reviewed bytes are published?

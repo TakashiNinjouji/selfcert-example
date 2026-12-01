@@ -1,0 +1,34 @@
+# Experimental findings
+
+These observations describe specific experiments and their evidence. They carry no program conformance or regulatory conclusion. The [roadmap](ROADMAP.md) tracks work, and the [implementation status](IMPLEMENTATION-STATUS.md) records CI and local results.
+
+## Hypotheses
+
+- Versioned controls and evidence references can make routine checks reproducible and missing evidence visible to reviewers.
+- A common evaluation record can support independent assurance exports if each mapping preserves scope, provenance and any differences in meaning.
+- An organization may be able to share a verifiable public summary of a private assessment if it defines which inputs and claims an external verifier may inspect.
+
+## Verified observations
+
+| Observation | Supporting evidence |
+| --- | --- |
+| The initial CI failed in Gemara validation and skipped evidence upload. Locally, CUE 0.14.2 rejected the v0.15.1 language version required by Gemara v1.6.0. The updated workflow passed with CUE 0.15.1. | [Initial run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46730377397), [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909) |
+| After the official SPDX model became available, initial source and build SBOMs failed SHACL. The shared exporter corrected the creator reference and the JSON-LD license-expression terms. Both SBOMs then passed official-model validation. | [M1 change](https://github.com/TakashiNinjouji/selfcert-example/pull/1), [Export fixture](../tests/test_export.py), [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909) |
+| A local check rejected an actual source SBOM with `serde_json` removed and rejected a copy of the actual executable with one byte changed. The M2 main run passed the real build, SHACL checks and local consistency gate. | [M2 change](https://github.com/TakashiNinjouji/selfcert-example/pull/2), [Consistency checker](../scripts/sbom_quality.py), [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360) |
+| In the examined local M2 build, DT_NEEDED included `ld-linux-x86-64.so.2`, `libc.so.6` and `libgcc_s.so.1`. The build SBOM records them as external links. | [Implementation status](IMPLEMENTATION-STATUS.md#m2-build-and-sbom-evidence), [ELF collector](../scripts/binary.py) |
+| The examined local inventory collected documentation for five Cargo dependencies and zero Rust toolchain notices. The installed Rust toolchain had `COPYRIGHT-library.html`, outside the collection pattern for `LICENSE*`. | [Implementation status](IMPLEMENTATION-STATUS.md#m2-build-and-sbom-evidence), [Notice collector](../scripts/distribution.py) |
+
+## Identified limitations
+
+- GNU ELF direct links and embedded Cargo observations leave the full runtime closure and actual linked static composition unresolved. The license documents collected for a component still require review against its role in distribution.
+- A SHACL pass establishes that the data passed the model's constraints. The local checks compare specified claims against build evidence. Telco, CISA and BSI requirements still need separate applicability and content checks.
+- Gemara schema validation checks the structure of the generated records. Local checklist mappings and attestations still require validation against the authoritative questions and genuine program evidence.
+- The digest manifest can detect changed bytes relative to its recorded values. Verifying provenance and authorization requires separate trust and replay checks. The currently tested archive examples are synthetic.
+
+## Open research questions
+
+- How can linker observations, Rust distribution notices and the exact toolchain revision be tied to bytes and obligations in the candidate archive?
+- Which SBOM guideline requirements can be determined from SPDX data, which require additional operational evidence, and how should ambiguous requirements be represented?
+- How much of the canonical assessment record maps to CycloneDX 1.7 declarations and SPDX 3.1 RC1 terms without losing information about scope, applicability or the assessor's decision?
+- What evidence can safely be published when policies or review records are private? Which parts of the evaluation could a recipient replay from the public evidence alone?
+- How can the first reviewed candidate be evaluated without relaxing distribution, authorization or publication conditions?

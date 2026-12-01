@@ -2,9 +2,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # selfcert-example — Engineering handoff and implementation specification
 
-**Baseline:** 2026-12-01 (JST) • **Target release:** `v0.1.0-alpha.1` • **Status:** development snapshot, NOT_DECLARED, not a completed Alpha.
+**Design baseline:** 2026-12-01 (JST) • **Target release:** `v0.1.0-alpha.1`
 
-This document is the consolidated handoff for a coding agent working with GitHub. It supersedes earlier design suggestions where they conflict. It distinguishes confirmed maintainer decisions, implementation targets and verified current behavior. It is not itself an ISO conformance declaration or evidence that a control has operated. Repository-facing documentation, code, comments and issue titles should normally be English; communication with the maintainer may be Japanese.
+This document records the agreed design and maintainer decisions. Section 3 preserves the original archive baseline. Repository-facing documentation, code, comments and issue titles should normally be in English. Communication with the maintainer may be in Japanese. [Implementation status](IMPLEMENTATION-STATUS.md) · [Roadmap](ROADMAP.md)
 
 ## 1. Mission and non-goals
 
@@ -46,11 +46,11 @@ Public training links supplied:
 - LFC193: https://www.credly.com/badges/33b55eee-b217-4937-bdba-4e3242e983e3/public_url
 - LFC194: https://www.credly.com/badges/54bc4fbc-16f4-401d-90dd-70976228823c/public_url
 
-## 3. Baseline code and verified status
+## 3. Historical archive baseline
 
 Use **selfcert-example-alpha1-automation.zip** as the only initial code baseline if the GitHub repository has not already superseded it. SHA-256 at handoff: `c5f84a831061e983eaa0dd13a7a89cc6e320d17b10af35418ed8090b6151bfac`. Archive root `selfcert-example/`. Do not overwrite existing repository changes blindly. Inspect remote, branch and diff first.
 
-Actual baseline inventory:
+The following inventory describes the original handoff archive. The GitHub repository has since superseded it. [Current implementation status](IMPLEMENTATION-STATUS.md)
 
 | Path | Responsibility / current limitation |
 |---|---|
@@ -177,6 +177,8 @@ Avoid self-referential hashes: internal manifest covers payload excluding itself
 
 ## 11. Work plan, milestones and acceptance criteria
 
+The table preserves the design's work breakdown. Implementation and verification states are tracked separately. [Experimental roadmap](ROADMAP.md) · [Alpha acceptance criteria](ALPHA-COMPLETION.md)
+
 Use GitHub Issues, small reviewable PRs, and one milestone `v0.1.0-alpha.1`. The IDs below consolidate the previously agreed A01–A37; do not treat them as passed until verified. A22 is superseded by manual publication approval. Work in dependency order but parallelize independent schema research and mapping where useful. The first deliverable is an actual CI run and actionable diagnostics, not a new architecture proposal.
 
 | Milestone | Acceptance IDs | Tasks and exit criteria |
@@ -215,7 +217,7 @@ Report tested versus expected status with run URL/commit and evidence digests. D
 ## 12. Getting started with GitHub and the agent
 
 1. Inspect the intended remote first. If it exists, clone it and review history, current branch, open PRs and CI status. If absent, maintainer may create an initially public **development** repository (no conformance claim). Use the supplied archive only as baseline, not as an automatic overwrite.
-2. Copy this document to `docs/HANDOFF.md` and update root `AGENTS.md` to point to it. Preserve existing instructions; apply REUSE to new files. Keep source references, design decisions and actual status in repository, not only chat history.
+2. Keep source references, design decisions and actual status in the repository. Read `AGENTS.md` and apply REUSE to new files.
 3. On WSL2 Ubuntu use Linux filesystem, e.g. `~/src/github.com/TakashiNinjouji/selfcert-example`. For the maintainer's own commits only, configure local Git name/email from section 2, use `git commit -s` when able to attest DCO. Do not set global identity or use someone else's sign-off. Verify `gh auth status` before any write.
 4. First PR: baseline inventory + Cargo.lock + fixed tool versions + diagnostic CI. Run `cargo generate-lockfile`, `cargo build --locked`, `cargo test --locked`, `cargo run --locked` and `python -m unittest discover -s tests -v`. Use actual environment/tooling; if unavailable report blocker rather than simulate success. Configure Issues/private vulnerability reporting and release environment/rulesets with maintainer authorization. Observe first GitHub Actions run before changing large parts of system.
 5. Maintain per-issue work loop: inspect code and primary docs, propose bounded change, implement and test, update mappings/docs, push branch/PR if authorized, examine CI logs, record actual results and next blockers. Never claim tests that did not run. Update `docs/IMPLEMENTATION-STATUS.md` and `docs/ALPHA-COMPLETION.md` with verified evidence and superseded decisions. No force push, no unapproved merge or release. No automatic self-certification registration with an external organization.
@@ -256,7 +258,9 @@ These are implementation starting points from the prior consultation; this hando
 | in-toto | https://in-toto.io/ |
 | Sigstore | https://docs.sigstore.dev/ |
 
-## 14. Open issues requiring factual resolution, not new design debate
+## 14. Open issues identified at the handoff baseline
+
+Subsequent results are tracked in the current project documents. [Implementation status](IMPLEMENTATION-STATUS.md) · [Experimental findings](FINDINGS.md)
 
 - Actual repository existence, access, settings, owner authentication and maintainer-adopted policy/delegation are not verified. The user supplied identity, not credentials. Never request or embed secrets in the handoff.
 - Actual Cargo.lock, Rust version, resolved licenses and native inputs are unknown; do not pre-approve unidentified components. Actual dependency distribution review remains pending.
