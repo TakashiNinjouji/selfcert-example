@@ -1,8 +1,9 @@
 # selfcert-example
 
-A personal, open source proof of concept by Takashi Ninjouji. It explores how activities supporting ISO/IEC 5230:2020 and ISO/IEC 18974:2023 self-certification can run in a CI/CD pipeline. The experiment prioritizes an executable workflow over production completeness. The scope includes source distribution and one Rust executable targeting `x86_64-unknown-linux-gnu`. [OpenChain license compliance](https://openchainproject.org/license-compliance) · [OpenChain security assurance](https://openchainproject.org/security-assurance)
+A personal open source experiment in Continuous Compliance and Compliance as Code.  
+This proof of concept explores how activities supporting self-certification against ISO/IEC 5230:2020 and ISO/IEC 18974:2023 might be integrated into CI/CD pipelines. The primary objective is to investigate the feasibility of such workflows rather than to provide a comprehensive or production-ready compliance solution. This project is a personal initiative and is not undertaken on behalf of any employer or affiliated organization. [OpenChain license compliance](https://openchainproject.org/license-compliance) · [OpenChain security assurance](https://openchainproject.org/security-assurance)
 
-The policies are illustrative and were written for this experiment. The software, SBOMs, policies, assessment rules and related artifacts have yet to undergo a comprehensive assessment of operational suitability, accuracy, completeness or quality. The project is independent of the author's employer. The repository makes no declaration of conformance or claim of regulatory compliance. The CRA-inspired workflow is a deadline simulation with synthetic events and makes no claim of CRA compliance. [Policy](POLICY.md) · [Declaration status](compliance/DECLARATION.md)
+The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. [Policy](POLICY.md) · [Declaration status](compliance/DECLARATION.md)
 
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
@@ -52,7 +53,7 @@ python scripts/decision.py > output/decision.json
 
 Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. [Verified implementation status](docs/IMPLEMENTATION-STATUS.md)
 
-## Gemara and OpenChain
+## Gemara and OSCAL
 
 The repository models six technical checks and 69 project-specific checklist entries with Gemara v1.6.0 Control Catalogs and Evaluation Logs. The checklist IDs identify ordinal positions in the 34-item and 35-item OpenChain checklists. A Python evaluator checks recorded answers and supporting evidence, and CUE validates the generated Gemara documents. The original questions are authoritative. The mapping still needs an item-by-item audit, and the program records remain pending. An ordinary CI pass establishes the technical result for that run. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
@@ -78,14 +79,14 @@ The project uses public examples and public-safe evidence. An organization could
 
 | Milestone | Current status |
 | --- | --- |
-| M1 Development and CI Baseline | Implemented and experimentally verified in GitHub Actions |
-| M2 Software Supply Chain Evidence | Partially implemented. Build and SBOM evidence verified in CI. Static-input, license-obligation and candidate-archive review remain open |
-| M3 SBOM Quality Assessment | Partially implemented. Local consistency checks verified. External profiles are pending |
-| M4 Continuous Conformance Assessment | Partially implemented. Catalogs, logs and record checks exist. Substantive assessment and genuine evidence are pending |
-| M5 Security and Enforcement | Partially implemented. CI scanning and CRA deadline simulation exist. Release monitoring and enforcement remain open |
-| M6 Interoperable Assurance | Planned. CDXA, SPDX 3.1 and synthetic private-policy demonstrations are pending |
-| M7 Verifiable Self-Certification | Partially implemented. Digest and archive checks exist. Authorization, signing and independent replay remain open |
-| M8 Integrated PoC Release | Partially implemented. Draft workflow exists. The target `v0.1.0-alpha.1` remains blocked |
+| M1<br>Development and CI Baseline | Implemented and experimentally verified in GitHub Actions |
+| M2<br>Software Supply Chain Evidence | Partially implemented. Build and SBOM evidence verified in CI. Static-input, license-obligation and candidate-archive review remain open |
+| M3<br>SBOM Quality Assessment | Partially implemented. Local consistency checks verified. External profiles are pending |
+| M4<br>Continuous Conformance Assessment | Partially implemented. Catalogs, logs and record checks exist. Substantive assessment and genuine evidence are pending |
+| M5<br>Security and Enforcement | Partially implemented. CI scanning and CRA deadline simulation exist. Release monitoring and enforcement remain open |
+| M6<br>Interoperable Assurance | Planned. CDXA, SPDX 3.1 and synthetic private-policy demonstrations are pending |
+| M7<br>Verifiable Self-Certification | Partially implemented. Digest and archive checks exist. Authorization, signing and independent replay remain open |
+| M8<br>Integrated PoC Release | Partially implemented. Draft workflow exists. The target `v0.1.0-alpha.1` remains blocked |
 
 Each milestone links its verification evidence, acceptance criteria and remaining research questions. [Detailed roadmap](docs/ROADMAP.md) · [Alpha acceptance criteria](docs/ALPHA-COMPLETION.md) · [Experimental findings](docs/FINDINGS.md)
 
