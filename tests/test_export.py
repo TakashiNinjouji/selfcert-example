@@ -7,4 +7,14 @@ class ExportTest(unittest.TestCase):
         g=d['@graph']; self.assertEqual(sum(x['type']=='software_Package' for x in g),3)
         self.assertEqual(sum(x.get('relationshipType')=='dependsOn' for x in g),2)
         self.assertEqual(sum(x.get('relationshipType')=='hasDeclaredLicense' for x in g),3)
+        creation_info = next(node for node in g if node['type'] == 'CreationInfo')
+        nodes_by_id = {node['spdxId']: node for node in g if 'spdxId' in node}
+        for creator_id in creation_info['createdBy']:
+            self.assertEqual(nodes_by_id[creator_id]['type'], 'Organization')
+        self.assertTrue(creation_info['createdBy'])
+        for relationship in g:
+            if relationship.get('relationshipType') == 'hasDeclaredLicense':
+                license_node = nodes_by_id[relationship['to'][0]]
+                self.assertEqual(license_node['type'], 'simplelicensing_LicenseExpression')
+                self.assertTrue(license_node['simplelicensing_licenseExpression'])
 if __name__=='__main__': unittest.main()

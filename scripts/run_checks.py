@@ -11,7 +11,10 @@ def run(name,cmd):
     return {'id':name,'exit':code,'start':start,'end':datetime.datetime.now(datetime.timezone.utc).isoformat()}
 checks=[]
 checks.append(run('reuse',['reuse','lint']))
-checks.append(run('build',['bash','-ec', 'cargo build --locked && cargo test --locked && test "$(cargo run --locked --quiet)" = \'{"message":"Hello, world!"}\'']))
+checks.append(run('build', ['bash', '-ec',
+    'cargo build --locked --target x86_64-unknown-linux-gnu && '
+    'cargo test --locked --target x86_64-unknown-linux-gnu && '
+    'test "$(target/x86_64-unknown-linux-gnu/debug/selfcert-example)" = \'{"message":"Hello, world!"}\'']))
 checks.append(run('sbom',['bash','-ec','cargo metadata --locked --format-version 1 > output/cargo-metadata.json; cp Cargo.lock output/; python scripts/export.py output/cargo-metadata.json > output/sbom-source.spdx.json; python scripts/validate.py output/sbom-source.spdx.json .cache/context.jsonld .cache/model.ttl']))
 checks.append(run('license',['cargo','deny','check','licenses']))
 checks.append(run('audit',['cargo','audit','--json']))

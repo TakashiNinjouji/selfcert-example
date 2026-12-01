@@ -1,4 +1,4 @@
-# Alpha implementation status — 2026-12-01
+# Alpha implementation status — 2026-12-02
 
 This snapshot is incomplete and deliberately fail-closed. No declaration, publication or actual conformance is claimed. The agreed scope is source and x86-64 GNU binary, single maintainer, automatic declaration with separate manual publication approval. F01–F06 are recorded as first-party assertions only; all per-item reviews remain pending. The crate allowlist is provisional (Apache-2.0, MIT), not a comprehensive compatibility determination. Native/static and dynamic dependency review remains mandatory.
 
@@ -22,7 +22,7 @@ This snapshot is incomplete and deliberately fail-closed. No declaration, public
 | A29 | CISA 2026 | UNKNOWN; full mapping and validator pending |
 | A30 | BSI 2.1.0 | UNKNOWN; full mapping and validator pending |
 | A31 | Separate source/binary guideline evaluation | Report structure only |
-| A32 | SHA-256 and SHA-512 | Binary generation and local checking implemented; real build pending |
+| A32 | SHA-256 and SHA-512 | Both digests generated for the locally built GNU executable; reviewed distribution archive pending |
 | A33 | Delivery scope and dependency consistency | Partial local checks; static completeness unresolved |
 | A34 | SBOM signature | Existing candidate attestation workflow only; untested |
 | A35 | Gemara quality integration | Pending |
@@ -33,4 +33,29 @@ CRA-inspired policy: six-hour monitoring schedule, severity-specific triage/reme
 
 External validation targets: https://github.com/OpenChain-Project/Telco-WG/blob/main/OpenChain-Telco-SBOM-Guide_1.2_DRAFT_EN.md ; https://www.cyber.gov.au/publication/2026-minimum-elements-for-a-software-bill-of-materials-sbom ; https://github.com/spdx/ntia-conformance-checker . Pin revisions before claiming conformance. The local checks do not substitute for these profiles.
 
-Local authoring environment lacks Cargo, CUE and OPA. Official schemas and GitHub CI execution remain unverified. No repository push or release performed.
+## M1 development and CI baseline
+
+The checked-out initial revision `16940cf` already contains Cargo.lock and
+pins Rust 1.100.1 for x86-64 GNU. The current patch retains both and adds
+version-pinned Python development dependencies and a shared CI bootstrap.
+The source and build SBOM exporters share the corrected SPDX 3.0.1 creator
+and license expression fields.
+
+[GitHub Actions run 46730377397](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46730377397)
+failed in Gemara validation and skipped the existing evidence upload.
+Locally, CUE 0.14.2 rejected the v0.15.1 language version used by Gemara v1.6.0.
+The updated workflow pins CUE 0.15.1 and uploads diagnostic logs separately
+on failure. Confirm execution and artifact retention on a GitHub run of the
+updated workflow.
+
+Local verification on x86-64 Linux with Rust 1.100.1, Python 3.12.14 and Go
+1.26.11 passed the locked target build, executable smoke test, 15 Python
+tests, REUSE lint and all six technical checks. Cargo's test command
+completed with zero Rust unit tests. Both SPDX SBOMs passed SHACL validation,
+both Gemara catalogs and evaluation logs passed CUE validation, and the
+evidence manifest verified. The program checklist still has 69 pending
+items and the policy decision remains blocked.
+
+M1 exit evidence requires a run of the updated workflow on GitHub. After M1,
+begin M2 by reconciling the locked Cargo and ELF inventories with actual
+third-party license texts and native and toolchain distribution obligations.
