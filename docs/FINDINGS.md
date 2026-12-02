@@ -22,6 +22,11 @@ executable only. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
 | In the examined local M2 build, DT_NEEDED included `ld-linux-x86-64.so.2`, `libc.so.6` and `libgcc_s.so.1`. The build SBOM records them as external links. | [Implementation status](IMPLEMENTATION-STATUS.md#m2-build-and-sbom-evidence), [ELF collector](../scripts/binary.py) |
 | The initial collector missed `COPYRIGHT-library.html`. The updated collector captured it and `COPYRIGHT.html`, with installed origins and hashes. The byte-identical diagnostic executable had map evidence of positive-sized sections from members of 14 explicit Rust archives. | [Distribution evidence](M2-DISTRIBUTION-EVIDENCE.md), [Notice collector](../scripts/distribution.py) |
 
+The local SPDX 3.0.1 follow-up linked the actual source and build exporters
+as Tool elements. Both SHACL-valid documents passed local tool linkage and
+version checks against the scripts' SHA-256 digests.
+[Generator measurements](M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)
+
 ## Identified limitations
 
 - GNU ELF direct links and embedded Cargo observations leave the full runtime closure and actual linked static composition unresolved. The license documents collected for a component still require review against its role in distribution.

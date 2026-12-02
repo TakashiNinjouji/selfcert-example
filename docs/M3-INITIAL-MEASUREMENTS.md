@@ -55,3 +55,40 @@ including the real release build and official SHACL for both SBOMs. The
 consistency checks passed for both. Changing one byte in a copy of the
 actual executable caused both profile digest checks to fail. The profile findings are recorded
 independently of the consistency exit code.
+
+## Generator linkage follow-up
+
+The follow-up on `35cb409` links the document's
+`CreationInfo.createdUsing` to SPDX Core `Tool` elements. The source graph
+links the Cargo metadata exporter (`scripts/export.py`). The build graph links
+that exporter and the ELF build exporter (`scripts/binary.py`). SPDX 3.0.1
+`Tool` inherits `name` and `verifiedUsing` from `Element`. The project
+records the SHA-256 of the actual exporter script bytes as its revision,
+using `verifiedUsing` with a `Hash` integrity method. The local version
+check compares the names and revisions of all linked tools to the files
+used for the replay. The digest is a project convention for the version
+identified by Telco §§3.2 and 3.6.
+[SPDX 3.0.1 Tool](https://spdx.github.io/spdx-spec/v3.0.1/model/Core/Classes/Tool/) · [Published Telco verification](M3-TELCO-1.2-VERIFICATION.md)
+
+| Local tool check | Baseline source | Baseline binary | Updated source | Updated binary |
+| --- | --- | --- | --- | --- |
+| Link to named Tool | FAIL | FAIL | PASS | PASS |
+| Exporter revision matches local script | Unchecked | Unchecked | PASS | PASS |
+
+The pinned x86-64 GNU release build, official SHACL on both SBOMs, six
+technical checks and 26 Python tests passed. The tests reject a missing
+or unresolved tool reference and an absent or mismatched script revision.
+The report recorded 16 rule passes and two unknown source executable
+hashes. Author and SBOM signatures, delivery, operational evidence and
+all profile-wide results remain `UNKNOWN`. The quality gate is
+`NOT_READY`.
+
+Use the same [local replay commands](#local-replay). To compare the actual
+script revisions with the values in the Tool nodes, also run:
+
+```bash
+sha256sum scripts/export.py scripts/binary.py
+jq '.["@graph"][] | select(.type == "CreationInfo" or .type == "Tool")' \
+   output/sbom-source.spdx.json output/sbom-binary.spdx.json
+jq '.profiles["Telco-1.2"].checks' output/sbom-quality.json
+```

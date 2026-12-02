@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Evaluate selected requirements for the project's SPDX 3.0.1 export shape."""
 from binary import executable_hashes
+from export import generator_tools
 
 SPDX_CONTEXT = 'https://spdx.org/rdf/3.0.1/spdx-context.jsonld'
 BASELINES = {
@@ -56,12 +57,20 @@ def evaluate(doc, kind, filename, executable=None):
         and all(node.get('specVersion') == '3.0.1' for node in creation)
     )
     version_detail = 'Exact SPDX 3.0.1 JSON-LD context and linked CreationInfo version.'
-    tools = {
-        node['spdxId'] for node in select(graph, 'Tool')
-        if node.get('spdxId') and isinstance(node.get('name'), str) and node['name'].strip()
-    }
+    tools = select(graph, 'Tool')
     using = document_creation[0].get('createdUsing', []) if document_creation else []
-    tool_link = isinstance(using, list) and bool(using) and all(tool in tools for tool in using)
+    linked = [node for node in tools if isinstance(using, list) and node.get('spdxId') in using]
+    tool_link = (
+        isinstance(using, list) and bool(using) and all(isinstance(ref, str) and ref for ref in using)
+        and len(using) == len(set(using)) == len(linked)
+        and {node['spdxId'] for node in linked} == set(using)
+        and all(isinstance(node.get('name'), str) and node['name'].strip() for node in linked)
+    )
+    expected_tools = {tool['name']: tool['verifiedUsing'] for tool in generator_tools(kind).values()}
+    tool_version = (
+        tool_link and len(linked) == len(expected_tools)
+        and {node['name']: node.get('verifiedUsing') for node in linked} == expected_tools
+    )
     phase = len(boms) == 1 and boms[0].get('software_sbomType') == [kind]
     digests = None
     if kind == 'build' and executable is not None:
@@ -78,7 +87,11 @@ def evaluate(doc, kind, filename, executable=None):
             ),
             'toolNameLink': result(
                 '§§3.2, 3.6', tool_link,
-                'Expected createdUsing to resolve to named Tool nodes. Tool version is outside this check.',
+                'Expected createdUsing to resolve to unique named Tool nodes.',
+            ),
+            'toolVersion': result(
+                '§§3.2, 3.6', tool_version,
+                'Expected the linked exporter names and SHA-256 revisions to match the local generator scripts.',
             ),
         },
         'CISA-2026': {
