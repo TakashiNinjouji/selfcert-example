@@ -90,6 +90,13 @@ passed 21 tests. On `35cb409`, 25 Python tests passed and
 (`output/package-gate.log`).
 [Static input provenance](M2-STATIC-PROVENANCE.md)
 
+The `e8463c7` distribution worksheet names candidate materials for each
+unresolved static input and links them to the observed build. The 38
+Python tests passed and `python scripts/distribution.py package` stopped
+at the pending review (`output/package-gate.log`). Exact delivery scope,
+license selections and approval remain pending.
+[Proposed materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |

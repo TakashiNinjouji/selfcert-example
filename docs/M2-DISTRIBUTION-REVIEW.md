@@ -53,10 +53,23 @@ and incomplete independent verification. Actual archive content, ABI support
 and recipient-supplied library assumptions still need verification.
 [Release procedure](BINARY-RELEASE.md) · [Approval record](../compliance/records/binary-review.json)
 
-## Decisions for the current evidence
+## Proposed materials for maintainer review
 
-| Review decision | Evidence to use | Evidence still needed |
-| --- | --- | --- |
-| Select version-matched terms and notices for toolchain `memchr`. | The archive member's source path and the Rust library lockfile point to 2.8.3. The installed library notice identifies 2.8.0. The checked 2.8.3 crate provides both original license texts. | Reconcile the notice discrepancy and check whether the toolchain copy includes changes that affect the material to deliver. |
-| Determine whether Cargo-side `memchr` and `serde_core` require material in the binary package. | Both are archive inputs with no positive-sized member rows. Some `serde_json` output symbols refer to `serde_core` traits. The two original crate versions and terms are pinned. | Establish whether copied or inlined implementation code is present. Review source distribution scope independently. |
-| Decide the native startup material to include. | glibc and GCC package versions, observed sections, source build rules and original terms are recorded. The glibc linking exception is file-specific, and the GCC exception has conditions on the build. | Confirm which sections and license terms apply to the candidate and what material follows from them. The glibc source descriptor signature and same-version binary package remain unverified. |
+The table gives candidates for the observed build. Record the selected
+license, obligations, source or other deliverables, and hashes against the
+actual distribution inventory before approval. Review source delivery
+separately from the executable and any files bundled with it.
+
+| Input and delivery scope | Candidate material | Evidence for review | Open evidence and maintainer decision |
+| --- | --- | --- | --- |
+| Rust toolchain `memchr` 2.8.3, observed in the executable | The original 2.8.3 `COPYING`, the selected `LICENSE-MIT` or `UNLICENSE`, and applicable version-matched attribution. Keep the installed Rust notices available to review the other toolchain content. | The positive-sized archive member's source path and pinned Rust library lockfile point to 2.8.3. The installed library notice identifies 2.8.0. The matching 2.8.3 registry archive contains the original terms. | Confirm whether the toolchain copy has changes affecting delivery and reconcile the 2.8.0 notice. Decide the license branch and whether to add a version-specific notice. |
+| Cargo `memchr` 2.8.3, source or possibly derived binary code | The matching original `COPYING` and selected `LICENSE-MIT` or `UNLICENSE`. The current inventory already contains the first two files; `UNLICENSE` would need explicit inclusion if selected. | The Cargo archive is a separate linker input with zero observed positive-sized member rows. Its lock checksum matches the registry archive. | Check for inlined or copied code before deciding binary scope. Check whether the crate itself is included in the proposed source delivery. |
+| Cargo `serde_core` 1.0.229, source or possibly derived binary code | Original `LICENSE-MIT` or `LICENSE-APACHE` and any applicable notices for the chosen branch. | Zero positive-sized rows from the explicit archive. Symbols in `serde_json` output refer to `serde_core` traits. Both license texts are in the locked registry archive. | Attribute any implementation bytes separately from references to traits. Review source delivery and select terms for the material actually included. |
+| glibc PIE startup objects in the executable | `COPYING.LIB`, copyright and applicable file-level linking grants for the observed sections. Add any required source, attribution or relinking material after review. | Positive-sized `Scrt1.o`, `crti.o` and `crtn.o` sections and patched Debian build rules. The startup and ABI-note sources carry a linking exception. The examined `csu/init.c` header does not carry that exception. | Confirm retained sections and terms for each input. The same-version glibc binary package and Debian source descriptor signature remain unverified. |
+| GCC startup objects in the executable | Original `COPYING3`, `COPYING.RUNTIME` and applicable attribution. Record any additional obligations after checking the exception conditions. | `crtbeginS.o` has positive-sized sections. `crtendS.o` has a zero-sized map entry. Both installed objects match the downloaded Debian package bytes and trace to `libgcc/crtstuff.c`. | Evaluate the GCC exception for the actual Target Code, independent modules and compilation process. Recheck delivery scope if a later build incorporates more sections or ships objects separately. |
+
+The original terms, pinned source locators and input hashes are recorded in
+the static input report. The `e8463c7` inventory matched the prior observed
+inventory SHA-256 `eb46441f34b1e9b8fd104134c8561358b1e064d2160d904702eb1d7c469a28af`.
+The package command again stopped at the pending binary obligations review.
+[Static input provenance](M2-STATIC-PROVENANCE.md)
