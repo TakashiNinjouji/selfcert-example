@@ -10,3 +10,19 @@ Use the checked-in Cargo.lock and rust-toolchain.toml. Follow the local setup
 in [README.md](README.md). Before reporting CI success, verify the run and
 commit in GitHub Actions. Preserve failure diagnostics and enforce the existing
 technical, distribution and declaration gates.
+
+## Documentation and experimental progress
+
+For every substantive implementation change:
+
+- Identify the affected experimental milestones and acceptance criteria.
+- Update docs/IMPLEMENTATION-STATUS.md using verified implementation and test results.
+- Update docs/ROADMAP.md when milestone status changes.
+- Update docs/FINDINGS.md when an experiment produces a meaningful observation, limitation, or unresolved technical question.
+- Update README.md only when the public-facing project overview or milestone summary requires revision.
+
+Distinguish implementation status from verification status.  
+A successful CI run does not by itself establish conformance to a standard.
+Do not mark a milestone as experimentally verified without supporting evidence.
+Treat identified limitations and unsuccessful experiments as potentially valuable findings.
+Keep the documentation technically neutral, concise, and consistent with the experimental purpose of the project.
