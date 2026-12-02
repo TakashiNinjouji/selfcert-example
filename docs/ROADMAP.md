@@ -71,7 +71,7 @@ The maintainer still reviews detection coverage and the method used.
 
 - **Objective.** Bind evidence, workflow identity, scope and authorization, and let a third party verify the resulting assessment and declaration lifecycle.
 - **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Authenticated standing delegation, signed continuous status, declaration issuance and independent replay remain open.
-- **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. Authentic candidate signing, independent replay and verifier rejection cases involving authorization remain unverified. [Manifest](../scripts/manifest.py) · [Archive tests](../tests/test_binary.py)
+- **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. A local Q17 replay used a separate clone and saved evidence and rejected modified inputs. Authentic signing, external replay and authorization verification remain open. [Q17 replay](M7-Q17-REPLAY.md) [Manifest](../scripts/manifest.py) · [Archive tests](../tests/test_binary.py)
 - **Acceptance.** A09–A10, A23–A24, A26–A27.
 - **Open questions.** How should verifiers confirm authorization freshness, exact source and workflow identity, and access to the required evidence? What evidence is sufficient for the OpenChain process?
 
