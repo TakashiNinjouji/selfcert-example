@@ -58,3 +58,10 @@ Timed fixtures confirmed that one recent date can support the ISO/IEC 18974
 recency check while the ISO/IEC 5230 cadence check still needs history.
 Both checks returned `UNKNOWN` on the real empty history.
 [Review date experiment](M4-REVIEW-DATES.md)
+
+## Development RustSec evidence
+
+The Q17 evaluator matched the local scanner output to the development
+commit, lockfile and advisory DB. A synthetic finding still yielded usable
+scan evidence. The human decision and coverage of supplied software
+require separate evidence. [Q17 scan evidence](M4-VULNERABILITY-DETECTION.md)

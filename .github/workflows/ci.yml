@@ -95,6 +95,8 @@ jobs:
             output/gemara-evaluation.json
             output/sbom-quality.json
             output/release-monitor.json
+            output/development-audit.json
+            output/readiness.json
           if-no-files-found: ignore
 
   draft:
