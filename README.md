@@ -9,31 +9,54 @@ To try the approach in your own project, use the language-independent [kit](kit/
 
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
+## Current results
+
+On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Unknown` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](docs/IMPLEMENTATION-STATUS.md#current-figures)
+
 ## Architecture
 
 
 ### Overview
 
-The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents, and "local format" marks project-specific files.
+The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents, and "local" marks project-specific formats.
 
 ```mermaid
-flowchart TD
-    OC["OpenChain ISO/IEC 5230 and 18974<br/>official checklists, 34 + 35 questions"]
-    OC --> L1["L1 Guidance · local format<br/>kit/guidance, 69 entries"]
-    L1 --> L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist controls"]
-    L2 --> L3["L3 Policy · local format<br/>POLICY.md, policies/automation.json"]
-    L3 --> T["L4 Technical activities · CI<br/>Cargo, ELF, REUSE, advisories, SPDX SBOMs"]
-    L3 --> H["L4 Human activities · records<br/>reviews, participants, operations"]
-    T --> L5["L5 Evaluation Logs · Gemara<br/>Passed, Failed or Unknown with message"]
-    H --> L5
-    L5 --> L6["L6 Enforcement · local format<br/>readiness report, release BLOCKED"]
-    L6 --> X["CDXA export<br/>planned SPDX 3.1 export"]
-    X -.-> L7["L7 Audit<br/>signed evaluation of main, planned independent replay"]
-    L7 -.-> D["Planned authorized declaration"]
+flowchart LR
+    subgraph define["Define"]
+        direction TB
+        OC["OpenChain 5230 + 18974<br/>34 + 35 checklist questions"]
+        L1["L1 Guidance · local<br/>69 entries"]
+        L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist"]
+        L3["L3 Policy · local<br/>POLICY.md, parameters"]
+        OC --> L1 --> L2 --> L3
+    end
+    subgraph act["Act"]
+        direction TB
+        T["L4 Technical · CI<br/>build, REUSE, advisories, SBOMs"]
+        H["L4 Human · records<br/>reviews, participants, operations"]
+        M["Supply and monitoring records<br/>evidence branch"]
+        T ~~~ H ~~~ M
+    end
+    subgraph evaluate["Evaluate"]
+        direction TB
+        L5["L5 Evaluation Log · Gemara<br/>Passed, Failed or Unknown"]
+        L6["L6 Enforcement · local<br/>merge gate, release BLOCKED"]
+        L5 --> L6
+    end
+    subgraph attest["Attest"]
+        direction TB
+        X["CDXA export<br/>CycloneDX 1.7"]
+        L7["L7 Audit<br/>signed evaluation of main"]
+        D["Authorized declaration"]
+        X --> L7 -.-> D
+    end
+    L3 --> T & H
+    T & H & M --> L5
+    L5 --> X
     classDef gemara stroke-width:3px;
     classDef planned stroke-dasharray: 5 5;
     class L2,L5 gemara;
-    class X,L7,D planned;
+    class D planned;
 ```
 
 ### Components
@@ -51,6 +74,9 @@ flowchart TD
 | SBOM consistency | Comparison of SBOM claims with build evidence | [scripts/sbom_quality.py](scripts/sbom_quality.py) |
 | Checklist evaluation | Evaluation of review records and technical results per entry | [scripts/assess_checklist.py](scripts/assess_checklist.py) |
 | Decision | Fail-closed readiness, declaration and release status | [scripts/decision.py](scripts/decision.py) |
+| Supply and monitoring records | Append-only record of each supply event and monitoring run, read by the `supply` and `monitor` checks | [scripts/supply_records.py](scripts/supply_records.py), [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence) |
+| CDXA export | CycloneDX 1.7 attestations for all 69 items, validated against the pinned schema | [kit/export/cdxa.py](kit/export/cdxa.py) |
+| Signing and verification | GitHub artifact attestation of each evaluation of `main`, and a verifier for third parties | [scripts/verify_evidence.py](scripts/verify_evidence.py), [docs/VERIFY-EVIDENCE.md](docs/VERIFY-EVIDENCE.md) |
 | Pipeline | Triggers, gates, evidence upload and draft release jobs | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
                                                         
@@ -70,7 +96,7 @@ python scripts/sbom_quality.py
 python scripts/decision.py > output/decision.json
 ```
 
-Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. [Verified implementation status](docs/IMPLEMENTATION-STATUS.md)
+Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. When the schedule does not run, the maintainer can start the same monitoring by hand on `main`. [Verified implementation status](docs/IMPLEMENTATION-STATUS.md)
 ## Applying Gemara to OpenChain self-certification
 
 ### How Gemara is used
@@ -104,7 +130,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 ### Current challenges
 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
-- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats, and audit (L7) is not implemented.
+- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats. Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
 - 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
@@ -116,16 +142,20 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - SPDX 3.0.1 source and build SBOMs that pass official-model SHACL validation and consistency checks against Cargo and ELF evidence. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
 - Gemara catalogs and evaluation logs that pass CUE validation, plus review-record checks for age and digests
 - A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](kit/README.md)
+- Maintainer reviews for 67 of the 69 items, each bound to the digests of the reviewed files, with the merge gate and the supply records in operation
+- Append-only supply and monitoring records on the `evidence` branch, and a signed evaluation of every push to `main`. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980)
+- A CycloneDX 1.7 attestation export of all 69 items, validated against the pinned schema
 - A fail-closed decision report, a local digest manifest and an archive verifier tested with synthetic fixtures
 - A CRA-inspired deadline calculation that runs on synthetic events only
 
 ### What remains open
 
 - Assessment against the published OpenChain Telco SBOM Guide 1.2, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three results remain `UNKNOWN`. [Profile verification plan](docs/M3-PROFILE-BASELINES.md)
-- The mapping audit, substantive rules, GitHub operational evidence and all 69 item decisions
+- The mapping audit, substantive rules and the two completeness affirmations
+- A working six-hour schedule. GitHub has not started a scheduled run since 2026-12-01, so monitoring currently relies on manual runs. [Findings](docs/FINDINGS.md)
 - Monitoring of released revisions, exception tracking and corrective-action evidence
-- Verification of signing on `main`, the SPDX 3.1 exporter and a synthetic private-policy scenario
-- Authenticated authorization, signed status, independent replay and a reviewed release candidate
+- The SPDX 3.1 exporter and a synthetic private-policy scenario
+- Authenticated authorization, independent verification outside CI and a reviewed release candidate
 
 ### Possible next steps
 
