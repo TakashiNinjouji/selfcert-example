@@ -40,6 +40,20 @@ pending items are OC-18974-20 and OC-18974-33, which need the first
 scheduled monitoring record, OC-18974-35 and OC-5230-34 on completed
 program reviews, and the two completeness affirmations.
 
+Because the schedule has not run, the maintainer added one sentence to the
+monitoring paragraph of `compliance/PROCEDURES.md` allowing a manual
+monitoring run on `main`. The change invalidated the 31 `yes` reviews that
+cite the procedures, and the maintainer re-recorded them with the new
+digest. The maintainer then recorded completed program conformance reviews
+for both standards on 2026-12-03, with the next due on 2027-12-03, and
+answered `yes` for OC-18974-20, OC-18974-33, OC-5230-34 and OC-18974-35.
+The manual monitoring run on `7d7e054` wrote and signed the first
+monitoring record. On the branch with these records, `supply` and
+`monitor` passed and 67 items were `Passed`. The two completeness
+affirmations, OC-5230-33 and OC-18974-34, remain `Unknown` because no
+affirmation is recorded. The decision remained `NOT_DECLARED`.
+[Monitoring run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Branch run 46965390983](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46965390983)
+
 Before adoption, the maintainer must confirm the pre-supply process,
 choose durable storage for supply records and confirm how failed checks
 will keep a PR unmerged or a release unpublished. GitHub currently
