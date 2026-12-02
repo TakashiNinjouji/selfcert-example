@@ -84,10 +84,13 @@ the Evaluation Log against the pinned Gemara v1.6.0 schema with CUE
 v0.15.1, and uploads `selfcert-evaluation`. `kit/examples/minimal/` is
 the `init` output for `example` and `example-maintainer`, under CC0-1.0.
 The non-required `kit-example` job in `ci.yml` evaluates it with the
-workflow at the tested commit. Locally, all 69 example items were
-`Unknown`, the decision stayed `NOT_DECLARED` and `BLOCKED`, and both
-documents passed CUE validation. The workflow has not yet run in GitHub
-Actions.
+workflow at the tested commit. In a manually dispatched run on
+`ed72182`, the job checked out the kit at that commit, matched the pinned
+Gemara commit and passed both CUE validations. All 69 example items were
+`Unknown`, the decision stayed `NOT_DECLARED` and `BLOCKED`, and
+`selfcert-evaluation` held the log, `readiness.json` and
+`decision.json`. `evaluate` passed in the same run.
+[Run 46923708754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46923708754)
 
 Later steps: CDXA export of the evaluation log, and signing with
 independent verification.
