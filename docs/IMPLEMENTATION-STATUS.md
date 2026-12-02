@@ -143,6 +143,12 @@ answers are still `pending`. Published-revision scans and detection coverage
 of supplied software remain open.
 [Q17 evidence check](M4-VULNERABILITY-DETECTION.md)
 
+The Q17 replay on `a311cd3` matched the saved machine result in a separate
+local Git clone. Run `python scripts/replay_q17.py --help` for the checkout,
+evidence and independent manifest digest inputs. The 49 Python tests
+passed. Signature, workflow identity and delegation are unverified and
+remain M8 prerequisites. [Inputs, replay commands and results](M7-Q17-REPLAY.md)
+
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
 events and sends no reports. The Telco 1.2 draft and published text are

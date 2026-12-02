@@ -75,3 +75,11 @@ The Q17 evaluator matched the local scanner output to the development
 commit, lockfile and advisory DB. A synthetic finding still yielded usable
 scan evidence. The human decision and coverage of supplied software
 require separate evidence. [Q17 scan evidence](M4-VULNERABILITY-DETECTION.md)
+
+## Q17 replay boundary
+
+The stored scan was sufficient for a separate checkout to reproduce the
+Q17 machine result without a fresh advisory database. The independent
+commit and manifest digest inputs support an integrity check. Validating
+the producer's identity requires signed provenance.
+[Q17 replay](M7-Q17-REPLAY.md)
