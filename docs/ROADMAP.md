@@ -48,8 +48,8 @@ recorded for the rule design phase. [Checklist crosswalk](M4-CHECKLIST-CROSSWALK
 ## M5 Security and Enforcement
 
 - **Objective.** Monitor supported releases and route findings, expired evidence and unresolved issues through traceable enforcement and recovery.
-- **Implementation.** Partially implemented. RustSec scans run in CI against the checkout. The six-hour workflow is configured, and synthetic CRA deadline scenarios produce simulated results. Released-revision monitoring, exception tracking and lifecycle updates remain open.
-- **Verification.** CI ran dependency scans and the synthetic scenario. Local tests exercised deadline calculations. Actual vulnerability triage, scheduled monitoring of a supported release and corrective-action replay remain unverified. [CI workflow](../.github/workflows/ci.yml) · [Synthetic events](../examples/cra-events.json)
+- **Implementation.** Partially implemented. RustSec scans run in CI against the checkout. The six-hour workflow is configured, and synthetic CRA deadline scenarios produce simulated results. The scheduled observer resolves the latest published release and records the RustSec result for its immutable Cargo.lock. Exception tracking and lifecycle updates remain open. [Release monitor](M5-RELEASE-MONITOR.md)
+- **Verification.** CI ran dependency scans and the synthetic scenario. Local tests exercised deadline calculations. The local observer returned `NO_TARGET` and fixtures exercised release scans. The scheduled path on GitHub, vulnerability triage and corrective-action replay remain unverified. [CI workflow](../.github/workflows/ci.yml) · [Synthetic events](../examples/cra-events.json)
 - **Acceptance.** A12, A20–A21, A25.
 - **Open questions.** How should advisory findings be distinguished from inaccessible feeds and failed scans? What public-safe evidence demonstrates an exception was resolved?
 
