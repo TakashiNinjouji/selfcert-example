@@ -20,8 +20,11 @@ new package version. The local decision remained `BLOCKED` and
 Version 1.0 describes two supply tiers, role-holder participation,
 policy awareness, and pre-supply license and security review. It also
 defines the review, resource and evidence-retention procedures.
-Adoption is pending in OC-5230-01 and OC-18974-01. All 69 answers remain
-`pending`.
+Adoption is pending in OC-5230-01 and OC-18974-01. On 2026-12-03 the
+maintainer answered `yes` for 17 items whose evidence is the policy, the
+procedures, `SECURITY.md` and `CONTRIBUTING.md`, with a rationale and the
+digests of the reviewed files. A local evaluation on that date reported
+those 17 items `Passed`. The other 52 answers remain `pending`.
 
 Before adoption, the maintainer must confirm the pre-supply process,
 choose durable storage for supply records and confirm how failed checks

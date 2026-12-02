@@ -74,7 +74,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     technical = read(CONFIG['technicalResults'])
     item_hooks, evidence_hooks = hooks(review_development_audit(ROOT, OUT, technical))
-    report = selfcert.run(CONFIG, args.as_of, root=ROOT, item_hooks=item_hooks,
+    report = selfcert.run(CONFIG, args.as_of or selfcert.today(CONFIG), root=ROOT, item_hooks=item_hooks,
                           evidence_hooks=evidence_hooks, reader=lambda path: read(path), technical=technical,
                           conditions=conditions())
     print(json.dumps(report['coverage']), report['readiness'])

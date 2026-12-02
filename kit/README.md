@@ -133,6 +133,10 @@ answer or a failed technical check gives `Failed`. Every other case gives
 See the root [selfcert.json](../selfcert.json) for the sample project's
 configuration.
 
+Set `timezone` in `selfcert.json`, for example `Asia/Tokyo`, so that a
+review dated in the maintainer's local time is not treated as future-dated
+by a runner in UTC.
+
 ## Limits
 
 - Every item needs a maintainer review. Technical checks can fail an item
