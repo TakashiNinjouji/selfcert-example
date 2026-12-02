@@ -201,6 +201,17 @@ an unreadable file was added to the branch, both checks failed and named
 it.
 [Kit](../kit/README.md)
 
+## Periodic review date rule (M4)
+
+The ISO/IEC 5230 Q34 date check now uses the ISO/IEC 18974 Q35 rule: the
+latest completed review must fall within the 18 calendar months before the
+evaluation date. It no longer needs two completed dates, so a first
+declaration can pass it with one review. Gaps between earlier reviews are
+no longer checked. All 97 local Python tests passed. Both items remain
+`Unknown` because `compliance/records/conformance.json` has no completed
+review and both answers are `pending`.
+[Review date rule](M4-REVIEW-DATES.md#one-rule-for-both-questions)
+
 ## CI tool cache (M1)
 
 In run 46899249033 the `evaluate` job took about five minutes. Installing

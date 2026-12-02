@@ -20,26 +20,23 @@ def completed(standard, when):
 
 
 class ReviewDates(unittest.TestCase):
-    def test_5230_checks_history_even_if_latest_review_is_recent(self):
-        recent = completed('5230', '2026-10-01')
-        self.assertEqual(check_dates(LICENSE, [recent], AS_OF)['status'], 'UNKNOWN')
-        self.assertEqual(check_dates(LICENSE, [recent, recent], AS_OF)['status'], 'UNKNOWN')
-        for older, expected in [('2025-04-01', 'PASS'), ('2025-03-31', 'FAIL')]:
-            with self.subTest(older=older):
-                result = check_dates(LICENSE, [recent, completed('5230', older)], AS_OF)
-                self.assertEqual(result['status'], expected)
-                self.assertEqual(result['checks']['currentInterval'], 'PASS')
+    def test_both_accept_one_completed_review_with_inclusive_cutoff(self):
+        for item, standard in [(LICENSE, '5230'), (SECURITY, '18974')]:
+            for when, expected in [('2026-12-02', 'PASS'), ('2025-06-02', 'PASS'), ('2025-06-01', 'FAIL')]:
+                with self.subTest(item=item, when=when):
+                    result = check_dates(item, [completed(standard, when)], AS_OF)
+                    self.assertEqual(result['status'], expected)
+                    self.assertEqual(list(result['checks']), ['latestWithin18Months'])
 
-    def test_5230_current_deadline_clamps_end_of_month(self):
-        history = [completed('5230', '2024-02-29'), completed('5230', '2025-08-29')]
-        self.assertEqual(check_dates(LICENSE, history, date(2027, 2, 28))['status'], 'PASS')
-        self.assertEqual(check_dates(LICENSE, history, date(2027, 3, 1))['status'], 'FAIL')
+    def test_latest_review_decides_and_gaps_are_not_checked(self):
+        history = [completed('5230', '2020-01-01'), completed('5230', '2026-10-01')]
+        self.assertEqual(check_dates(LICENSE, history, AS_OF)['status'], 'PASS')
+        self.assertEqual(check_dates(LICENSE, history, AS_OF)['completedDates'], ['2020-01-01', '2026-10-01'])
 
-    def test_18974_accepts_one_completed_review_with_inclusive_cutoff(self):
-        for when, expected in [('2026-12-02', 'PASS'), ('2025-06-02', 'PASS'), ('2025-06-01', 'FAIL')]:
-            with self.subTest(when=when):
-                result = check_dates(SECURITY, [completed('18974', when)], AS_OF)
-                self.assertEqual(result['status'], expected)
+    def test_cutoff_clamps_end_of_month(self):
+        review = [completed('5230', '2025-08-31')]
+        self.assertEqual(check_dates(LICENSE, review, date(2027, 2, 28))['status'], 'PASS')
+        self.assertEqual(check_dates(LICENSE, review, date(2027, 3, 1))['status'], 'FAIL')
 
     def test_no_completed_date_from_missing_future_planned_or_other_standard(self):
         for item, standard, other in [(LICENSE, '5230', '18974'), (SECURITY, '18974', '5230')]:
