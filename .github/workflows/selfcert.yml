@@ -1,7 +1,7 @@
 name: selfcert kit evaluation
 # Reusable workflow: evaluate a project's maintainer reviews with the kit,
 # validate the Gemara documents, export CycloneDX attestations and upload the
-# results. It never declares conformance.
+# results. With attest: true it also signs them. It never declares conformance.
 on:
   workflow_call:
     inputs:
@@ -21,8 +21,12 @@ on:
         description: Commit, tag or branch of the kit; pin a commit SHA
         type: string
         default: main
-permissions:
-  contents: read
+      attest:
+        description: Sign the results with a GitHub artifact attestation (the caller grants id-token and attestations write)
+        type: boolean
+        default: false
+# No workflow-level permissions: the attest job uses what the caller grants,
+# so a caller that does not attest can keep contents: read.
 jobs:
   selfcert:
     runs-on: ubuntu-24.04
@@ -91,3 +95,42 @@ jobs:
             ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/decision.json
             ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/selfcert.cdxa.json
           if-no-files-found: warn
+
+  attest:
+    if: ${{ inputs.attest }}
+    needs: selfcert
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREDICATE_TYPE: https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1
+      SIGNER: ${{ inputs.kit-repository }}/.github/workflows/selfcert.yml
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: selfcert-evaluation
+          path: output
+      - name: Build predicate
+        run: |
+          jq -n --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            --slurpfile decision output/decision.json --slurpfile readiness output/readiness.json \
+            '{commit: $commit, runId: $run, declarationStatus: $decision[0].declarationStatus,
+              coverage: $readiness[0].coverage}' > predicate.json
+      - name: Attest evaluation
+        id: attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            output/gemara-checklist-evaluation.json
+            output/readiness.json
+            output/selfcert.cdxa.json
+          predicate-type: ${{ env.PREDICATE_TYPE }}
+          predicate-path: predicate.json
+      - name: Verify signatures
+        env:
+          BUNDLE: ${{ steps.attestation.outputs.bundle-path }}
+        run: |
+          for f in gemara-checklist-evaluation.json readiness.json selfcert.cdxa.json; do
+            gh attestation verify "output/$f" --repo "$GITHUB_REPOSITORY" --signer-workflow "$SIGNER" \
+              --predicate-type "$PREDICATE_TYPE" --bundle "$BUNDLE" > /dev/null
+          done
+          echo "Signed: $SIGNER for $GITHUB_REPOSITORY at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

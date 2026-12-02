@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 import datetime as dt
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -77,6 +80,57 @@ class SupplyRecords(unittest.TestCase):
                                     lock_digest=lambda c: LOCK)
             self.assertEqual((record['evaluation']['result'], record['lockfileSha256']), ('failure', LOCK))
             self.assertEqual((record['digests'], record['technical']), ({}, []))
+
+    def signed_outputs(self, out):
+        for name in s.ATTESTED:
+            (out / name).write_text(json.dumps({'name': name}))
+        (out / 'readiness.json').write_text(json.dumps({'status': 'NOT_DECLARED', 'coverage': {}}))
+
+    def test_passed_record_names_the_attestation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.signed_outputs(out)
+            with unittest.mock.patch.dict(os.environ, {'GITHUB_REPOSITORY': 'owner/repo'}):
+                record = s.build_record('supply', out, commit=HEAD, when=AT, result='success',
+                                        lock_digest=lambda c: LOCK)
+                failed = s.build_record('supply', out, commit=HEAD, when=AT, result='failure',
+                                        lock_digest=lambda c: LOCK)
+            self.assertEqual(record['attestation'], {
+                'signerWorkflow': 'owner/repo/.github/workflows/ci.yml',
+                'predicateType': s.PREDICATE_TYPE,
+                'subjects': list(s.ATTESTED),
+                'copies': 'records/supply/20261203T120000Z-aaaaaaaaaaaa/',
+            })
+            self.assertTrue(set(s.ATTESTED) <= set(record['digests']))
+            self.assertNotIn('attestation', failed)
+
+    def test_append_stores_copies_and_ledger_skips_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git = lambda *a: subprocess.run(['git', '-C', str(root / 'repo'), *a], check=True, capture_output=True)
+            subprocess.run(['git', 'init', '-q', '--bare', str(root / 'remote.git')], check=True)
+            subprocess.run(['git', 'init', '-q', str(root / 'repo')], check=True)
+            (root / 'repo' / 'README.md').write_text('main\n')
+            git('add', 'README.md')
+            git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'init')
+            git('remote', 'add', 'origin', str(root / 'remote.git'))
+            out = root / 'out'
+            out.mkdir()
+            self.signed_outputs(out)
+            record = s.build_record('supply', out, commit=HEAD, when=AT, result='success', lock_digest=lambda c: LOCK)
+            cwd = os.getcwd()
+            os.chdir(root / 'repo')
+            try:
+                s.append(record, root / 'ledger', out=out)
+                git('fetch', '-q', 'origin', f'{s.BRANCH}:{s.REMOTE_REF}')
+                records, invalid = s.ledger_records()
+            finally:
+                os.chdir(cwd)
+            self.assertEqual((len(records), invalid), (1, []))
+            copy = subprocess.run(['git', '-C', str(root / 'repo'), 'show',
+                                   f'{s.REMOTE_REF}:{record["attestation"]["copies"]}readiness.json'],
+                                  check=True, capture_output=True).stdout
+            self.assertEqual(s.sha256(copy), record['digests']['readiness.json'])
 
 
 if __name__ == '__main__':

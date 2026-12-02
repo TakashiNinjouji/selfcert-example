@@ -168,6 +168,52 @@ jobs:
           SELFCERT_EVALUATION_RESULT: ${{ needs.evaluate.result }}
         run: python3 scripts/supply_records.py append --kind ${{ github.event_name == 'schedule' && 'monitor' || 'supply' }}
 
+  attest:
+    # Sign the evaluation that the ledger recorded. A separate job, so that
+    # a signing failure leaves the record in place.
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    needs: [evaluate, ledger]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PREDICATE_TYPE: https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1
+    steps:
+      - name: Download this run's evidence
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name compliance-evidence --dir output
+      - name: Build predicate
+        run: |
+          jq -n --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            --slurpfile decision output/decision.json --slurpfile readiness output/readiness.json \
+            '{commit: $commit, runId: $run, declarationStatus: $decision[0].declarationStatus,
+              coverage: $readiness[0].coverage}' > predicate.json
+          cat predicate.json
+      - name: Attest evaluation
+        id: attestation
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            output/gemara-checklist-evaluation.json
+            output/readiness.json
+            output/selfcert.cdxa.json
+          predicate-type: ${{ env.PREDICATE_TYPE }}
+          predicate-path: predicate.json
+      - name: Verify signatures
+        env:
+          BUNDLE: ${{ steps.attestation.outputs.bundle-path }}
+        run: |
+          for f in gemara-checklist-evaluation.json readiness.json selfcert.cdxa.json; do
+            gh attestation verify "output/$f" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
+              --predicate-type "$PREDICATE_TYPE" --source-ref refs/heads/main \
+              --bundle "$BUNDLE" --format json > "verify-$f"
+            jq -e --arg commit "$GITHUB_SHA" 'any(.[]; .verificationResult.statement.predicate.commit == $commit)' "verify-$f"
+          done
+
   draft:
     if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && inputs.draft_release && github.ref == 'refs/heads/main' && github.repository == 'TakashiNinjouji/selfcert-example'
     needs: evaluate

@@ -6,7 +6,9 @@
   python scripts/supply_records.py check                  # add supply and monitor results
 
 Records hold public-safe digests and results only, for passed and failed
-evaluations alike. This script only adds new files to the evidence branch.
+evaluations alike. After a passed evaluation, the record also names the
+attestation that the `attest` job creates, and copies of the signed files
+are stored next to it. This script only adds new files to the evidence branch.
 The repository ruleset blocks deleting the branch and rewriting its history;
 nothing checks that later commits leave existing records unchanged.
 """
@@ -29,6 +31,10 @@ DIGESTED = ('Cargo.lock', 'cargo-metadata.json', 'sbom-source.spdx.json', 'sbom-
             'development-audit.json', 'audit.log', 'distribution-inventory.json', 'release-monitor.json',
             'gemara-evaluation.json', 'gemara-checklist-evaluation.json', 'readiness.json', 'decision.json',
             'selfcert.cdxa.json')
+# Files the attest job signs. Their digests are in the record's digests.
+ATTESTED = ('gemara-checklist-evaluation.json', 'readiness.json', 'selfcert.cdxa.json')
+PREDICATE_TYPE = 'https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1'
+SIGNER_WORKFLOW = '.github/workflows/ci.yml'
 
 
 def git(*args, check=True):
@@ -59,7 +65,7 @@ def build_record(kind, out=OUT, commit=None, when=None, result=None, lock_digest
     readiness = json.loads((out / 'readiness.json').read_text()) if (out / 'readiness.json').is_file() else {}
     audit = json.loads((out / 'development-audit.json').read_text()) if (out / 'development-audit.json').is_file() else {}
     server, repo, run = os.getenv('GITHUB_SERVER_URL'), os.getenv('GITHUB_REPOSITORY'), os.getenv('GITHUB_RUN_ID')
-    return {
+    record = {
         'schema': SCHEMA,
         'kind': kind,
         'commit': commit,
@@ -74,6 +80,14 @@ def build_record(kind, out=OUT, commit=None, when=None, result=None, lock_digest
         'checklist': {'technicalResult': readiness.get('technicalResult'), 'coverage': readiness.get('coverage'),
                       'pending': readiness.get('pending'), 'status': readiness.get('status')},
     }
+    if result == 'success' and all(name in digests for name in ATTESTED):
+        record['attestation'] = {
+            'signerWorkflow': f'{repo}/{SIGNER_WORKFLOW}' if repo else SIGNER_WORKFLOW,
+            'predicateType': PREDICATE_TYPE,
+            'subjects': list(ATTESTED),
+            'copies': copies_path(record),
+        }
+    return record
 
 
 def record_path(record):
@@ -81,7 +95,12 @@ def record_path(record):
     return f"records/{record['kind']}/{stamp}-{record['commit'][:12]}.json"
 
 
-def append(record, workdir):
+def copies_path(record):
+    """Directory on the evidence branch that holds copies of the signed files."""
+    return record_path(record)[:-len('.json')] + '/'
+
+
+def append(record, workdir, out=OUT):
     """Write the record into a checkout of the evidence branch and push it."""
     workdir = Path(workdir)
     fetched = subprocess.run(['git', 'fetch', '--no-tags', 'origin', f'{BRANCH}:{REMOTE_REF}'],
@@ -102,6 +121,14 @@ def append(record, workdir):
         raise SystemExit('Record already exists: ' + record_path(record))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(record, indent=2) + '\n')
+    if 'attestation' in record:
+        copies = workdir / record['attestation']['copies']
+        copies.mkdir()
+        for name in record['attestation']['subjects']:
+            data = (out / name).read_bytes()
+            if sha256(data) != record['digests'][name]:
+                raise SystemExit('Signed file changed after the record was built: ' + name)
+            (copies / name).write_bytes(data)
     run = lambda *a: subprocess.run(['git', '-C', str(workdir), *a], check=True, capture_output=True, text=True)
     run('add', '-A')
     run('-c', 'user.name=github-actions[bot]',
@@ -116,7 +143,9 @@ def ledger_records(ref=REMOTE_REF):
     """Return (records, invalid names) on the fetched evidence branch, or (None, []) if it is absent."""
     if subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref], capture_output=True).returncode:
         return None, []
-    names = [n for n in git('ls-tree', '-r', '--name-only', ref, 'records/').splitlines() if n.endswith('.json')]
+    # Records sit at records/<kind>/<name>.json; deeper files are copies of signed outputs.
+    names = [n for n in git('ls-tree', '-r', '--name-only', ref, 'records/').splitlines()
+             if n.endswith('.json') and n.count('/') == 2]
     records, invalid = [], []
     for name in names:
         try:
