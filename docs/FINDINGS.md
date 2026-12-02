@@ -37,7 +37,7 @@ and recorded 19 wording or evidence gaps and 11 scope decisions.
 
 - The published Telco 1.2 baseline adds SPDX 3.0.1 to the earlier draft's SPDX 2.2 and 2.3 scope. Can one author-signed envelope satisfy the mandatory §3.2 requirement and supply the evidence for the §3.13 recommendation? [Telco verification table](M3-TELCO-1.2-VERIFICATION.md)
 - CISA's hash element refers to executable artifact bytes. BSI's deployable SHA-512 field depends on file and delivery scope. Which observed artifacts can be bound to both expectations, and where must the result record missing evidence or an applicability condition? [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)
-- How can linker observations, Rust distribution notices and the exact toolchain revision be tied to bytes and obligations in the candidate archive?
+- The Rust 1.100.1 library lockfile and the observed toolchain `memchr` member path name 2.8.3, while the installed library notice names 2.8.0. Which version-matched notices and additional materials should accompany the actual candidate? [Static input provenance](M2-STATIC-PROVENANCE.md)
 - Which SBOM guideline requirements can be determined from SPDX data, which require additional operational evidence, and how should ambiguous requirements be represented?
 - How much of the canonical assessment record maps to CycloneDX 1.7 declarations and SPDX 3.1 RC1 terms without losing information about scope, applicability or the assessor's decision?
 - What evidence can safely be published when policies or review records are private? Which parts of the evaluation could a recipient replay from the public evidence alone?

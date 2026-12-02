@@ -80,6 +80,16 @@ of exact native and Rust source attribution, possible incorporated Cargo
 code and the actual archive contents remains open.
 [Distribution review readiness](M2-DISTRIBUTION-REVIEW.md#evidence-recheck-and-review-readiness)
 
+A clean `0aef363` diagnostic and normal build matched on SHA-256 and SHA-512.
+The link map, Rust lockfile and archive member evidence distinguish the
+toolchain and Cargo `memchr` 2.8.3 inputs, and expose a 2.8.0 installed
+notice entry. Debian source rules and original terms were inspected for
+the observed glibc and GCC startup objects. The original evidence run
+passed 21 tests. On `35cb409`, 25 Python tests passed and
+`python scripts/distribution.py package` again stopped at pending review
+(`output/package-gate.log`).
+[Static input provenance](M2-STATIC-PROVENANCE.md)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
