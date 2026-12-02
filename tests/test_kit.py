@@ -106,8 +106,8 @@ class Kit(unittest.TestCase):
     def test_sample_project_counts(self):
         config = selfcert.load_config(REPO / 'selfcert.json')
         rows = selfcert.load_rows(config, REPO)
-        self.assertEqual(sum(r['method'] == 'manual' for r in rows), 55)
-        self.assertEqual(sum(r['method'] == 'hybrid' for r in rows), 14)
+        self.assertEqual(sum(r['method'] == 'manual' for r in rows), 54)
+        self.assertEqual(sum(r['method'] == 'hybrid' for r in rows), 15)
 
 
 class Init(unittest.TestCase):

@@ -53,9 +53,13 @@ jobs:
           bash scripts/bootstrap-ci.sh 2>&1 | tee output/bootstrap.log
       - name: Evaluate technical controls
         shell: bash
+        env:
+          SELFCERT_BEFORE_SHA: ${{ github.event.before }}
+          SELFCERT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           python -m unittest discover -s tests -v 2>&1 | tee output/python-tests.log
           python scripts/run_checks.py
+          python scripts/supply_records.py check
           python kit/evaluate/catalog.py --check
           python scripts/assess_checklist.py
           python scripts/sbom_quality.py
@@ -118,6 +122,37 @@ jobs:
             output/development-audit.json
             output/readiness.json
           if-no-files-found: ignore
+
+  ledger:
+    # Append-only supply and monitoring records on the evidence branch,
+    # including runs whose evaluation failed.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: evidence-ledger
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download this run's evidence
+        if: needs.evaluate.result == 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: compliance-evidence
+          path: output
+      - name: Download this run's failure diagnostics
+        if: needs.evaluate.result != 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: ci-diagnostics
+          merge-multiple: true
+          path: output
+      - name: Append record
+        env:
+          SELFCERT_EVALUATION_RESULT: ${{ needs.evaluate.result }}
+        run: python3 scripts/supply_records.py append --kind ${{ github.event_name == 'schedule' && 'monitor' || 'supply' }}
 
   draft:
     if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && inputs.draft_release && github.ref == 'refs/heads/main' && github.repository == 'TakashiNinjouji/selfcert-example'

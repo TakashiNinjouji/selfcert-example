@@ -83,9 +83,9 @@ The diagram traces one entry that combines technical checks with a human review.
 flowchart TD
     Q["OpenChain ISO/IEC 5230 checklist<br/>question 21"] --> E["OC-5230-21 · Component records<br/>method: hybrid"]
     E --> C["Gemara checklist control<br/>requirement OC-5230-21-01"]
-    C --> TC["Technical checks in CI<br/>sbom, binary"]
+    C --> TC["Technical checks in CI<br/>sbom, binary, supply"]
     C --> RV["Maintainer review record<br/>answer, reviewer, rationale, date"]
-    RV --> EV["Reviewed evidence with SHA-256<br/>releases.json, binary-review.json"]
+    RV --> EV["Reviewed evidence with SHA-256<br/>PROCEDURES.md, binary-review.json if distributed"]
     TC --> R["Evaluation result<br/>Passed, Failed or Unknown"]
     RV --> R
     EV --> R
@@ -106,7 +106,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
 - Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats, and audit (L7) is not implemented.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
-- 55 of the 69 entries currently rely on manual review alone, and the remaining 14 combine review with technical checks. Where the boundary of automation should lie remains an open question.
+- 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
 ## Current status
 

@@ -17,7 +17,9 @@
     "sbom",
     "license",
     "audit",
-    "binary"
+    "binary",
+    "supply",
+    "monitor"
   ],
   "policyParameters": "policies/automation.json",
   "records": {
@@ -29,5 +31,13 @@
       "compliance/records/vulnerabilities.json"
     ]
   },
-  "output": "output"
+  "output": "output",
+  "gatingChecks": [
+    "reuse",
+    "build",
+    "sbom",
+    "license",
+    "audit",
+    "binary"
+  ]
 }
