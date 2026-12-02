@@ -39,6 +39,28 @@ validations and `actionlint`. `python scripts/assess_checklist.py --as-of
 `BLOCKED` and `NOT_DECLARED`. The draft's GitHub `evaluate` result is
 pending a push.
 
+## Reusable kit
+
+The language-independent core now lives in `kit/`. The checklist index
+and the Gemara v1.6.0 catalog of 69 controls are defined once. The
+catalog is generated from the index and checked in CI. The sample
+project keeps its evidence mapping in `compliance/checklist.json` and
+its paths and settings in `selfcert.json`. Its Q17 RustSec and binary
+approval checks remain project hooks, and its SBOM quality gate remains
+a project blocker.
+
+A one-time comparison with the previous evaluator gave identical
+results for 15 scenarios. They covered pending, negative, technical
+failure, digest, reviewer, record template, binary, Q17, conformance
+date and completeness cases, plus both decision paths. Locally, 63
+Python tests and `reuse lint` passed. The pinned Rust toolchain and CUE
+were not available locally, so the technical checks and Gemara
+validation rely on CI. All 69 reviews remain `pending`.
+
+Later steps: templates and `init`, a reusable workflow, CDXA export of
+the evaluation log, and signing with independent verification.
+[Kit](../kit/README.md)
+
 ## M1 development and CI baseline
 
 The checked-out initial revision `16940cf` already contains Cargo.lock and

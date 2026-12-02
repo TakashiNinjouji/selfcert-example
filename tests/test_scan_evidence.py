@@ -9,7 +9,7 @@ from datetime import date
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from assess_checklist import evaluate, read
+from assess_checklist import evaluate, load_rows, read
 from monitor_release import audit_observation
 from scan_evidence import check_evidence, collect_development_audit, sha256
 
@@ -50,7 +50,7 @@ class ScanEvidenceTest(unittest.TestCase):
         self.assertEqual(report['status'], 'PASS')
         self.assertEqual(report['scannerStatus'], 'FINDINGS')
 
-        rows = read('compliance/checklist.json')
+        rows = load_rows()
         reviews = read('compliance/records/assessments.json')
         technical = [{'id': name, 'exit': int(name == 'audit')}
                      for name in ('reuse', 'build', 'sbom', 'license', 'audit', 'binary')]

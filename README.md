@@ -17,7 +17,7 @@ The application is deliberately trivial. The subject of the experiment is the co
 ```mermaid
 flowchart TD
     OC["OpenChain ISO/IEC 5230 and 18974<br/>official checklists, 34 + 35 questions"]
-    OC --> L1["L1 Guidance · local format<br/>compliance/checklist.json, 69 entries"]
+    OC --> L1["L1 Guidance · local format<br/>kit/guidance, 69 entries"]
     L1 --> L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist controls"]
     L2 --> L3["L3 Policy · local format<br/>POLICY.md, policies/automation.json"]
     L3 --> T["L4 Technical activities · CI<br/>Cargo, ELF, REUSE, advisories, SPDX SBOMs"]
@@ -40,8 +40,9 @@ flowchart TD
 | --- | --- | --- |
 | Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src/), [Cargo.lock](Cargo.lock) |
 | Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
-| Checklist mapping | 69 local entries that refer to the official checklist questions | [compliance/checklist.json](compliance/checklist.json) |
-| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/](compliance/) |
+| Reusable kit | Checklist index, Gemara checklist catalog and evaluator that other projects can reuse | [kit/](kit/) |
+| Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
+| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
 | Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
 | SBOM generation | SPDX 3.0.1 source and build SBOMs, SHACL validation | [scripts/export.py](scripts/export.py), [scripts/binary.py](scripts/binary.py), [scripts/validate.py](scripts/validate.py) |

@@ -1,0 +1,33 @@
+{
+  "kit": "kit",
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example"
+  },
+  "mapping": "compliance/checklist.json",
+  "reviews": "compliance/records/assessments.json",
+  "reviewers": [
+    "TakashiNinjouji"
+  ],
+  "maxReviewAgeDays": 365,
+  "technicalResults": "output/technical-results.json",
+  "technicalChecks": [
+    "reuse",
+    "build",
+    "sbom",
+    "license",
+    "audit",
+    "binary"
+  ],
+  "policyParameters": "policies/automation.json",
+  "records": {
+    "participants": "compliance/records/participants.json",
+    "conformance": "compliance/records/conformance.json",
+    "operational": [
+      "compliance/records/operations.json",
+      "compliance/records/releases.json",
+      "compliance/records/vulnerabilities.json"
+    ]
+  },
+  "output": "output"
+}

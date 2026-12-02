@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kit' / 'evaluate'))
 import assess_checklist
 from review_dates import check_dates
 
@@ -65,7 +66,7 @@ class ReviewDates(unittest.TestCase):
 
     def test_machine_result_does_not_approve_pending_assessment(self):
         read = assess_checklist.read
-        rows = read('compliance/checklist.json')
+        rows = assess_checklist.load_rows()
         reviews = read('compliance/records/assessments.json')
         technical = [{'id': name, 'exit': 0} for name in ('reuse', 'build', 'sbom', 'license', 'audit', 'binary')]
         evidence = {'reviews': [completed('18974', '2026-12-01')], 'affirmations': []}

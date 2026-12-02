@@ -40,6 +40,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -v 2>&1 | tee output/python-tests.log
           python scripts/run_checks.py
+          python kit/evaluate/catalog.py --check
           python scripts/assess_checklist.py
           python scripts/sbom_quality.py
           python scripts/decision.py > output/decision.json
@@ -51,7 +52,7 @@ jobs:
             cd .cache/gemara
             ../bin/cue vet -c -d '#ControlCatalog' . ../../compliance/gemara-controls.json
             ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-evaluation.json
-            ../bin/cue vet -c -d '#ControlCatalog' . ../../compliance/gemara-checklist-controls.json
+            ../bin/cue vet -c -d '#ControlCatalog' . ../../kit/controls/openchain-checklist-controls.json
             ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-checklist-evaluation.json
           ) 2>&1 | tee output/gemara.log
       - name: Enforce technical checks
