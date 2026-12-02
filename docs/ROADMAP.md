@@ -14,6 +14,11 @@ Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artif
 
 ## M2 Software Supply Chain Evidence
 
+The worksheet records which scoped evidence is ready for maintainer review
+and which rows require further attribution or candidate inspection. The
+local package attempt stopped at the pending obligations review.
+[Distribution review worksheet](M2-DISTRIBUTION-REVIEW.md)
+
 - **Objective.** Generate source and build SPDX 3.0.1 SBOMs and bind their scope to the compilation and the distributed bytes.
 - **Implementation.** Partially implemented. The pipeline collects Cargo, ELF, digest and license-document evidence. It compares locked package identities and edges, identifies embedded observations, and distinguishes external ELF links. A gated packaging path and archive verifier are present.
 - **Verification.** Both SBOMs passed the official SHACL model and local consistency checks. Main CI uploaded evidence after PR #2 merged. A local follow-up captured two installed Rust notices and linked archive members and startup objects to a byte-identical diagnostic build. Archive verification used synthetic fixtures. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360) · [Distribution evidence](M2-DISTRIBUTION-EVIDENCE.md)

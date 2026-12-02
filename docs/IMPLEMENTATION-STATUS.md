@@ -71,6 +71,15 @@ evidence to candidate license and notice materials. Component decisions,
 unresolved inputs and final candidate review remain pending.
 [M2 distribution review worksheet](M2-DISTRIBUTION-REVIEW.md)
 
+Local M2 worksheet follow-up on the `ef4ef78` baseline verified the retained
+executable and diagnostic report digests, rechecked 16 inventory file digests
+and both native package copyright digests, and reproduced the ELF direct-link
+list. A fresh release build matched the retained binary on SHA-256 and SHA-512.
+The package command stopped at the pending binary obligations review. Review
+of exact native and Rust source attribution, possible incorporated Cargo
+code and the actual archive contents remains open.
+[Distribution review readiness](M2-DISTRIBUTION-REVIEW.md#evidence-recheck-and-review-readiness)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
