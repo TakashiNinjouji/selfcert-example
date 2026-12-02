@@ -180,3 +180,16 @@ Run `python scripts/run_checks.py` and `python scripts/sbom_quality.py`
 and inspect `output/sbom-quality.json`. Coverage outside the resolved
 Cargo graph, actual delivery and signatures remain open.
 [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
+
+## Policy revision draft
+
+The draft policy version 1.0 is proposed and not adopted. It defines a
+purpose and three objectives, a two-tier scope of the `main` head and
+published releases, role-holder participants, consequences enforced by
+the existing gates, an upstream contribution policy and section anchors.
+`SECURITY.md` becomes part of the security assurance policy. The
+procedures now use the 12-month review period and the configured
+monitoring interval. Branch protection, private vulnerability reporting,
+durable per-revision records for `main` and evaluator use of
+`reviewMonths` remain open. All 69 reviews remain `pending`.
+[Policy](../POLICY.md) · [Findings](FINDINGS.md)

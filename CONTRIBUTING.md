@@ -1,4 +1,18 @@
 # Contributing
-Read POLICY.md and SECURITY.md. Submit changes by pull request with tests, REUSE annotations and dependency impact. Confirm rights to contribute under Apache-2.0. Do not submit confidential material. Maintain upstream attribution. Prefer contributing fixes and improvements upstream rather than maintaining private forks; follow the upstream project's contribution rules, licensing and review process. Record upstream PR links or rationale if upstream contribution is not feasible. Maintainer reviews license obligations and security implications before merge. Participants assigned program duties record policy awareness and competence in compliance records.
 
-All contributions require a Developer Certificate of Origin (DCO) 1.1 sign-off (`git commit -s`). See https://developercertificate.org/. No CLA is required. CI enforcement is a remaining acceptance criterion.
+This file covers contributions to this repository. Contributions from this
+project to other open source projects follow the
+[contribution policy](POLICY.md#POL-CONTRIBUTION).
+
+Read [POLICY.md](POLICY.md) and [SECURITY.md](SECURITY.md). Submit changes by
+pull request with tests, REUSE annotations and the dependency impact.
+Confirm your right to contribute under Apache-2.0. Do not submit confidential
+material, and preserve upstream attribution. A merge to `main` is a supply
+event, so the maintainer reviews license obligations and security implications
+before merging. Contributors who are assigned a program role become program
+participants and record their awareness and competence in the compliance
+records.
+
+All contributions require a Developer Certificate of Origin (DCO) 1.1
+sign-off (`git commit -s`). See https://developercertificate.org/. No CLA is
+required. CI enforcement is a remaining acceptance criterion.

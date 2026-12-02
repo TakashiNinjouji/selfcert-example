@@ -52,6 +52,15 @@ project property and could link hashed evidence using native references.
 The experiment leaves attestation and conformance score fields empty.
 [CDXA field mapping](M6-CDXA-Q17.md#field-mapping-and-limits)
 
+The draft two-tier policy scope treats each merge to `main` as a supply
+event. On 2026-12-02 the GitHub API reported `main` as unprotected with no
+rulesets, and private vulnerability reporting as disabled. The merge gate
+and the vulnerability inquiry channel therefore depend on repository
+settings outside the evaluated files. `reviewMonths` in `automation.json`
+is declared but not read by the evaluators, which use a fixed 365-day age
+limit and the 18-month checklist condition.
+[Policy](../POLICY.md#POL-SCOPE) · [Procedures](../compliance/PROCEDURES.md)
+
 ## Open research questions
 
 - The published Telco 1.2 baseline adds SPDX 3.0.1 to the earlier draft's SPDX 2.2 and 2.3 scope. Can one author-signed envelope satisfy the mandatory §3.2 requirement and supply the evidence for the §3.13 recommendation? [Telco verification table](M3-TELCO-1.2-VERIFICATION.md)
