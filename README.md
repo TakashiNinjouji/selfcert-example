@@ -106,16 +106,29 @@ Each official checklist question corresponds to one local entry, and each entry 
 The diagram traces one entry that combines technical checks with a human review.
 
 ```mermaid
-flowchart TD
-    Q["OpenChain ISO/IEC 5230 checklist<br/>question 21"] --> E["OC-5230-21 · Component records<br/>method: hybrid"]
-    E --> C["Gemara checklist control<br/>requirement OC-5230-21-01"]
-    C --> TC["Technical checks in CI<br/>sbom, binary, supply"]
-    C --> RV["Maintainer review record<br/>answer, reviewer, rationale, date"]
-    RV --> EV["Reviewed evidence with SHA-256<br/>PROCEDURES.md, binary-review.json if distributed"]
-    TC --> R["Evaluation result<br/>Passed, Failed or Unknown"]
-    RV --> R
-    EV --> R
-    R --> LOG["Gemara L5 entry<br/>and readiness.json issues"]
+flowchart LR
+    subgraph entry["Checklist entry"]
+        direction TB
+        Q["OpenChain ISO/IEC 5230<br/>question 21"]
+        E["OC-5230-21 · Component records<br/>method: hybrid"]
+        C["Gemara checklist control<br/>requirement OC-5230-21-01"]
+        Q --> E --> C
+    end
+    subgraph inputs["Inputs"]
+        direction TB
+        TC["Technical checks in CI<br/>sbom, binary, supply"]
+        RV["Maintainer review record<br/>answer, reviewer, rationale, date"]
+        EV["Reviewed evidence with SHA-256<br/>PROCEDURES.md, binary-review.json<br/>if distributed"]
+        TC ~~~ RV --> EV
+    end
+    subgraph result["Result"]
+        direction TB
+        R["Evaluation result<br/>Passed, Failed or Unknown"]
+        LOG["Gemara L5 entry<br/>and readiness.json issues"]
+        R --> LOG
+    end
+    C --> TC & RV
+    TC & RV & EV --> R
 ```
 
 An entry is `Failed` when the review answer is `no` or a linked technical check fails. It is `Passed` only when the answer is `yes`, the review is at most one year old, and every required evidence file was reviewed with a matching digest. Every other case is `Unknown`.
