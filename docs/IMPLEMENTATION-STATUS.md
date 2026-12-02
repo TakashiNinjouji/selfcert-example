@@ -66,6 +66,11 @@ and consistency checks, and four Gemara validations passed. Complete static
 composition, license selection and actual candidate review remain open.
 [M2 distribution evidence](M2-DISTRIBUTION-EVIDENCE.md)
 
+The maintainer worksheet maps the collected Cargo, toolchain and native
+evidence to candidate license and notice materials. Component decisions,
+unresolved inputs and final candidate review remain pending.
+[M2 distribution review worksheet](M2-DISTRIBUTION-REVIEW.md)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
