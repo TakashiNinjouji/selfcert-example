@@ -1,0 +1,86 @@
+name: selfcert kit evaluation
+# Reusable workflow: evaluate a project's maintainer reviews with the kit,
+# validate the Gemara documents and upload the results. It never declares
+# conformance.
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Project directory that contains the kit configuration
+        type: string
+        default: .
+      config:
+        description: Kit configuration file, relative to working-directory
+        type: string
+        default: selfcert.json
+      kit-repository:
+        description: Repository that provides the kit
+        type: string
+        default: TakashiNinjouji/selfcert-example
+      kit-ref:
+        description: Commit, tag or branch of the kit; pin a commit SHA
+        type: string
+        default: main
+permissions:
+  contents: read
+jobs:
+  selfcert:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      KIT: ${{ github.workspace }}/.selfcert-kit
+      CONFIG: ${{ inputs.config }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check out the kit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ inputs.kit-repository }}
+          ref: ${{ inputs.kit-ref }}
+          path: .selfcert-kit
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Install CUE and the Gemara schemas
+        working-directory: ${{ runner.temp }}
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" GOTOOLCHAIN=local go install cuelang.org/go/cmd/cue@v0.15.1
+          git clone --depth 1 --branch v1.6.0 https://github.com/gemaraproj/gemara "$RUNNER_TEMP/gemara"
+          test "$(git -C "$RUNNER_TEMP/gemara" rev-parse HEAD)" = 14a8b1c02e1b7152781c0af7b6bcd07012f9763c
+      - name: Evaluate
+        id: evaluate
+        run: |
+          out="$(python -c 'import json, sys; print(json.load(open(sys.argv[1])).get("output", "output"))' "$CONFIG")"
+          echo "output=$out" >> "$GITHUB_OUTPUT"
+          python "$KIT/kit/evaluate/selfcert.py" evaluate --config "$CONFIG"
+          python "$KIT/kit/evaluate/selfcert.py" decide --config "$CONFIG" > "$out/decision.json"
+          jq -r '"Readiness: " + .readiness + " / Pending: " + (.pending|tostring) + " / Status: " + .status' "$out/readiness.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate Gemara documents against pinned schema
+        working-directory: ${{ runner.temp }}/gemara
+        env:
+          LOG: ${{ github.workspace }}/${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/gemara-checklist-evaluation.json
+        run: |
+          "$RUNNER_TEMP/bin/cue" vet -c -d '#ControlCatalog' . "$KIT/kit/controls/openchain-checklist-controls.json"
+          "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$LOG"
+      - name: Upload evaluation
+        if: ${{ !cancelled() && steps.evaluate.outputs.output != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: selfcert-evaluation
+          path: |
+            ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/gemara-checklist-evaluation.json
+            ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/readiness.json
+            ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/decision.json
+          if-no-files-found: warn

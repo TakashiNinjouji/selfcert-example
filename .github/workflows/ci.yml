@@ -123,6 +123,17 @@ jobs:
             output/readiness.json
           if-no-files-found: ignore
 
+  kit-example:
+    # Evaluate the minimal kit example with the reusable workflow at this
+    # commit. Not a required check for merges.
+    uses: ./.github/workflows/selfcert.yml
+    permissions:
+      contents: read
+    with:
+      working-directory: kit/examples/minimal
+      kit-repository: ${{ github.repository }}
+      kit-ref: ${{ github.sha }}
+
   ledger:
     # Append-only supply and monitoring records on the evidence branch,
     # including runs whose evaluation failed.

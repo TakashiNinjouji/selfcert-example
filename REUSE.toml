@@ -10,3 +10,9 @@ path = ["kit/templates/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 selfcert-example contributors"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["kit/examples/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 selfcert-example contributors"
+SPDX-License-Identifier = "CC0-1.0"

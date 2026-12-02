@@ -42,7 +42,7 @@ flowchart TD
 | --- | --- | --- |
 | Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src/), [Cargo.lock](Cargo.lock) |
 | Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
-| Reusable kit | Checklist index, Gemara checklist catalog, evaluator, templates and `init` that other projects can reuse | [kit/](kit/) |
+| Reusable kit | Checklist index, Gemara checklist catalog, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](kit/), [selfcert.yml](.github/workflows/selfcert.yml) |
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
 | Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |

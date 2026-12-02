@@ -250,6 +250,34 @@ class ReviewHelper(unittest.TestCase):
                 kit_review.record('OC-5230-01', root / 'selfcert.json', 'yes', 'demo-maintainer', 'Adopted', TODAY, [], {})
 
 
+class MinimalExample(unittest.TestCase):
+    EXAMPLE = REPO / 'kit' / 'examples' / 'minimal'
+
+    def test_example_is_the_init_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            kit_init.init(tmp, 'example', 'example-maintainer')
+            fresh = {p.relative_to(tmp).as_posix(): p.read_bytes() for p in Path(tmp).rglob('*') if p.is_file()}
+        stored = {p.relative_to(self.EXAMPLE).as_posix(): p.read_bytes()
+                  for p in self.EXAMPLE.rglob('*') if p.is_file() and 'output' not in p.parts}
+        self.assertEqual(stored, fresh)
+
+    def test_example_evaluates_all_items_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in self.EXAMPLE.rglob('*'):
+                if path.is_file() and 'output' not in path.parts:
+                    target = root / path.relative_to(self.EXAMPLE)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(path.read_bytes())
+            config = selfcert.load_config(root / 'selfcert.json')
+            report = selfcert.run(config, TODAY, root=root)
+            self.assertEqual(len(report['checklist']), 69)
+            self.assertEqual({x['result'] for x in report['checklist']}, {'Unknown'})
+            self.assertEqual(report['readiness'], 'NOT_READY')
+            log = json.loads((root / 'output' / 'gemara-checklist-evaluation.json').read_text())
+            self.assertEqual(len(log['evaluations']), 69)
+
+
 class TimeZone(unittest.TestCase):
     def test_today_uses_the_project_time_zone(self):
         at = dt.datetime(2026, 12, 2, 15, 30, tzinfo=dt.timezone.utc)

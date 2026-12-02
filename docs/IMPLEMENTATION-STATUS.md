@@ -77,8 +77,23 @@ define three storage layers: workflow artifacts, an append-only
 `evidence` branch, and release attachments. The `evidence` branch is not
 yet implemented.
 
-Later steps: a reusable workflow, CDXA export of the evaluation log, and
-signing with independent verification.
+`.github/workflows/selfcert.yml` is a reusable workflow with read-only
+permissions. It checks out the caller and the kit at a given ref,
+evaluates and decides in the project directory, validates the catalog and
+the Evaluation Log against the pinned Gemara v1.6.0 schema with CUE
+v0.15.1, and uploads `selfcert-evaluation`. `kit/examples/minimal/` is
+the `init` output for `example` and `example-maintainer`, under CC0-1.0.
+The non-required `kit-example` job in `ci.yml` evaluates it with the
+workflow at the tested commit. In a manually dispatched run on
+`ed72182`, the job checked out the kit at that commit, matched the pinned
+Gemara commit and passed both CUE validations. All 69 example items were
+`Unknown`, the decision stayed `NOT_DECLARED` and `BLOCKED`, and
+`selfcert-evaluation` held the log, `readiness.json` and
+`decision.json`. `evaluate` passed in the same run.
+[Run 46923708754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46923708754)
+
+Later steps: CDXA export of the evaluation log, and signing with
+independent verification.
 
 ## Supply and monitoring records
 
