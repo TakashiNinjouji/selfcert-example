@@ -3,7 +3,7 @@
   "target": "x86_64-unknown-linux-gnu",
   "reviewMonths": 12,
   "retentionYears": 3,
-  "support": "latest-release-only",
+  "support": "main-head-and-latest-release",
   "contribution": "DCO-1.1",
   "declarationMode": "automatic",
   "releaseApproval": "required",

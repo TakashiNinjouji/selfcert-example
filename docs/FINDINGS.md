@@ -52,6 +52,26 @@ project property and could link hashed evidence using native references.
 The experiment leaves attestation and conformance score fields empty.
 [CDXA field mapping](M6-CDXA-Q17.md#field-mapping-and-limits)
 
+## Two-tier supply policy
+
+The draft treats each merge to `main` as a supply event, which depends
+on checks before the merge. On 2026-12-02 JST, the GitHub API reported
+`main-supply-gate` as active on the default branch with no bypass actors.
+It requires a pull request and an up-to-date passing `evaluate` check.
+It requires zero approving reviews. The API also reported private
+vulnerability reporting as enabled. These are repository settings.
+The pipeline has no collector for them, and the setting alone supplies
+no reporting or response history.
+[Ruleset](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rulesets/28547585) · [Effective branch rules](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rules/branches/main) · [Private reporting setting](https://api.github.com/repos/TakashiNinjouji/selfcert-example/private-vulnerability-reporting)
+
+The evaluators do not read `support` or `reviewMonths` in
+`policies/automation.json`. The workflow defines its schedule in YAML,
+and the release observer selects the latest published release.
+The technical gate does not yet enforce durable records for every
+supply event or halt supply based on resource availability. The
+maintainer's resource review is a first-party assessment.
+[Workflow](../.github/workflows/ci.yml) · [Procedures](../compliance/PROCEDURES.md)
+
 ## Open research questions
 
 - The published Telco 1.2 baseline adds SPDX 3.0.1 to the earlier draft's SPDX 2.2 and 2.3 scope. Can one author-signed envelope satisfy the mandatory §3.2 requirement and supply the evidence for the §3.13 recommendation? [Telco verification table](M3-TELCO-1.2-VERIFICATION.md)

@@ -1,16 +1,86 @@
-# Program procedures (proposed; adoption and operation require maintainer review)
+# Program procedures
 
-## Scope, roles and review
-Maintain the participant register before assignment. Record each person's competence, policy awareness, objectives, expected duties, consequences, and available resources. Reassess on changes and annually. Review the scope before changing distribution or supported versions. Record process reviews, metrics and improvements in operations.json. Measure outstanding findings, time to triage, completed reviews and technical gate failures per review period.
+These procedures support the proposed [policy](../POLICY.md). The maintainer
+records adoption separately and confirms how the pre-supply checks and
+durable evidence will operate before putting the policy into effect.
 
-## Distribution and license obligations
-For each supplied revision, inspect Cargo.lock and actual upstream source and license texts. Record chosen license alternatives, restrictions, rights, notices, changes, integration implications and approvals per component. Archive the source and component inventory for the supported lifecycle. Review any vendored or modified source and preserve original attribution and required change notices. Reject incompatible combinations. For source distribution, include applicable license texts, copyright and required notices; for binary distribution, review every applicable obligation including source offers or accompanying source where required. Do not distribute until obligations are met. Deliver required artifacts with the distribution, verify retrieval, and retain copies at least three years after last offer or longer if required by licenses. CI logs alone are not the archive.
+## Supply events
 
-## Inquiries, remediation and upstream
-Public license inquiries: GitHub Issues. Check the channel regularly and record test results and responses. Assign the maintainer to assess, escalate, correct or withdraw, communicate and close. For legal matters use the bar association in the maintainer's residence when needed; verify suitable expertise or obtain referral. For upstream contributions review rights, license, security and confidentiality, submit upstream under its rules and retain PR or exception rationale. Record participant awareness of contribution policy.
+1. **Before a merge or publication.** The maintainer identifies the candidate
+   revision and scope, reviews license obligations and security treatment,
+   checks the technical results against the candidate, and confirms the
+   program has the resources to supply it. Apply the [binary release
+   procedure](../docs/BINARY-RELEASE.md) when shipping a binary.
+2. **Stop and resume.** Leave the affected pull request unmerged or release
+   unpublished if checks fail, required evidence or approvals are missing,
+   or the maintainer cannot perform the checks. Record the reason and any
+   correction, notify users when warranted, and recheck the candidate before
+   resuming. A risk decision does not override existing technical or
+   publication gates.
+3. **Record the supply.** Link the pre-supply decision to the exact supplied
+   commit and, for an attached archive, its digest. In durable storage retain
+   dates, the PR or release reference, the lockfile and inventory, license
+   selections and deliverables, SBOMs, scan results and risk or approval
+   decisions. A proposed arrangement for maintainer review is a public-safe
+   index linked from the PR or release and a durable evidence store with
+   restricted access for confidential records. Expiring CI artifacts can
+   aid review. Retain the underlying evidence for at least three years
+   after last supply, or longer if required by applicable obligations.
 
-## Security lifecycle
-Before supply, review threats and residual risks, run repeated tests and known vulnerability scans, record database revision and results for each supported source revision. Record findings, affected components, treatment, owner, evidence, due date and rationale even for no-action decisions. Record zero findings separately from absent scan records. Do not release while risks are unresolved or approval is absent. Scan every supported revision weekly; retain results and update support list. Verify fixes and notify users by advisories or release notes as warranted. Export SBOM and relevant risk information in JSON or advisories; review redactions and avoid disclosing private reports. Test and monitor the private reporting channel; record handling and expertise escalation. See SECURITY.md.
+## License and upstream checks
 
-## Conformance
-Review both official checklists at least annually and within 18 months. Keep dated reviews and separate explicit affirmations. Review every assessment and its evidence; a template or passing CI is not sufficient. Do not declare while any answer is pending, negative, stale or unsupported.
+Inspect the locked dependencies and original terms against the actual use
+and delivery scope. Record the chosen alternative for an OR expression and
+fulfil every applicable term in an AND expression. Review exceptions,
+copyright, notices, changes and source obligations. Preserve upstream
+attribution, provide required original notices, license texts and source
+materials, and verify recipients can retrieve them. Review source and binary
+deliverables for their respective obligations.
+
+For changes intended for an upstream project, check rights and confidentiality
+before submitting under the upstream rules. Keep the upstream link or the
+reason for retaining the change locally.
+
+## Security and inquiries
+
+Before supply, review relevant threats, RustSec results and private reports.
+Monitor the current `main` through change checks and the latest published
+release through the [scheduled workflow](../.github/workflows/ci.yml).
+The workflow defines a six-hour schedule in YAML.
+Record the checked revision, advisory database revision and outcome.
+Distinguish zero findings from a missing or failed scan.
+
+Triage and track affected components, severity, evidence, dates, ownership,
+treatment and closure. Use the [project's response targets](../policies/automation.json).
+Record the date, scope, rationale, expiry and outcome of any maintainer risk
+decision, and check fixes before closing findings. Share public-safe SBOM and
+risk information, and notify affected users by advisory or release note when
+action is needed.
+
+Check and test the public issue tracker for license inquiries and the private
+vulnerability reporting channel. Acknowledge inquiries within seven days
+as an operating target. Record receipt, assessment, escalation,
+communication and closure without exposing sensitive details.
+
+## Roles, resources and review
+
+Maintain dated records of role assignments, required competence and its
+assessment, and policy awareness before assignment. Review the program and
+scope at least every 12 months and after material changes. Record the date and
+outcome of each participant's renewed awareness after a policy revision.
+
+At each review the maintainer records the date and result of their own
+assessment of time, tools and funding. Record the available routes to legal
+and security expertise with the date and outcome of each confirmation.
+When needed, seek legal consultation from the bar association serving the
+maintainer's residence and seek external security assistance. Check that
+the expertise fits the need and record actual use separately from access.
+See [checklist correspondence](../docs/M4-CHECKLIST-CROSSWALK.md) for
+`OC-5230-15`–`17` and `OC-18974-26`–`28`.
+
+Track outstanding findings, time to triage, completed reviews and technical
+gate failures in the operations record. Preserve the separate
+[18-month checklist date checks](../docs/M4-REVIEW-DATES.md) and dated
+conformance reviews. Record any formal affirmation separately, and withhold
+declaration while applicable evidence is pending, stale or unsupported or
+an applicable requirement has failed.
