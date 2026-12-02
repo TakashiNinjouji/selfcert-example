@@ -1,6 +1,6 @@
 # Program procedures
 
-These procedures support the proposed [policy](../POLICY.md). The maintainer
+These procedures support the [policy](../POLICY.md). The maintainer
 records adoption separately and confirms how the pre-supply checks and
 durable evidence will operate before putting the policy into effect.
 
