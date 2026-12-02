@@ -115,6 +115,12 @@ recency check while the ISO/IEC 5230 cadence check still needs history.
 Both checks returned `UNKNOWN` on the real empty history.
 [Review date experiment](M4-REVIEW-DATES.md)
 
+The 5230 cadence check could never pass on a first declaration, because it
+needed two completed reviews. The verification material of both standards
+asks only for an affirmation within the past 18 months, and no OpenChain
+guidance on first declarations was found. The 5230 check now uses the 18974
+rule, so the evaluator no longer observes whether reviews recur.
+
 ## Development RustSec evidence
 
 The Q17 evaluator matched the local scanner output to the development

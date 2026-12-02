@@ -37,8 +37,9 @@ local package attempt stopped at the pending obligations review.
 
 The pinned checklist correspondence covers 34 license compliance and 35
 security assurance questions. Local wording gaps and scope decisions are
-recorded for the rule design phase. The first two rules inspect the dates of
-completed reviews. Both results are `UNKNOWN` on the empty real history.
+recorded for the rule design phase. The first two rules inspect the date of
+the latest completed review, with the same 18-month rule for both standards.
+Both results are `UNKNOWN` on the empty real history.
 [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) · [Date checks](M4-REVIEW-DATES.md)
 
 The language-independent core of this milestone is extracted into a
