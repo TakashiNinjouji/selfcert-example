@@ -148,6 +148,16 @@ version, and verify the final delivery inventory before recording a
 license selection or approval. The binary review is `pending`.
 [M2 candidate materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
 
+On `a5635f5` with the CI link evidence change, the local locked normal
+and diagnostic builds matched on both hashes and all bytes. Run
+`python scripts/run_checks.py` followed by
+`python scripts/link_evidence.py --public-report output/link-evidence.json`.
+The 57 Python tests, six technical checks and workflow lint passed.
+Baseline GitHub push run `46835196980` succeeded. The added step needs
+a signed PR run before its CI observations can be used. The review
+still needs CI-bound input attribution and exact distribution terms.
+[Link summary procedure](M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
