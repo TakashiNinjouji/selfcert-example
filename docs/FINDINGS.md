@@ -2,6 +2,10 @@
 
 These observations describe specific experiments and their evidence. They carry no program conformance or regulatory conclusion. The [roadmap](ROADMAP.md) tracks work, and the [implementation status](IMPLEMENTATION-STATUS.md) records CI and local results.
 
+The first M3 profile checks found an absent Telco tool association in both
+SHACL-valid SBOMs. CISA SHA-256 and BSI SHA-512 checks matched the local
+executable only. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
+
 ## Hypotheses
 
 - Versioned controls and evidence references can make routine checks reproducible and missing evidence visible to reviewers.
