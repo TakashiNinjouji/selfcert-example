@@ -196,7 +196,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "Issue 35 tested the public issue tracker for license inquiries, and the procedures name the channel and its seven-day acknowledgement target.",
+    "rationale": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
@@ -204,7 +204,7 @@
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -260,7 +260,7 @@
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -614,7 +614,7 @@
     "evidence": [
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -627,7 +627,7 @@
     "evidence": [
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       },
       {
         "path": "compliance/records/participants.json",
@@ -717,7 +717,7 @@
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -730,7 +730,7 @@
     "evidence": [
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -743,11 +743,11 @@
     "evidence": [
       {
         "path": "compliance/THREATS.md",
-        "sha256": "7c48997c44efccb7caaf7de95862249e9170506aa1a8e0092d0b486b78285c3a"
+        "sha256": "ab0ce167eea23da0e38b090d6ed6ba9f88dafeadef4f92fa6026449322b11938"
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -866,7 +866,7 @@
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },
@@ -926,7 +926,7 @@
       },
       {
         "path": "compliance/records/operations.json",
-        "sha256": "a3273b111178d8f3f3b9896415cacb9a56a1b91ee70bff72eed1e9bed23d4bc2"
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
       }
     ]
   },

@@ -20,9 +20,9 @@
     {
       "testedAt": "2026-12-03",
       "channel": "Public issue tracker for license inquiries",
-      "method": "Test issue created, acknowledged and closed",
+      "method": "The maintainer opened test issue #35, posted an acknowledgement and closed it one second after creation",
       "reference": "https://github.com/TakashiNinjouji/selfcert-example/issues/35",
-      "result": "Received and acknowledged within the seven-day target"
+      "result": "The channel accepted and displayed the issue. Acknowledgement within the seven-day target was not exercised with an external reporter"
     },
     {
       "testedAt": "2026-12-03",
