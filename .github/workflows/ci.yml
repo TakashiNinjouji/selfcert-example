@@ -123,7 +123,7 @@ jobs:
         run: |
           python scripts/verify_release.py output > verification-report.json
           test "$(jq -r .commit output/binary-info.json)" = "$GITHUB_SHA"
-          test "$(cat VERSION)" = 0.1.0-alpha.1
+          test "$(cat VERSION)" = 0.1.0-poc.1
           test "$(jq -r .technicalResult output/readiness.json)" = Passed
           jq -n --arg commit "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '{commit:$commit,runId:$run,kind:"reviewed-distribution-candidate",conformance:"NOT_DECLARED"}' > predicate.json
       - name: Attest evidence manifest
@@ -149,4 +149,4 @@ jobs:
           cp '${{ steps.evidence_attestation.outputs.bundle-path }}' evidence-attestation.jsonl
           cp '${{ steps.sbom_attestation.outputs.bundle-path }}' sbom-attestation.jsonl
           tar -czf selfcert-compliance-evidence.tar.gz -C output .
-          gh release create v0.1.0-alpha.1 --target "$GITHUB_SHA" --draft --prerelease --title 'v0.1.0-alpha.1 — development candidate' --notes 'Unpublished candidate. NOT_DECLARED. Full Alpha completion criteria remain outstanding. Do not publish as a completed PoC.' output/selfcert-example-linux-x86_64-gnu.tar.gz output/sbom-source.spdx.json output/sbom-binary.spdx.json output/manifest.json selfcert-compliance-evidence.tar.gz evidence-attestation.jsonl sbom-attestation.jsonl verification-report.json
+          gh release create v0.1.0-poc.1 --target "$GITHUB_SHA" --draft --prerelease --title 'v0.1.0-poc.1 — development candidate' --notes 'Unpublished candidate. NOT_DECLARED. PoC completion criteria remain outstanding. Do not publish as a completed PoC.' output/selfcert-example-linux-x86_64-gnu.tar.gz output/sbom-source.spdx.json output/sbom-binary.spdx.json output/manifest.json selfcert-compliance-evidence.tar.gz evidence-attestation.jsonl sbom-attestation.jsonl verification-report.json

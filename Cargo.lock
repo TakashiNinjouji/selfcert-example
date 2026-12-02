@@ -34,7 +34,7 @@ dependencies = [
 
 [[package]]
 name = "selfcert-example"
-version = "0.1.0-alpha.1"
+version = "0.1.0-poc.1"
 dependencies = [
  "serde_json",
 ]

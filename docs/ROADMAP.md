@@ -1,8 +1,8 @@
 # Experimental roadmap
 
-Target release: `v0.1.0-alpha.1`. Implementation status describes what exists in the repository. Verification status describes what ran and what the result supports. A milestone can contain experimentally verified parts while other acceptance criteria remain open.
+Target release: `v0.1.0-poc.1`. Implementation status describes what exists in the repository. Verification status describes what ran and what the result supports. A milestone can contain experimentally verified parts while other acceptance criteria remain open.
 
-Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artifact references appear in the [implementation status](IMPLEMENTATION-STATUS.md). Maintainer decisions and the target design are recorded in the [handoff](HANDOFF.md).
+Acceptance IDs refer to the [PoC criteria](ALPHA-COMPLETION.md). Run and artifact references appear in the [implementation status](IMPLEMENTATION-STATUS.md). Maintainer decisions and the target design are recorded in the [handoff](HANDOFF.md).
 
 ## M1 Development and CI Baseline
 
@@ -31,7 +31,7 @@ local package attempt stopped at the pending obligations review.
 - **Implementation.** Partially implemented. Local consistency checks produce source and build results. Published Telco 1.2 is the selected assessment baseline and its verification table is in review. Telco, CISA 2026 and BSI TR-03183-2 v2.1.0 results are `UNKNOWN`. Signatures, Gemara quality integration and the OPA gate are pending.
 - **Verification.** Local consistency checks ran on real build artifacts in CI. The published Telco text, comparative draft and supplied CISA and BSI PDFs are pinned. Primary-source applicability tables are ready for review. A local run recorded results for eight selected profile rules on each SBOM. Complete assessment and independent replay are pending. [Initial results](M3-INITIAL-MEASUREMENTS.md) [Quality checker](../scripts/sbom_quality.py) · [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360) · [Profile research](M3-PROFILE-BASELINES.md)
 - **Acceptance.** A28–A31, A34–A37.
-- **Open questions.** Which exact revisions and mandatory items apply to source and build evidence? Which requirements need evidence outside an SBOM? How should validator failure, missing data and genuine inapplicability be distinguished? [Quality design](HANDOFF.md#63-guideline-quality-profiles-required-for-completed-alpha-not-automatically-iso-requirements)
+- **Open questions.** Which exact revisions and mandatory items apply to source and build evidence? Which requirements need evidence outside an SBOM? How should validator failure, missing data and genuine inapplicability be distinguished? [Quality design](HANDOFF.md#63-guideline-quality-profiles-required-for-completed-poc-not-automatically-iso-requirements)
 
 ## M4 Continuous Conformance Assessment
 
@@ -77,8 +77,8 @@ The maintainer still reviews detection coverage and the method used.
 
 ## M8 Integrated PoC Release
 
-- **Objective.** Integrate the validated evidence and release assets for `v0.1.0-alpha.1`, with manual approval of the exact publication candidate.
+- **Objective.** Integrate the validated evidence and release assets for `v0.1.0-poc.1`, with manual approval of the exact publication candidate.
 - **Implementation.** Partially implemented. A gated draft job exists. The decision script keeps release readiness `BLOCKED` and declaration status `NOT_DECLARED`.
 - **Verification.** Pending for an actual integrated candidate and release. Main CI evidence describes the development workflow. [Decision script](../scripts/decision.py) · [Release procedure](BINARY-RELEASE.md)
-- **Acceptance.** A13, A22 and the preceding applicable Alpha criteria.
+- **Acceptance.** A13, A22 and the preceding applicable PoC criteria.
 - **Open questions.** How can the first candidate establish durable delivery evidence while preserving the existing readiness and approval gates? How should a reviewer confirm that the exact reviewed bytes are published?
