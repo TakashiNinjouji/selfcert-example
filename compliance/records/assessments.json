@@ -73,19 +73,37 @@
   },
   {
     "id": "OC-5230-10",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-11",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-12",
@@ -105,11 +123,16 @@
   },
   {
     "id": "OC-5230-14",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-15",
@@ -137,27 +160,46 @@
   },
   {
     "id": "OC-5230-18",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-19",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-20",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-21",
@@ -177,11 +219,16 @@
   },
   {
     "id": "OC-5230-23",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-24",
@@ -193,11 +240,16 @@
   },
   {
     "id": "OC-5230-25",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-26",
@@ -233,19 +285,37 @@
   },
   {
     "id": "OC-5230-30",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-CONTRIBUTION governs contributions to other projects made for this project, and CONTRIBUTING.md refers to it.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+      }
+    ]
   },
   {
     "id": "OC-5230-31",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally.",
+    "evidence": [
+      {
+        "path": "CONTRIBUTING.md",
+        "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-32",
@@ -369,11 +439,20 @@
   },
   {
     "id": "OC-18974-13",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-14",
@@ -409,19 +488,37 @@
   },
   {
     "id": "OC-18974-18",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-19",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-20",
@@ -449,11 +546,20 @@
   },
   {
     "id": "OC-18974-23",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      }
+    ]
   },
   {
     "id": "OC-18974-24",
@@ -465,11 +571,20 @@
   },
   {
     "id": "OC-18974-25",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-26",
@@ -497,11 +612,20 @@
   },
   {
     "id": "OC-18974-29",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-30",
@@ -521,11 +645,20 @@
   },
   {
     "id": "OC-18974-32",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures require tracking each finding to closure and checking fixes before closing it.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-33",
