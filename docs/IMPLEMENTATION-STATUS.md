@@ -1,6 +1,6 @@
 # PoC implementation status
 
-Status through the M2 merge on 2026-12-02 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #26 on 2026-12-02 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## PoC prerelease version
 
@@ -15,12 +15,11 @@ new package version. The local decision remained `BLOCKED` and
 `NOT_DECLARED`. The main push following PR #23 passed on `ec1d2b1`.
 [Main run 46862302826](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46862302826)
 
-## Policy revision draft
+## Policy version 1.0 (not adopted)
 
 Version 1.0 describes two supply tiers, role-holder participation,
 policy awareness, and pre-supply license and security review. It also
-defines the review, resource and evidence-retention procedures. The
-draft follows up on [PR #20](https://github.com/TakashiNinjouji/selfcert-example/pull/20).
+defines the review, resource and evidence-retention procedures.
 Adoption is pending in OC-5230-01 and OC-18974-01. All 69 answers remain
 `pending`.
 
@@ -36,8 +35,8 @@ Local validation on the policy draft passed 57 Python tests
 the six checks in `python scripts/run_checks.py`, four pinned Gemara
 validations and `actionlint`. `python scripts/assess_checklist.py --as-of
 2026-12-02` still reported 69 pending answers. The decision remained
-`BLOCKED` and `NOT_DECLARED`. The draft's GitHub `evaluate` result is
-pending a push.
+`BLOCKED` and `NOT_DECLARED`. The main push following PR #24 passed on
+`3520205`. [Main run 46870707790](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46870707790)
 
 ## Reusable kit
 
@@ -52,15 +51,19 @@ a project blocker.
 A one-time comparison with the previous evaluator gave identical
 results for 15 scenarios. They covered pending, negative, technical
 failure, digest, reviewer, record template, binary, Q17, conformance
-date and completeness cases, plus both decision paths. Locally, 63
-Python tests and `reuse lint` passed. The pinned Rust toolchain and CUE
-were not available locally, so the technical checks and Gemara
-validation rely on CI. All 69 reviews remain `pending`.
+date and completeness cases, plus both decision paths. The main push
+following PR #25 passed on `6c2e53d`, including the technical checks and
+the Gemara validation of the generated catalog and log. All 69 reviews
+remain `pending`.
+[Main run 46883393735](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46883393735)
 
 `kit/init.py` copies concise policy, procedure, mapping and record
 templates into a project without overwriting existing files. Tests
 created a project from the templates, evaluated all 69 items as
-`Unknown`, and turned one policy item `Passed` with a valid review.
+`Unknown`, and turned one policy item `Passed` with a valid review. The
+templates are dedicated to the public domain under CC0-1.0. The main push
+following PR #26 passed on `c90befb` with 67 Python tests.
+[Main run 46891153478](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46891153478)
 
 Later steps: a reusable workflow, CDXA export of the evaluation log, and
 signing with independent verification.
