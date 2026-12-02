@@ -24,7 +24,7 @@ Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artif
 
 - **Objective.** Assess each SBOM independently against versioned guidance, record applicability and gaps, and demonstrate replay.
 - **Implementation.** Partially implemented. Local consistency checks produce source and build results. The Telco 1.2 draft, CISA 2026 and BSI TR-03183-2 v2.1.0 profile results are `UNKNOWN`. Signatures, Gemara quality integration and the OPA gate are pending.
-- **Verification.** Local consistency checks ran on real build artifacts in CI. External profile validation and replay are pending. [Quality checker](../scripts/sbom_quality.py) · [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+- **Verification.** Local consistency checks ran on real build artifacts in CI. Reference research pinned the Telco draft and release and recorded the remaining source-access and applicability gaps. External profile validation and replay are pending. [Quality checker](../scripts/sbom_quality.py) · [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360) · [Profile research](M3-PROFILE-BASELINES.md)
 - **Acceptance.** A28–A31, A34–A37.
 - **Open questions.** Which exact revisions and mandatory items apply to source and build evidence? Which requirements need evidence outside an SBOM? How should validator failure, missing data and genuine inapplicability be distinguished? [Quality design](HANDOFF.md#63-guideline-quality-profiles-required-for-completed-alpha-not-automatically-iso-requirements)
 

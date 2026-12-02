@@ -79,5 +79,8 @@ composition, license selection and actual candidate review remain open.
 
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
-events and sends no reports. External profile drafts and validator revisions
-remain candidates for M3 research. [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)
+events and sends no reports. The requested Telco 1.2 draft and the released
+1.2 text are pinned. Only the release explicitly covers SPDX 3.0.1. Choosing
+the assessment baseline and obtaining the CISA and BSI primary documents
+remain open. All three source and build profile results remain `UNKNOWN`.
+[Reference and applicability research](M3-PROFILE-BASELINES.md) · [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)
