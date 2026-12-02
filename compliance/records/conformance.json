@@ -1,4 +1,25 @@
 {
-  "reviews": [],
+  "reviews": [
+    {
+      "standard": "5230",
+      "status": "completed",
+      "reviewedAt": "2026-12-03",
+      "reviewer": "TakashiNinjouji",
+      "scope": "The program and supply scope defined in POLICY.md POL-SCOPE, against the OpenChain ISO/IEC 5230:2020 self-certification checklist",
+      "basis": "Checklist reviews in compliance/records/assessments.json and the signed evaluation of main on the evidence branch",
+      "outcome": "All license compliance items except the completeness affirmation (OC-5230-33) are satisfied. No affirmation is made in this review.",
+      "nextReviewDue": "2027-12-03"
+    },
+    {
+      "standard": "18974",
+      "status": "completed",
+      "reviewedAt": "2026-12-03",
+      "reviewer": "TakashiNinjouji",
+      "scope": "The program and supply scope defined in POLICY.md POL-SCOPE, against the OpenChain ISO/IEC 18974:2023 self-certification checklist",
+      "basis": "Checklist reviews in compliance/records/assessments.json and the signed evaluation of main on the evidence branch",
+      "outcome": "All security assurance items except the completeness affirmation (OC-18974-34) are satisfied. No affirmation is made in this review.",
+      "nextReviewDue": "2027-12-03"
+    }
+  ],
   "affirmations": []
 }

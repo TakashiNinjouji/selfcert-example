@@ -48,7 +48,7 @@ evaluator and the templates without the Rust sample. [Kit](../kit/README.md)
 
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
 - **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
-- **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. All 69 item decisions remain pending. [Checklist mapping](../compliance/checklist.json) · [Assessment tests](../tests/test_checklist.py)
+- **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. In CI on the branch with the 2026-12-03 records, 67 items were `Passed`. The two completeness affirmations remain `Unknown` because no affirmation is recorded. [Checklist mapping](../compliance/checklist.json) · [Assessment tests](../tests/test_checklist.py)
 - **Acceptance.** A06–A07, A14–A17, A19.
 - **Open questions.** Do local fields preserve the meaning and applicability of each original question? Which reviews can be reused after an input changes? How should inaccessible operational evidence be recorded?
 

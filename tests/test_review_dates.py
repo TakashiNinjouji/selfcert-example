@@ -72,6 +72,8 @@ class ReviewDates(unittest.TestCase):
             return evidence if path == 'compliance/records/conformance.json' else read(path)
 
         review = next(entry for entry in reviews if entry['id'] == SECURITY)
+        # Start from a pending answer whatever the recorded one is.
+        review.update(answer='pending', reviewer=None, reviewedAt=None, rationale=None, evidence=[])
         with patch.object(assess_checklist, 'read', side_effect=read_fixture):
             results = assess_checklist.evaluate(rows, reviews, technical, AS_OF)
             item = next(entry for entry in results if entry['id'] == SECURITY)
