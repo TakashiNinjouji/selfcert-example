@@ -1,9 +1,12 @@
 """Evaluate coverage and evidence-backed maintainer reviews; not certification."""
+import argparse
 import datetime as dt
 import hashlib
 import json
 import os
 from pathlib import Path
+
+from review_dates import QUESTIONS, check_dates
 
 ROOT = Path('.').resolve()
 OUT = ROOT / 'output'
@@ -14,6 +17,12 @@ def read(path):
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def has_standard(records, standard):
+    return isinstance(records, list) and any(
+        isinstance(record, dict) and str(record.get('standard')) == standard
+        for record in records
+    )
+
 def evaluate(rows, reviews, technical, today):
     expected = {f'OC-{s}-{i:02}' for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)}
     for data in (rows, reviews):
@@ -22,6 +31,12 @@ def evaluate(rows, reviews, technical, today):
     by_id = {x['id']:x for x in reviews}
     checks = {x['id']:x['exit'] for x in technical}
     if len(checks)!=len(technical) or set(checks)!={'reuse','build','sbom','license','audit','binary'}: raise ValueError('Missing, duplicate or unexpected technical checks')
+    try:
+        conformance = read('compliance/records/conformance.json')
+    except (OSError, ValueError):
+        conformance = {}
+    if not isinstance(conformance, dict):
+        conformance = {}
     results = []
     for row in rows:
         review = by_id[row['id']]
@@ -29,10 +44,16 @@ def evaluate(rows, reviews, technical, today):
         if answer not in ('yes','no','pending'):
             raise ValueError('Invalid answer: '+row['id'])
         issues = []
+        date_check = (
+            check_dates(row['id'], conformance.get('reviews'), today)
+            if row['id'] in QUESTIONS else None
+        )
         for name in row['technicalChecks']:
             if checks.get(name) != 0:
                 issues.append('Technical check not successful: '+name)
         if answer == 'yes':
+            if date_check is not None and date_check['status'] != 'PASS':
+                issues.append('Completed conformance review date check: ' + date_check['status'])
             if review.get('reviewer') != 'TakashiNinjouji' or not str(review.get('rationale') or '').strip():
                 issues.append('Missing authorized reviewer or rationale')
             try:
@@ -74,19 +95,22 @@ def evaluate(rows, reviews, technical, today):
             }.items():
                 name = 'compliance/records/'+filename
                 if name in row['candidateEvidence']:
-                    record = read(name)
+                    record = conformance if filename == 'conformance.json' else read(name)
                     if filename == 'participants.json':
                         if not record['participants'] or any(not all(x.get(k) for k in ('competenceAssessment','awarenessAcknowledgement','resourceAssessment')) for x in record['participants']):
                             issues.append('Participant records incomplete')
                     elif filename == 'conformance.json':
-                        if not any(str(x.get('standard')) == row['standard'] for x in record['reviews']):
+                        if not has_standard(record.get('reviews'), row['standard']):
                             issues.append('Standard-specific review missing')
-                        if row['id'] in ('OC-5230-33','OC-18974-34') and not any(str(x.get('standard')) == row['standard'] for x in record['affirmations']):
+                        if row['id'] in ('OC-5230-33','OC-18974-34') and not has_standard(record.get('affirmations'), row['standard']):
                             issues.append('Explicit affirmation missing')
                     elif not any(record.values()):
                         issues.append('Operational record is an empty template: '+filename)
         status = 'Failed' if answer == 'no' or any(checks.get(n) not in (None,0,127) for n in row['technicalChecks']) else 'Passed' if answer == 'yes' and not issues else 'Unknown'
-        results.append({**row,'answer':answer,'result':status,'issues':issues,'review':review})
+        result = {**row, 'answer': answer, 'result': status, 'issues': issues, 'review': review}
+        if date_check is not None:
+            result['completedReviewDates'] = date_check
+        results.append(result)
     for s in ('5230','18974'):
         complete = next(x for x in results if x['id'] == {'5230':'OC-5230-33','18974':'OC-18974-34'}[s])
         if complete['result']=='Passed' and any(x['result']!='Passed' for x in results if x['standard']==s and x is not complete):
@@ -94,11 +118,16 @@ def evaluate(rows, reviews, technical, today):
     return results
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', type=dt.date.fromisoformat, help='Evaluate evidence on this calendar date (YYYY-MM-DD)')
+    args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
     rows=read('compliance/checklist.json'); reviews=read('compliance/records/assessments.json'); technical=read('output/technical-results.json')
-    now=dt.datetime.now(dt.timezone.utc); results=evaluate(rows,reviews,technical,now.date())
+    now = dt.datetime.now(dt.timezone.utc)
+    as_of = args.as_of or now.date()
+    results = evaluate(rows, reviews, technical, as_of)
     counts={s:{k:sum(x['standard']==s and x['result']==k for x in results) for k in ('Passed','Failed','Unknown')} for s in ('5230','18974')}
-    readiness={'status':'NOT_DECLARED','readiness':'READY_FOR_FINAL_REVIEW' if all(x['result']=='Passed' for x in results) and all(t['exit']==0 for t in technical) else 'NOT_READY','technicalResult':'Passed' if all(t['exit']==0 for t in technical) else 'Failed','pending':sum(x['result']!='Passed' for x in results),'coverage':counts,'checklist':results}
+    readiness={'asOf': as_of.isoformat(), 'status':'NOT_DECLARED','readiness':'READY_FOR_FINAL_REVIEW' if all(x['result']=='Passed' for x in results) and all(t['exit']==0 for t in technical) else 'NOT_READY','technicalResult':'Passed' if all(t['exit']==0 for t in technical) else 'Failed','pending':sum(x['result']!='Passed' for x in results),'coverage':counts,'checklist':results}
     (OUT/'readiness.json').write_text(json.dumps(readiness,indent=2)+'\n')
     stamp=now.isoformat(); evaluations=[]
     for x in results:

@@ -1,10 +1,11 @@
 import datetime as dt
-import importlib.util
+import sys
 import json
 import unittest
 from pathlib import Path
-spec=importlib.util.spec_from_file_location('assess',Path('scripts/assess_checklist.py'))
-a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import assess_checklist as a
+
 class Checklist(unittest.TestCase):
     def setUp(self):
         self.rows=a.read('compliance/checklist.json');self.reviews=a.read('compliance/records/assessments.json');self.tech=[{'id':i,'exit':0} for i in ['reuse','build','sbom','license','audit','binary']];self.today=dt.date(2026,12,1)

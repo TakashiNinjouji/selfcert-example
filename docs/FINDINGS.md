@@ -42,3 +42,10 @@ and recorded 19 wording or evidence gaps and 11 scope decisions.
 - How much of the canonical assessment record maps to CycloneDX 1.7 declarations and SPDX 3.1 RC1 terms without losing information about scope, applicability or the assessor's decision?
 - What evidence can safely be published when policies or review records are private? Which parts of the evaluation could a recipient replay from the public evidence alone?
 - How can the first reviewed candidate be evaluated without relaxing distribution, authorization or publication conditions?
+
+## Completed review timing
+
+Timed fixtures confirmed that one recent date can support the ISO/IEC 18974
+recency check while the ISO/IEC 5230 cadence check still needs history.
+Both checks returned `UNKNOWN` on the real empty history.
+[Review date experiment](M4-REVIEW-DATES.md)
