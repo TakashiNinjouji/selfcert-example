@@ -143,7 +143,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 ### Current challenges
 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
-- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats. Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
+- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas, which are stable in v1.6.0. Guidance, policy and enforcement use local formats because the corresponding Gemara schemas are experimental. Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
 - 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
@@ -202,14 +202,14 @@ These notes record the reasoning behind design choices in this experiment. They 
 
 ### Gemara and OSCAL
 
-| Aspect | Gemara v1.6.0 | NIST OSCAL v1.1.3 |
+| Aspect | Gemara v1.6.0 | NIST OSCAL v1.2.3 |
 | --- | --- | --- |
-| Scope | Layered model from guidance and controls to policy, evaluation, enforcement and audit | Control, implementation and assessment models, including catalogs, profiles, system security plans and assessment results |
-| Format | CUE schemas | XML, JSON and YAML with published schemas |
-| Maturity | Recent and still evolving | Established, with a broad ecosystem of tools and adopters |
-| Fit for the current trial | Control Catalogs and Evaluation Logs correspond directly to checklist entries and per-run CI results | Assessment results could represent similar information. The mapping is not yet studied |
+| Scope | Layered model from guidance to audit: guidance, control, threat and risk catalogs, policy, evaluation, enforcement and audit logs, and mapping documents | Catalog, profile, component definition, system security plan, assessment plan, assessment results, plan of action and milestones, and control mapping, which v1.2.0 added |
+| Format | CUE schemas that validate JSON or YAML data | Models defined in Metaschema and published as XML and JSON schemas, with YAML support |
+| Maturity | Recent and still evolving. Each schema has a lifecycle status. In v1.6.0 the Control Catalog, Threat Catalog and Evaluation Log are stable, and the Guidance Catalog, Policy, Enforcement Log, Audit Log and Mapping Document are experimental | Established, with a broad ecosystem of tools and adopters. v1.2.3 is a patch release from August 2026 that mainly updates dependencies |
+| Fit for the current trial | Control Catalogs and Evaluation Logs correspond directly to checklist entries and per-run CI results, and both are stable schemas | Assessment results could represent per-run results, and control mappings could relate checklist entries to other catalogs. The mapping is not yet studied |
 
-The experiment uses Gemara because its Control Catalog and Evaluation Log closely match the current scope, and CUE validation fits easily into CI. This choice does not imply that one specification is preferable to the other. Mapping the Gemara records to OSCAL is a possible interoperability study. [NIST OSCAL v1.1.3](https://github.com/usnistgov/OSCAL/tree/v1.1.3)
+The experiment uses Gemara because its Control Catalog and Evaluation Log closely match the current scope, and CUE validation fits easily into CI. Gemara v1.6.0 also defines Guidance Catalog, Policy and Enforcement Log schemas, but they are experimental, so the trial keeps L1, L3 and L6 in local formats. This choice does not imply that one specification is preferable to the other. Possible correspondences for an interoperability study are the Gemara Control Catalog and the OSCAL catalog, the Evaluation Log and assessment results, and the Mapping Document and control mapping. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [NIST OSCAL v1.2.3](https://github.com/usnistgov/OSCAL/tree/v1.2.3) · [OSCAL v1.2.3 model reference](https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/)
 
 ### CDXA and SPDX 3.1
 
