@@ -34,7 +34,7 @@ evidence separately. [Implementation status](IMPLEMENTATION-STATUS.md) · [Roadm
 | A25 | Track declaration lifecycle, including invalidation and recovery. |
 | A26 | Support independent external replay. |
 | A27 | Test end-to-end positive, negative and recovery cases. |
-| A28 | Verify applicable OpenChain Telco SBOM Guide 1.2 draft requirements. |
+| A28 | Verify applicable requirements of the published OpenChain Telco SBOM Guide 1.2 for the SPDX 3.0.1 outputs. |
 | A29 | Verify applicable CISA 2026 Minimum Elements requirements. |
 | A30 | Verify applicable BSI TR-03183-2 v2.1.0 requirements. |
 | A31 | Evaluate each guideline independently for the source and build SBOMs. |

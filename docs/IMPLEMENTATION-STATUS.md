@@ -70,7 +70,7 @@ composition, license selection and actual candidate review remain open.
 
 | Area | Checked or implemented | Open |
 | --- | --- | --- |
-| M3 SBOM quality | Source and build consistency reports ran in CI. Telco 1.2 draft, CISA 2026 and BSI TR-03183-2 v2.1.0 results are `UNKNOWN`. | Exact references, per-profile applicability and validation, SBOM signature verification, Gemara quality records, OPA gating and replay. |
+| M3 SBOM quality | Source and build consistency reports ran in CI. Published Telco 1.2 is selected. The CISA 2026 v2.1 and BSI TR-03183-2 v2.1.0 PDFs and all three verification tables are pinned for review. All profile results are `UNKNOWN`. | Profile validators, operational and delivery evidence, SBOM signature verification, Gemara quality records, OPA gating and replay. |
 | M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Mapping audit, substantive rules, effective requirements, GitHub operational evidence and all 69 item decisions. |
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
 | M6 Assurance exports | Export scope and concepts are documented. | CDXA and SPDX 3.1 exporters, validation, gap report and synthetic private-policy scenario. |
@@ -79,8 +79,12 @@ composition, license selection and actual candidate review remain open.
 
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
-events and sends no reports. The requested Telco 1.2 draft and the released
-1.2 text are pinned. Only the release explicitly covers SPDX 3.0.1. Choosing
-the assessment baseline and obtaining the CISA and BSI primary documents
-remain open. All three source and build profile results remain `UNKNOWN`.
+events and sends no reports. The Telco 1.2 draft and published text are
+pinned. The published edition is the assessment baseline for SPDX 3.0.1.
+The current program still emits the historical draft label with an
+`UNKNOWN` result. Validator integration will update that label when the
+selected baseline is implemented. The supplied CISA and BSI PDFs match the
+requested editions. Their SHA-256 digests and primary requirement locators
+are recorded. Direct publisher downloads returned HTTP 403, so matching
+their bytes to the supplied files remains open. [Telco verification table](M3-TELCO-1.2-VERIFICATION.md) · [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)
 [Reference and applicability research](M3-PROFILE-BASELINES.md) · [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)
