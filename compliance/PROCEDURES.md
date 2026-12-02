@@ -21,10 +21,15 @@ durable evidence will operate before putting the policy into effect.
    commit and, for an attached archive, its digest. In durable storage retain
    dates, the PR or release reference, the lockfile and inventory, license
    selections and deliverables, SBOMs, scan results and risk or approval
-   decisions. A proposed arrangement for maintainer review is a public-safe
-   index linked from the PR or release and a durable evidence store with
-   restricted access for confidential records. Expiring CI artifacts can
-   aid review. Retain the underlying evidence for at least three years
+   decisions. Keep these records in three layers. Workflow artifacts are
+   expiring working copies for review. The `evidence` branch is the durable
+   public record: the workflow appends a record for each supply event with
+   the commit and the digests of the lockfile, SBOMs, scan results and
+   evaluation log, and the branch accepts additions only. Each published
+   release attaches the records for its commit and its compliance
+   artifacts, and their digests are appended to the `evidence` branch.
+   Keep confidential records in restricted storage and refer to them only
+   by digest. Retain the underlying evidence for at least three years
    after last supply, or longer if required by applicable obligations.
 
 ## License and upstream checks
