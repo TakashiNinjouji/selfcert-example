@@ -4,6 +4,7 @@
     "id": "selfcert-example",
     "name": "selfcert-example"
   },
+  "timezone": "Asia/Tokyo",
   "mapping": "compliance/checklist.json",
   "reviews": "compliance/records/assessments.json",
   "reviewers": [

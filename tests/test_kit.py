@@ -250,5 +250,12 @@ class ReviewHelper(unittest.TestCase):
                 kit_review.record('OC-5230-01', root / 'selfcert.json', 'yes', 'demo-maintainer', 'Adopted', TODAY, [], {})
 
 
+class TimeZone(unittest.TestCase):
+    def test_today_uses_the_project_time_zone(self):
+        at = dt.datetime(2026, 12, 2, 15, 30, tzinfo=dt.timezone.utc)
+        self.assertEqual(selfcert.today({}, at), dt.date(2026, 12, 2))
+        self.assertEqual(selfcert.today({'timezone': 'Asia/Tokyo'}, at), dt.date(2026, 12, 3))
+
+
 if __name__ == '__main__':
     unittest.main()
