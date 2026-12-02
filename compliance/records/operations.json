@@ -49,8 +49,10 @@
       "OpenSSF guide to coordinated vulnerability disclosure for open source projects"
     ],
     "escalation": [
-      "TODO: coordination bodies, as chosen by the maintainer",
-      "Paid external security expert, at the maintainer's expense"
+      "JPCERT/CC, with reports received by IPA, for coordination in Japan",
+      "CERT/CC through VINCE for international coordination",
+      "CRA coordinator CSIRTs and the ENISA Single Reporting Platform, for reference only because CRA reporting is simulated",
+      "Paid external security expert at the maintainer's expense, and OSTIF if an audit is needed"
     ],
     "basis": "F06 of 2026-12-01, with routes confirmed by the maintainer on 2026-12-03",
     "use": "Routes identified. Not yet used.",
@@ -64,7 +66,7 @@
       "timeToTriage": "Not applicable: no findings",
       "completedReviews": {
         "programReviews": 0,
-        "checklistItemReviewsOnMain": 17
+        "checklistItemReviewsOnMain": 23
       },
       "technicalGateFailures": {
         "mainRuns": 36,
