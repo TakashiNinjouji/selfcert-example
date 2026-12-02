@@ -56,6 +56,8 @@ jobs:
           ) 2>&1 | tee output/gemara.log
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
+      - name: Summarize CI link evidence
+        run: python scripts/link_evidence.py --public-report output/link-evidence.json
       - name: Observe the latest published release
         if: ${{ !cancelled() && github.event_name == 'schedule' }}
         env:
@@ -95,6 +97,7 @@ jobs:
             output/gemara-evaluation.json
             output/sbom-quality.json
             output/release-monitor.json
+            output/link-evidence.json
             output/development-audit.json
             output/readiness.json
           if-no-files-found: ignore

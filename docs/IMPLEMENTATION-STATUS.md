@@ -45,6 +45,24 @@ listed in the verification window. A local `python scripts/monitor_release.py`
 run on `a311cd3` returned `NO_TARGET`.
 [Push run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46821460394) · [Artifact](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46821460394/artifacts/15575009289)
 
+## CI after PRs #18 and #19
+
+The main push for `ff1eb68` succeeded and produced
+`compliance-evidence` artifact `15578370041` for that commit. Cloud
+downloads returned HTTP 403. The browser-downloaded ZIP supplied by the
+maintainer matched the GitHub ZIP digest. Its inner manifest SHA-256
+was recorded separately. In another Git clone, `python
+scripts/replay_q17.py` verified all files and reproduced the CI Q17
+machine `PASS` and scanner `NO_FINDINGS`. Wrong commit and manifest
+inputs were rejected. The CDXA generated from the CI files passed
+`python scripts/export_cdxa.py --check` with the pinned 1.7 schema.
+All 53 Python tests passed on this baseline. Signature, workflow
+identity and delegation remain unverified.
+[CI replay procedure and observations](M7-CI-Q17-REPLAY.md)
+
+No schedule run or published release was listed at verification time.
+A local `python scripts/monitor_release.py` returned `NO_TARGET`.
+
 ## M2 build and SBOM evidence
 
 The source SBOM covers the lock-resolved Cargo graph. The build SBOM retains
@@ -117,6 +135,29 @@ at the pending review (`output/package-gate.log`). Exact delivery scope,
 license selections and approval remain pending.
 [Proposed materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
 
+The attached CI inventory from `ff1eb68` matched the saved local
+inventory at SHA-256
+`eb46441f34b1e9b8fd104134c8561358b1e064d2160d904702eb1d7c469a28af`.
+All 16 notice and license file digests matched. The recorded CI executable
+SHA-256, `f8eae3a517c9971de2a4f8dfc8350dc31142ee1cd004b0f578699b0ababa54ad`,
+differs from the local executable used for the diagnostic link map. The
+local map's retained-section findings therefore remain scoped to that
+binary. For the CI build, resolve the exact retained native sections
+and unresolved Cargo implementation code, reconcile the toolchain notice
+version, and verify the final delivery inventory before recording a
+license selection or approval. The binary review is `pending`.
+[M2 candidate materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
+
+On `a5635f5` with the CI link evidence change, the local locked normal
+and diagnostic builds matched on both hashes and all bytes. Run
+`python scripts/run_checks.py` followed by
+`python scripts/link_evidence.py --public-report output/link-evidence.json`.
+The 57 Python tests, six technical checks and workflow lint passed.
+Baseline GitHub push run `46835196980` succeeded. The added step needs
+a signed PR run before its CI observations can be used. The review
+still needs CI-bound input attribution and exact distribution terms.
+[Link summary procedure](M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
@@ -181,6 +222,13 @@ and inspect `output/sbom-quality.json`. Coverage outside the resolved
 Cargo graph, actual delivery and signatures remain open.
 [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
 
+M8 remains `BLOCKED` / `NOT_DECLARED`. The project still needs a reviewed
+distribution inventory and approval, applicable checklist and SBOM
+results, completed assurance exports, verified signatures and delegation,
+independent verification of signed release evidence, and approval of
+the exact release candidate. All 69 human assessments are pending and profile-wide results
+remain `UNKNOWN`.
+
 ## Policy revision draft
 
 The draft policy version 1.0 is proposed and not adopted. It defines a
@@ -194,3 +242,4 @@ request and the `evaluate` check on `main`. Private vulnerability reporting,
 durable per-revision records for `main` and evaluator use of
 `reviewMonths` remain open. All 69 reviews remain `pending`.
 [Policy](../POLICY.md) · [Findings](FINDINGS.md)
+

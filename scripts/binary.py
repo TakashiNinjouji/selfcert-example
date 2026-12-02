@@ -105,8 +105,8 @@ def make_sbom(metadata,audit,info):
     bom['comment']='Build SBOM: target-resolved Cargo graph, embedded observations, Rust standard library input and direct ELF dependencies. Not a complete static-link or runtime inventory.'
     return d
 
-def inspect_elf(b):
-    header=call('readelf','-h',str(b)); dynamic=call('readelf','-d',str(b)); program=call('readelf','-l',str(b)); versions=call('readelf','--version-info',str(b))
+def inspect_elf(b, *, read=call):
+    header=read('readelf','-h',str(b)); dynamic=read('readelf','-d',str(b)); program=read('readelf','-l',str(b)); versions=read('readelf','--version-info',str(b))
     if not re.search(r'Machine:.*X86-64',header,re.I) or not re.search(r'Class:.*ELF64',header): raise ValueError('Not x86-64 ELF')
     needed=sorted(set(re.findall(r'\(NEEDED\).*?\[(.*?)\]',dynamic))); interp=re.findall(r'Requesting program interpreter: (.*?)\]',program)
     if 'libc.so.6' not in needed or not any('ld-linux-x86-64.so.2' in x for x in interp): raise ValueError('Not expected GNU dynamic executable')

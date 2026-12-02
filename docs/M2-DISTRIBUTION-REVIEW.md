@@ -73,3 +73,20 @@ the static input report. The `e8463c7` inventory matched the prior observed
 inventory SHA-256 `eb46441f34b1e9b8fd104134c8561358b1e064d2160d904702eb1d7c469a28af`.
 The package command again stopped at the pending binary obligations review.
 [Static input provenance](M2-STATIC-PROVENANCE.md)
+
+## Binding link evidence to the reviewed binary
+
+Use `output/link-evidence.json` from the CI run that produced the
+reviewed `binary-info.json`. Check the commit, run ID and both executable
+digests. A `MATCHED` report binds the focused link observations to the
+normal build. A `MISMATCH` report keeps the attribution on the diagnostic
+build. An `ERROR` report leaves normal-build attribution unresolved.
+
+The local observation on `a5635f5` measured byte-identical builds, but
+the added GitHub Actions step has not run. The CI evidence is still
+needed for conclusions about exact retained Cargo, glibc and GCC inputs.
+After collection, compare the observed build to the inventory, select
+version-matched notices, review the applicable native exceptions and
+identify any remaining inlined or generated code. Distribution approval
+remains `pending`.
+[Link summary procedure and measured observations](M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
