@@ -22,8 +22,12 @@ These observations describe specific experiments and their evidence. They carry 
 
 - GNU ELF direct links and embedded Cargo observations leave the full runtime closure and actual linked static composition unresolved. The license documents collected for a component still require review against its role in distribution.
 - A SHACL pass establishes that the data passed the model's constraints. The local checks compare specified claims against build evidence. Telco, CISA and BSI requirements still need separate applicability and content checks.
-- Gemara schema validation checks the structure of the generated records. Local checklist mappings and attestations still require validation against the authoritative questions and genuine program evidence.
+- Gemara schema validation checks record structure. Program evidence still requires substantive review.
 - The digest manifest can detect changed bytes relative to its recorded values. Verifying provenance and authorization requires separate trust and replay checks. The currently tested archive examples are synthetic.
+
+The OpenChain crosswalk found a unique match by ordinal for every question
+and recorded 19 wording or evidence gaps and 11 scope decisions.
+[Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md)
 
 ## Open research questions
 

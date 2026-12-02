@@ -30,6 +30,10 @@ Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artif
 
 ## M4 Continuous Conformance Assessment
 
+The pinned checklist correspondence covers 34 license compliance and 35
+security assurance questions. Local wording gaps and scope decisions are
+recorded for the rule design phase. [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md)
+
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
 - **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
 - **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. All 69 item decisions remain pending. [Checklist mapping](../compliance/checklist.json) · [Assessment tests](../tests/test_checklist.py)
