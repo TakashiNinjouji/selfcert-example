@@ -52,6 +52,9 @@ Before supply, review relevant threats, RustSec results and private reports.
 Monitor the current `main` through change checks and the latest published
 release through the [scheduled workflow](../.github/workflows/ci.yml).
 The workflow defines a six-hour schedule in YAML.
+If the schedule does not run, the maintainer may run the same workflow by
+hand on `main` with `monitor: true`. Such a run is recorded with its own
+event name and counts as monitoring for 24 hours.
 Record the checked revision, advisory database revision and outcome.
 Distinguish zero findings from a missing or failed scan.
 
