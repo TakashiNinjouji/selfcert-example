@@ -11,9 +11,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kit' / 'evaluate'))
 import selfcert  # noqa: E402
 
-# Authorization is not yet authenticated against an approved workflow/commit.
-NOT_IMPLEMENTED = ['AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED', 'ASSURANCE_EXPORTERS_NOT_IMPLEMENTED',
-                   'INDEPENDENT_VERIFICATION_NOT_COMPLETE']
+NOT_IMPLEMENTED = [
+    # Reviewer authorization is not yet authenticated against an approved workflow and commit.
+    'AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED',
+    # Signing and verification ran in CI, but no third party has verified the evidence outside CI.
+    'INDEPENDENT_VERIFICATION_NOT_COMPLETE',
+]
 
 
 def decision(readiness, quality, authorization):

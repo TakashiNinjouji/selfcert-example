@@ -128,7 +128,8 @@ a separate job signs the Evaluation Log, `readiness.json` and the export
 with the caller's `id-token` and `attestations` permissions. The minimal
 example does not attest. In the run below, its skipped `attest` job did
 not require these permissions from a caller that grants `contents: read`.
-Signing through the kit workflow is unverified.
+Signing through the kit workflow, called with `attest: true` from another
+repository, is unverified.
 
 ## Signed evaluation of main (M7)
 
@@ -153,9 +154,19 @@ signatures with `gh attestation verify`.
 In a manually dispatched run on `699d983`, `evaluate` and `kit-example`
 passed, and `attest`, `ledger` and `draft` were skipped as the branch is
 not `main`. All 95 Python tests passed, including the record fields, the
-stored copies and failures on a changed copy or digest. Signing on
-`main` is unverified. Records before this change have no signature.
+stored copies and failures on a changed copy or digest. Records before
+this change have no signature.
 [Run 46951520967](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46951520967)
+
+On the push of `6f25d6f` to `main` (2026-12-02 19:39 UTC), the `attest`
+job signed the three files. The signature was recorded in Rekor, log
+index 4219886821, and `gh attestation verify` in the job succeeded. The
+`ledger` job stored the record and the copies under
+`records/supply/20261202T193927Z-6f25d6f509bb/`. A local run of
+`scripts/verify_evidence.py` with the short and the full commit matched
+the copies to the record and verified the signatures. Verification by a
+third party outside this project's CI is not yet done.
+[Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) · [Attestation](https://github.com/TakashiNinjouji/selfcert-example/attestations/75386578)
 
 ## Supply and monitoring records
 
@@ -386,7 +397,7 @@ still needs CI-bound input attribution and exact distribution terms.
 | M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Crosswalk verified 34 and 35 unique section/ordinal/ID matches. Six checklist tests passed. Correspondence: 39 matches, 19 gaps and 11 scope decisions. The two completed review date checks both returned `UNKNOWN` for the empty history. On `35cb409`, 31 local Python tests, six technical checks and checklist CUE validation passed. Replay with `python scripts/assess_checklist.py --as-of 2026-12-02` and inspect `output/readiness.json`. Remaining rules, operational evidence and all 69 human reviews are pending. [Date checks](M4-REVIEW-DATES.md) · [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) |
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
 | M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) On `9ae4114`, CI exported and validated all 69 items for the sample and the minimal example. [Kit export](#reusable-kit) | Native mapping of results and answers, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
-| M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. Signing of each `main` evaluation and a third-party verifier are implemented. [Signed evaluation](#signed-evaluation-of-main-m7) | Signing on `main` is unverified. Authenticated standing delegation, signed declaration, independent replay, and trust and recovery cases. |
+| M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. Each `main` evaluation is signed and verified in CI, first on `6f25d6f`, and a verifier script is provided. [Signed evaluation](#signed-evaluation-of-main-m7) | Independent verification outside CI, signing through the kit workflow from another repository, authenticated standing delegation, signed declaration, independent replay, and trust and recovery cases. |
 | M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable PoC evidence. |
 
 On `35cb409`, `python scripts/monitor_release.py` reported `NO_TARGET` and

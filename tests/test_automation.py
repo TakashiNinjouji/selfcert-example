@@ -18,5 +18,10 @@ class Automation(unittest.TestCase):
         rows=[{'id':f'OC-{s}-{i:02}','result':'Passed'} for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)]
         r=decision({'checklist':rows,'technicalResult':'Passed'},{'qualityGate':'PASS'},{'declarationMode':'automatic','releaseApproval':'required'})
         self.assertTrue(r['checklistComplete']);self.assertEqual(r['releaseStatus'],'BLOCKED')
+    def test_blockers_follow_the_implementation(self):
+        rows=[{'id':f'OC-{s}-{i:02}','result':'Passed'} for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)]
+        r=decision({'checklist':rows,'technicalResult':'Passed'},{'qualityGate':'PASS'},{'declarationMode':'manual','releaseApproval':'required'})
+        self.assertEqual((r['releaseStatus'],r['declarationStatus']),('BLOCKED','NOT_DECLARED'))
+        self.assertEqual(r['blockers'],['AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED','INDEPENDENT_VERIFICATION_NOT_COMPLETE'])
     def test_source(self):
         m=json.loads(Path('tests/fixture-metadata.json').read_text());d=export(m);self.assertEqual(check(d,m,'source')['status'],'PASS');d['@graph']=[e for e in d['@graph'] if e.get('name')!=m['packages'][0]['name']];self.assertEqual(check(d,m,'source')['status'],'FAIL')

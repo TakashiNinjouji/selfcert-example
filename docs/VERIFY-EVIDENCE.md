@@ -29,7 +29,7 @@ Use a recent GitHub CLI whose `gh attestation verify` supports
    git clone https://github.com/TakashiNinjouji/selfcert-example
    cd selfcert-example
    git fetch origin evidence:refs/remotes/origin/evidence
-   commit=<full commit SHA on main>
+   commit=$(git rev-parse <commit on main>)   # a short hash is enough here
    git ls-tree -r --name-only origin/evidence records/ | grep "${commit:0:12}"
    ```
 
@@ -59,7 +59,9 @@ Use a recent GitHub CLI whose `gh attestation verify` supports
    ```
 
 `python scripts/verify_evidence.py --commit <sha>` runs steps 2 and 3 for
-the latest record of the commit. It fails if a copy differs from its
+the latest record of the commit. It accepts the full SHA or a prefix of at
+least 7 hex digits, rejects a prefix that matches more than one recorded
+commit, and compares the signatures with the full SHA. It fails if a copy differs from its
 recorded digest, if the record names another signer or predicate type,
 or if no verified signature names the commit and run.
 
