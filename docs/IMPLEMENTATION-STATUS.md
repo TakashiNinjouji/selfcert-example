@@ -65,8 +65,18 @@ templates are dedicated to the public domain under CC0-1.0. The main push
 following PR #26 passed on `c90befb` with 67 Python tests.
 [Main run 46891153478](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46891153478)
 
-Later steps: a reusable workflow, CDXA export of the evaluation log, and
-signing with independent verification.
+The evidence mapping can name the record fields an item requires and add
+evidence only under a condition. The sample project requires binary
+approval only when a binary is distributed, and nine operations items
+name their required field. `kit/review.py` shows what an item needs and
+records a maintainer review with computed digests. The procedures now
+define three storage layers: workflow artifacts, an append-only
+`evidence` branch, and release attachments. The `evidence` branch is not
+yet implemented.
+
+Later steps: supply records on the `evidence` branch, a reusable
+workflow, CDXA export of the evaluation log, and signing with independent
+verification.
 [Kit](../kit/README.md)
 
 ## M1 development and CI baseline
