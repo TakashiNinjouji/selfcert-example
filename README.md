@@ -27,7 +27,7 @@ flowchart TD
     T --> L5["L5 Evaluation Logs · Gemara<br/>Passed, Failed or Unknown with message"]
     H --> L5
     L5 --> L6["L6 Enforcement · local format<br/>readiness report, release BLOCKED"]
-    L6 -.-> X["Planned CDXA and SPDX 3.1 exports"]
+    L6 --> X["Unsigned CDXA export<br/>planned SPDX 3.1 export"]
     X -.-> L7["Planned L7 Audit<br/>signed attestation, independent replay"]
     L7 -.-> D["Planned authorized declaration"]
     classDef gemara stroke-width:3px;
@@ -124,7 +124,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - Assessment against the published OpenChain Telco SBOM Guide 1.2, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three results remain `UNKNOWN`. [Profile verification plan](docs/M3-PROFILE-BASELINES.md)
 - The mapping audit, substantive rules, GitHub operational evidence and all 69 item decisions
 - Monitoring of released revisions, exception tracking and corrective-action evidence
-- The CDXA and SPDX 3.1 exporters and a synthetic private-policy scenario
+- Signing the CDXA export, the SPDX 3.1 exporter and a synthetic private-policy scenario
 - Authenticated authorization, signed status, independent replay and a reviewed release candidate
 
 ### Possible next steps
@@ -176,9 +176,9 @@ The experiment uses Gemara because its Control Catalog and Evaluation Log closel
 | Relevant concepts | Declarations with targets, assessors, claims, evidence and attestations, and an affirmation where applicable | `Specification` and `Requirement`, with `RequirementVerification` in the Functional Safety profile |
 | Potential strength | Designed for statements of conformance to standards | Can link assurance information to software and SBOM elements in one RDF graph |
 | Open question | How to represent the scope and provenance of mixed technical and human evidence | Whether terms from a safety context can express general compliance evidence faithfully |
-| Role in this project | Planned exchange exporter | Planned experimental exporter |
+| Role in this project | Unsigned exchange exporter for all 69 items | Planned experimental exporter |
 
-The two formats need not be mutually exclusive. Both planned exporters derive from the same Gemara evaluation and evidence records and do not make conformance decisions of their own, so that information lost in each mapping can be compared on the same data. [CycloneDX 1.7 schema](https://github.com/CycloneDX/specification/blob/1.7/schema/bom-1.7.schema.json) · [SPDX 3.1 RC1](https://spdx.github.io/spdx-spec/v3.1-RC1/)
+The two formats need not be mutually exclusive. Both exporters derive from the same Gemara evaluation and evidence records and do not make conformance decisions of their own, so that information lost in each mapping can be compared on the same data. [CycloneDX 1.7 schema](https://github.com/CycloneDX/specification/blob/1.7/schema/bom-1.7.schema.json) · [SPDX 3.1 RC1](https://spdx.github.io/spdx-spec/v3.1-RC1/)
 
 To make further use of SPDX 3, the following approaches could be considered:
 

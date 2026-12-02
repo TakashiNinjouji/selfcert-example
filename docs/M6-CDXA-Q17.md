@@ -20,6 +20,10 @@ The upstream 1.7 attestation fixture illustrates these objects.
 | `jsf-0.82.schema.json` | `8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae` |
 | `spdx.schema.json` | `54a6288292bc6c90b0d3952f5f939f17436fa76704ffe68a46e5b78539c7cc1b` |
 
+The schema pins and validator are shared with the kit export in
+`kit/export/cdxa.py`, which covers all 69 items.
+[Kit export mapping](../kit/export/CDXA.md)
+
 ## Field mapping and limits
 
 | Source | CDXA 1.7 output | Meaning or gap |
