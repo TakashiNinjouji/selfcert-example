@@ -1,24 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0
 """Project an existing Q17 development result into unsigned CycloneDX 1.7 evidence."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
-from jsonschema import Draft7Validator
 from jsonschema.exceptions import ValidationError
-from referencing import Registry, Resource
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kit' / 'export'))
+from cdxa import SCHEMA, SCHEMA_BASE, sha256, validator  # noqa: E402
 
 ITEM = 'OC-18974-17'
-SCHEMA = 'bom-1.7.schema.json'
-SCHEMA_BASE = 'http://cyclonedx.org/schema/'
-SCHEMA_DIGESTS = {
-    SCHEMA: 'df472ef4aaf593904c479293723a1a5c191d6672715c93b3c0b5c318f3914221',
-    'cryptography-defs.schema.json': '018ea7f78b5208ec647cfd10f669cc9c26aba6aceb79c4da7f9c0ef4c99b60de',
-    'jsf-0.82.schema.json': '8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae',
-    'spdx.schema.json': '54a6288292bc6c90b0d3952f5f939f17436fa76704ffe68a46e5b78539c7cc1b',
-}
 FILES = ('development-audit.json', 'audit.log', 'technical-results.json')
 REPOSITORY = 'https://github.com/TakashiNinjouji/selfcert-example'
 OPENCHAIN = (
@@ -27,10 +20,6 @@ OPENCHAIN = (
     'OpenChain-Standards-Self-Certification/Checklist/ISO-IEC-18974/en/'
     'iso-18974-2023-Self-Certification-Checklist.md'
 )
-
-
-def sha256(content):
-    return hashlib.sha256(content).hexdigest()
 
 
 def project(directory):
@@ -119,19 +108,6 @@ def project(directory):
             'evidence': evidence,
         },
     }
-
-
-def validator(schema_dir):
-    schemas = {}
-    for filename, expected in SCHEMA_DIGESTS.items():
-        content = (schema_dir / filename).read_bytes()
-        if sha256(content) != expected:
-            raise ValueError(f'Official schema hash mismatch: {filename}')
-        schemas[filename] = json.loads(content)
-    registry = Registry().with_resources(
-        (schema['$id'], Resource.from_contents(schema)) for schema in schemas.values()
-    )
-    return Draft7Validator(schemas[SCHEMA], registry=registry, format_checker=Draft7Validator.FORMAT_CHECKER)
 
 
 def validate_projection(document, directory, schema_validator):
