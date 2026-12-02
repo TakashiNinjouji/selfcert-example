@@ -95,10 +95,14 @@ The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
 events and sends no reports. The Telco 1.2 draft and published text are
 pinned. The published edition is the assessment baseline for SPDX 3.0.1.
-The current program still emits the historical draft label with an
-`UNKNOWN` result. Validator integration will update that label when the
-selected baseline is implemented. The supplied CISA and BSI PDFs match the
+The initial validator reports the published Telco 1.2 label. The supplied CISA and BSI PDFs match the
 requested editions. Their SHA-256 digests and primary requirement locators
 are recorded. Direct publisher downloads returned HTTP 403, so matching
 their bytes to the supplied files remains open. [Telco verification table](M3-TELCO-1.2-VERIFICATION.md) · [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)
 [Reference and applicability research](M3-PROFILE-BASELINES.md) · [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)
+
+The local M3 starter run on `0aef363` exercised eight checks on each SBOM. It recorded 12
+passes, two missing Tool associations and two unknown source hash results.
+Both overall results remain `UNKNOWN` for each profile. Identifiers, full
+dependency and hash coverage, signatures, operational evidence and actual
+delivery remain pending. The next change should record the generator link and version. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)

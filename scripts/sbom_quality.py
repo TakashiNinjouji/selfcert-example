@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Local consistency checks, not complete external guideline validators."""
+"""Local consistency and selected SBOM profile checks."""
 import json
 import subprocess
 import tomllib
@@ -10,6 +10,7 @@ from binary import (
     cargo_observation, embedded_kinds, executable_hashes, inspect_elf, matches_executable, sha,
 )
 from export import cargo_graph, graph_base, package_identity, package_ids, package_url
+from sbom_profiles import BASELINES, evaluate
 
 
 def check(doc, metadata, kind, info=None, binary=None, audit=None):
@@ -103,11 +104,23 @@ def report(checks):
 
 def main():
     out=Path('output'); load=lambda n:json.loads((out/n).read_text())
-    reports={}
+    reports = {}
+    profiles = {
+        name: {
+            'source': 'UNKNOWN', 'binary': 'UNKNOWN', 'verificationTable': table,
+            'reason': 'Selected checks only. Full requirements, signature and delivery remain unverified.',
+            'checks': {},
+        }
+        for name, table in BASELINES.items()
+    }
     for label,kind,m in [('source','source','cargo-metadata.json'),('binary','build','cargo-metadata-target.json')]:
         try:
             metadata = load(m)
-            doc = load('sbom-'+label+'.spdx.json')
+            filename = 'sbom-' + label + '.spdx.json'
+            doc = load(filename)
+            executable = Path('target') / TARGET / 'release/selfcert-example' if kind == 'build' else None
+            for profile, checks in evaluate(doc, kind, filename, executable).items():
+                profiles[profile]['checks'][label] = checks
             lock = out / 'Cargo.lock'
             lock_packages = {package_identity(pkg) for pkg in tomllib.loads(lock.read_text())['package']}
             _, resolved, _ = cargo_graph(metadata)
@@ -116,7 +129,6 @@ def main():
                 package_identity(package) in lock_packages for package in resolved.values()
             )
             if kind == 'build':
-                executable = Path('target') / TARGET / 'release/selfcert-example'
                 info = load('binary-info.json')
                 audit = load('embedded-dependencies.json')
                 observed, _ = inspect_elf(executable)
@@ -131,9 +143,10 @@ def main():
             checks['lockedResolution'] = locked
             reports[label] = report(checks)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as e:
-            reports[label] = {'status':'ERROR','reason':str(e)}
-    # Explicit fail closed: external validators not yet integrated or verified.
-    profiles={n:{'source':'UNKNOWN','binary':'UNKNOWN','reason':'Full requirement mapping and validator integration pending'} for n in ['Telco-1.2-draft','CISA-2026','BSI-2.1.0']}
+            reports[label] = {'status': 'ERROR', 'reason': str(e)}
+            for profile in profiles.values():
+                profile['checks'].setdefault(label, {})
+
     result={'localConsistency':reports,'profiles':profiles,'qualityGate':'NOT_READY'}
     (out/'sbom-quality.json').write_text(json.dumps(result,indent=2)+'\n')
     return 0 if all(result['status'] == 'PASS' for result in reports.values()) else 1

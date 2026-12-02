@@ -12,5 +12,5 @@
   "remediationDays": {"critical":7,"high":30,"medium":90,"low":180},
   "craReporting": "simulation-only",
   "approvedCrateLicenses": ["Apache-2.0","MIT"],
-  "requiredQualityProfiles": ["SPDX-3.0.1","Telco-1.2-draft","CISA-2026","BSI-2.1.0"]
+  "requiredQualityProfiles": ["SPDX-3.0.1","Telco-1.2","CISA-2026","BSI-2.1.0"]
 }
