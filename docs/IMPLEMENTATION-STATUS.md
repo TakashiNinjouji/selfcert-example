@@ -57,8 +57,13 @@ Python tests and `reuse lint` passed. The pinned Rust toolchain and CUE
 were not available locally, so the technical checks and Gemara
 validation rely on CI. All 69 reviews remain `pending`.
 
-Later steps: templates and `init`, a reusable workflow, CDXA export of
-the evaluation log, and signing with independent verification.
+`kit/init.py` copies concise policy, procedure, mapping and record
+templates into a project without overwriting existing files. Tests
+created a project from the templates, evaluated all 69 items as
+`Unknown`, and turned one policy item `Passed` with a valid review.
+
+Later steps: a reusable workflow, CDXA export of the evaluation log, and
+signing with independent verification.
 [Kit](../kit/README.md)
 
 ## M1 development and CI baseline

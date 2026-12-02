@@ -12,6 +12,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / 'kit' / 'evaluate'))
 import catalog  # noqa: E402
+sys.path.insert(0, str(REPO / 'kit'))
+import init as kit_init  # noqa: E402
 import selfcert  # noqa: E402
 
 TODAY = dt.date(2026, 12, 2)
@@ -93,16 +95,69 @@ class Kit(unittest.TestCase):
         self.assertEqual({c['id'] for c in controls}, selfcert.EXPECTED)
 
     def test_kit_contains_no_sample_project_paths(self):
-        for path in (REPO / 'kit').rglob('*.json'):
-            text = path.read_text()
-            self.assertNotIn('compliance/records', text, path)
-            self.assertNotIn('TakashiNinjouji', text, path)
+        for path in (REPO / 'kit').rglob('*'):
+            if path.is_file() and path.suffix in ('.json', '.md', '.py') and path != REPO / 'kit' / 'README.md':
+                self.assertNotIn('TakashiNinjouji', path.read_text(), path)
+        for folder in ('guidance', 'controls'):
+            for path in (REPO / 'kit' / folder).rglob('*.json'):
+                self.assertNotIn('compliance/records', path.read_text(), path)
 
     def test_sample_project_counts(self):
         config = selfcert.load_config(REPO / 'selfcert.json')
         rows = selfcert.load_rows(config, REPO)
         self.assertEqual(sum(r['method'] == 'manual' for r in rows), 55)
         self.assertEqual(sum(r['method'] == 'hybrid' for r in rows), 14)
+
+
+class Init(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_init_then_evaluate(self):
+        created, skipped = kit_init.init(self.root, 'demo-project', 'demo-maintainer')
+        self.assertIn('selfcert.json', created)
+        self.assertIn('POLICY.md', created)
+        self.assertEqual(skipped, [])
+        for path in self.root.rglob('*'):
+            if path.is_file():
+                self.assertNotIn('{{', path.read_text(), path)
+        self.assertIn('demo-maintainer', (self.root / 'POLICY.md').read_text())
+        config = selfcert.load_config(self.root / 'selfcert.json')
+        report = selfcert.run(config, TODAY, root=self.root)
+        self.assertEqual(len(report['checklist']), 69)
+        self.assertTrue(all(x['result'] == 'Unknown' for x in report['checklist']))
+        self.assertTrue(all(x['method'] == 'manual' for x in report['checklist']))
+        evidence = {p for x in report['checklist'] for p in x['candidateEvidence']}
+        self.assertTrue(all((self.root / p).is_file() for p in evidence), evidence)
+
+    def test_policy_review_passes_after_init(self):
+        kit_init.init(self.root, 'demo-project', 'demo-maintainer')
+        path = self.root / 'compliance' / 'records' / 'assessments.json'
+        reviews = json.loads(path.read_text())
+        entry = next(x for x in reviews if x['id'] == 'OC-5230-01')
+        entry.update(answer='yes', reviewer='demo-maintainer', reviewedAt='2026-12-01', rationale='Adopted',
+                     evidence=[{'path': 'POLICY.md',
+                                'sha256': hashlib.sha256((self.root / 'POLICY.md').read_bytes()).hexdigest()}])
+        path.write_text(json.dumps(reviews))
+        config = selfcert.load_config(self.root / 'selfcert.json')
+        result = next(x for x in selfcert.run(config, TODAY, root=self.root)['checklist'] if x['id'] == 'OC-5230-01')
+        self.assertEqual(result['result'], 'Passed')
+
+    def test_init_keeps_existing_files(self):
+        (self.root / 'POLICY.md').write_text('# Existing policy\n')
+        created, skipped = kit_init.init(self.root, 'demo-project', 'demo-maintainer')
+        self.assertIn('POLICY.md', skipped)
+        self.assertNotIn('POLICY.md', created)
+        self.assertEqual((self.root / 'POLICY.md').read_text(), '# Existing policy\n')
+
+    def test_template_mapping_matches_guidance(self):
+        mapping = json.loads((REPO / 'kit' / 'templates' / 'compliance' / 'checklist.json').read_text())
+        self.assertEqual({x['id'] for x in mapping}, selfcert.EXPECTED)
+        self.assertTrue(all(not x['technicalChecks'] for x in mapping))
 
 
 if __name__ == '__main__':
