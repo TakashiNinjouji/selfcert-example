@@ -53,7 +53,7 @@ python scripts/decision.py > output/decision.json
 
 Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. [Verified implementation status](docs/IMPLEMENTATION-STATUS.md)
 
-## Gemara and OSCAL
+## OpenChain and Gemara
 
 The repository models six technical checks and 69 project-specific checklist entries with Gemara v1.6.0 Control Catalogs and Evaluation Logs. The checklist IDs identify ordinal positions in the 34-item and 35-item OpenChain checklists. A Python evaluator checks recorded answers and supporting evidence, and CUE validates the generated Gemara documents. The original questions are authoritative. The mapping still needs an item-by-item audit, and the program records remain pending. An ordinary CI pass establishes the technical result for that run. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
