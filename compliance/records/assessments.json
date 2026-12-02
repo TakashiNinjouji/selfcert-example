@@ -14,67 +14,127 @@
   },
   {
     "id": "OC-5230-02",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-AWARENESS and CONTRIBUTING.md communicate the policy, and the participant register records the maintainer's acknowledgement of version 1.0 on 2026-12-03.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+      },
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-03",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-ROLES assigns all program roles to the maintainer, and the participant register lists those roles.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      }
+    ]
   },
   {
     "id": "OC-5230-04",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register lists the required competencies, and TRAINING.md maps each to its basis.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "compliance/TRAINING.md",
+        "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+      }
+    ]
   },
   {
     "id": "OC-5230-05",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records the maintainer's dated self-assessment of each competence against TRAINING.md.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "compliance/TRAINING.md",
+        "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+      }
+    ]
   },
   {
     "id": "OC-5230-06",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the policy and its location for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-07",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of objectives O1 to O3 for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-08",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the expected contributions for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-09",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-10",
@@ -112,19 +172,41 @@
   },
   {
     "id": "OC-5230-12",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "deny.toml",
+        "sha256": "80ff0a4347a4c6c7880e1ab4a893126b0f12f52f1cbd073429fb4ab6ba39b9e8"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-13",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-5230-14",
@@ -141,27 +223,46 @@
   },
   {
     "id": "OC-5230-15",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register names the maintainer and the roles held.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-16",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records the dated assessment that time, tools and funding are sufficient, and the action if they are not.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-17",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The operations record confirms access to the legal consultation service of the bar association serving the maintainer's residence. No consultation has taken place.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-5230-18",
@@ -208,11 +309,16 @@
   },
   {
     "id": "OC-5230-21",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-22",
@@ -280,19 +386,29 @@
   },
   {
     "id": "OC-5230-26",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-27",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-5230-28",
@@ -364,11 +480,16 @@
   },
   {
     "id": "OC-5230-32",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the upstream contribution policy for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-5230-33",
@@ -405,91 +526,166 @@
   },
   {
     "id": "OC-18974-02",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-AWARENESS communicates the security assurance policy, and the participant register records the acknowledgement of version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      }
+    ]
   },
   {
     "id": "OC-18974-03",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the participant register lists them.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      }
+    ]
   },
   {
     "id": "OC-18974-04",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register lists the required security competencies, and TRAINING.md maps vulnerability triage to LFD121.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "compliance/TRAINING.md",
+        "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+      }
+    ]
   },
   {
     "id": "OC-18974-05",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register lists the participant and the assigned roles.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-06",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records the maintainer's dated self-assessment of security competence against TRAINING.md.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "compliance/TRAINING.md",
+        "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+      }
+    ]
   },
   {
     "id": "OC-18974-07",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The operations record holds the dated process review of 2026-12-03 with its findings and actions.",
+    "evidence": [
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-08",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The process review of 2026-12-03 compared the procedures with current practice and role assignments.",
+    "evidence": [
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      },
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-09",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the security assurance policy for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-10",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of objectives O1 to O3, including O2 for security, for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-11",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the expected security contributions for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-12",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-13",
@@ -510,35 +706,67 @@
   },
   {
     "id": "OC-18974-14",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures define four metrics, and the operations record holds their first dated measurement.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-15",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The operations record lists five dated improvements with their triggers and references.",
+    "evidence": [
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-16",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "THREATS.md lists threats, treatments and residual risks for the current supply and CI design, and the operations record holds the dated threat review.",
+    "evidence": [
+      {
+        "path": "compliance/THREATS.md",
+        "sha256": "ab0ce167eea23da0e38b090d6ed6ba9f88dafeadef4f92fa6026449322b11938"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-17",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-18",
@@ -584,19 +812,29 @@
   },
   {
     "id": "OC-18974-21",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-22",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-23",
@@ -617,11 +855,20 @@
   },
   {
     "id": "OC-18974-24",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "SECURITY.md describes private vulnerability reporting, and a public check on 2026-12-03 confirmed that the channel is enabled. No report was submitted.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-25",
@@ -642,27 +889,46 @@
   },
   {
     "id": "OC-18974-26",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register names the maintainer as holder of the security roles.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-27",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The participant register records the dated assessment that time, tools and funding are sufficient for the security duties.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      }
+    ]
   },
   {
     "id": "OC-18974-28",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The operations record lists routine, guidance and escalation routes to security expertise. They have not yet been used.",
+    "evidence": [
+      {
+        "path": "compliance/records/participants.json",
+        "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+      },
+      {
+        "path": "compliance/records/operations.json",
+        "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+      }
+    ]
   },
   {
     "id": "OC-18974-29",
@@ -683,19 +949,29 @@
   },
   {
     "id": "OC-18974-30",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-31",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      }
+    ]
   },
   {
     "id": "OC-18974-32",

@@ -26,8 +26,19 @@ rationale and the digests of the reviewed files. Later that day, with the
 supply records and the merge gate in operation, the maintainer adopted
 version 1.0 in OC-5230-01 and OC-18974-01 and answered `yes` for the four
 binary procedure items. A local evaluation reported these 23 items
-`Passed`. The other 46 answers remain `pending`. Participant awareness of
-version 1.0 is recorded separately.
+`Passed`.
+
+The maintainer then approved the participant register (competence,
+awareness of version 1.0 and resources), the operations record (inquiry
+channel tests, legal and security expertise routes, the first metrics,
+five improvements, and dated threat and process reviews) and the revised
+`THREATS.md`. The public issue channel was tested with issue #35. The
+private reporting channel was checked publicly only, without a report.
+The maintainer answered `yes` for 40 more items, including nine that pair
+a procedure review with the `supply` check. 63 answers are `yes`. The six
+pending items are OC-18974-20 and OC-18974-33, which need the first
+scheduled monitoring record, OC-18974-35 and OC-5230-34 on completed
+program reviews, and the two completeness affirmations.
 
 Before adoption, the maintainer must confirm the pre-supply process,
 choose durable storage for supply records and confirm how failed checks
