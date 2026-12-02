@@ -35,6 +35,16 @@ after PR #14. The local `python scripts/monitor_release.py` returned
 `NO_TARGET` against the actual repository.
 [Push run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46817093364) · [Artifact](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46817093364/artifacts/15574007832)
 
+## CI after PRs #15–#17
+
+PRs #15–#17 merged. The push run for `a311cd3` succeeded. GitHub listed
+`compliance-evidence` artifact `15575009289` with that same commit. The
+archive download returned HTTP 403 from this environment, so its manifest
+could not be checked here. No GitHub schedule run or published release was
+listed in the verification window. A local `python scripts/monitor_release.py`
+run on `a311cd3` returned `NO_TARGET`.
+[Push run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46821460394) · [Artifact](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46821460394/artifacts/15575009289)
+
 ## M2 build and SBOM evidence
 
 The source SBOM covers the lock-resolved Cargo graph. The build SBOM retains
@@ -114,7 +124,7 @@ license selections and approval remain pending.
 | M3 SBOM quality | Source and build consistency reports ran in CI. Published Telco 1.2 is selected. The CISA 2026 v2.1 and BSI TR-03183-2 v2.1.0 PDFs and all three verification tables are pinned for review. All profile results are `UNKNOWN`. | Profile validators, operational and delivery evidence, SBOM signature verification, Gemara quality records, OPA gating and replay. |
 | M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Crosswalk verified 34 and 35 unique section/ordinal/ID matches. Six checklist tests passed. Correspondence: 39 matches, 19 gaps and 11 scope decisions. The two completed review date checks both returned `UNKNOWN` for the empty history. On `35cb409`, 31 local Python tests, six technical checks and checklist CUE validation passed. Replay with `python scripts/assess_checklist.py --as-of 2026-12-02` and inspect `output/readiness.json`. Remaining rules, operational evidence and all 69 human reviews are pending. [Date checks](M4-REVIEW-DATES.md) · [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) |
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
-| M6 Assurance exports | Export scope and concepts are documented. | CDXA and SPDX 3.1 exporters, validation, gap report and synthetic private-policy scenario. |
+| M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) | Full CDXA coverage, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
 | M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. | Authenticated standing delegation, signed status and declaration, independent replay, and trust and recovery cases. |
 | M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable Alpha evidence. |
 
