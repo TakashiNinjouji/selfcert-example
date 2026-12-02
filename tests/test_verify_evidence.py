@@ -68,5 +68,21 @@ class VerifyEvidence(unittest.TestCase):
         self.assertIs(v.select([record(), later, unsigned], HEAD), later)
 
 
+    def test_commit_prefix_resolves_to_the_full_sha(self):
+        other = record(commit='a' * 7 + 'b' * 33)
+        none = lambda value: None
+        self.assertEqual(v.resolve_commit(HEAD, [], none), HEAD)
+        self.assertEqual(v.resolve_commit('A' * 40, [], none), HEAD)
+        self.assertEqual(v.resolve_commit('a' * 8, [record(), other], none), HEAD)
+        self.assertEqual(v.resolve_commit('c' * 7, [], lambda value: 'c' * 40), 'c' * 40)
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            v.resolve_commit('a' * 7, [record(), other], none)
+        with self.assertRaisesRegex(ValueError, 'No record'):
+            v.resolve_commit('d' * 7, [record()], none)
+        for value in ('a' * 6, 'g' * 7, 'a' * 41, ''):
+            with self.assertRaisesRegex(ValueError, 'hexadecimal'):
+                v.resolve_commit(value, [record()], none)
+
+
 if __name__ == '__main__':
     unittest.main()

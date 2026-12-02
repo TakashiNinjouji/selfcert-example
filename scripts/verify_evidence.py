@@ -2,7 +2,7 @@
 """Verify a signed evaluation of main from the evidence branch.
 
   git fetch origin evidence:refs/remotes/origin/evidence
-  python scripts/verify_evidence.py --commit <sha>
+  python scripts/verify_evidence.py --commit <sha>   # full SHA or a prefix of 7 or more hex digits
 
 For the latest record of the commit, the script checks that the copies of
 the signed files match the record's digests, then runs gh attestation
@@ -12,6 +12,7 @@ behind it are adequate.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,30 @@ def git_reader(ref):
     def read(path):
         return subprocess.run(['git', 'show', f'{ref}:{path}'], check=True, capture_output=True).stdout
     return read
+
+
+def resolve_commit(value, records, rev_parse=None):
+    """Return the full SHA for a full SHA or a unique prefix of at least 7 hex digits."""
+    if not re.fullmatch(r'[0-9a-fA-F]{7,40}', value or ''):
+        raise ValueError('Commit must be 7 to 40 hexadecimal digits: ' + str(value))
+    value = value.lower()
+    if len(value) == 40:
+        return value
+    candidates = sorted({r['commit'] for r in records or [] if str(r.get('commit', '')).startswith(value)})
+    if len(candidates) > 1:
+        raise ValueError(f'Commit prefix {value} is ambiguous: ' + ', '.join(candidates))
+    if candidates:
+        return candidates[0]
+    full = (rev_parse or git_rev_parse)(value)
+    if full:
+        return full
+    raise ValueError('No record for commit ' + value)
+
+
+def git_rev_parse(value):
+    result = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', value + '^{commit}'],
+                            capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
 
 
 def select(records, commit, kind=None):
@@ -75,7 +100,8 @@ def verify_signatures(record, files, repository=REPOSITORY, run=subprocess.run):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--commit', required=True, help='Full commit SHA on main')
+    parser.add_argument('--commit', required=True,
+                        help='Commit on main: the full SHA or a unique prefix of at least 7 hex digits')
     parser.add_argument('--kind', choices=('supply', 'monitor'))
     parser.add_argument('--ref', default=REMOTE_REF, help='Fetched evidence branch (default: %(default)s)')
     parser.add_argument('--repository', default=REPOSITORY)
@@ -85,7 +111,7 @@ def main(argv=None):
         records, invalid = ledger_records(args.ref)
         if records is None:
             raise ValueError('Evidence branch not found: ' + args.ref)
-        record = select(records, args.commit, args.kind)
+        record = select(records, resolve_commit(args.commit, records), args.kind)
         files = check_copies(record, git_reader(args.ref), args.repository)
         print(f'Digests match for {", ".join(files)} in {record["attestation"]["copies"]}')
         if not args.digests_only:
