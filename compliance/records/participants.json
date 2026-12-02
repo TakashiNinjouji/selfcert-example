@@ -14,9 +14,69 @@
         "vulnerability triage",
         "CI operation"
       ],
-      "competenceAssessment": null,
-      "awarenessAcknowledgement": null,
-      "resourceAssessment": null
+      "competenceAssessment": {
+        "assessedAt": "2026-12-03",
+        "assessedBy": "TakashiNinjouji",
+        "method": "Self-assessment against compliance/TRAINING.md",
+        "results": [
+          {
+            "competence": "license obligations",
+            "basis": [
+              "LFC191",
+              "LFC193",
+              "LFC194"
+            ],
+            "result": "sufficient"
+          },
+          {
+            "competence": "dependency inventory",
+            "basis": [
+              "LFC193",
+              "LFC194"
+            ],
+            "result": "sufficient"
+          },
+          {
+            "competence": "vulnerability triage",
+            "basis": [
+              "LFD121"
+            ],
+            "result": "sufficient"
+          },
+          {
+            "competence": "CI operation",
+            "basis": [
+              "Operation and maintenance of this repository's workflows and rulesets"
+            ],
+            "result": "sufficient"
+          }
+        ],
+        "gaps": "Badge pages do not show issue dates",
+        "nextReviewBy": "2027-12-03"
+      },
+      "awarenessAcknowledgement": {
+        "acknowledgedAt": "2026-12-03",
+        "policyVersion": "1.0",
+        "covers": [
+          "the policy and its location",
+          "objectives O1 to O3",
+          "expected contributions",
+          "consequences of not following the program",
+          "the upstream contribution policy"
+        ],
+        "basis": "Maintainer confirmation on 2026-12-03, renewing F04 of 2026-12-01 for policy version 1.0"
+      },
+      "resourceAssessment": {
+        "assessedAt": "2026-12-03",
+        "assessedBy": "TakashiNinjouji",
+        "time": "sufficient",
+        "tools": "sufficient",
+        "funding": "sufficient",
+        "result": "sufficient",
+        "basis": "Maintainer confirmation on 2026-12-03 that F02 of 2026-12-01 still holds",
+        "ifInsufficient": "Suspend supply as required by POL-REVIEW",
+        "nextReviewBy": "2027-12-03"
+      }
     }
   ]
 }

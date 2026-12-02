@@ -1,9 +1,119 @@
 {
-  "reviews": [],
-  "channelTests": [],
-  "legalExpertiseConfirmation": null,
-  "securityExpertiseConfirmation": null,
-  "metricMeasurements": [],
-  "improvements": [],
-  "threatReviews": []
+  "reviews": [
+    {
+      "reviewedAt": "2026-12-03",
+      "reviewedBy": "TakashiNinjouji",
+      "scope": "Procedures against current practice and role assignments",
+      "findings": [
+        "The main-supply-gate ruleset enforces the pre-supply checks for merges",
+        "Supply records are appended for each main push",
+        "Scheduled monitoring runs have not yet been observed",
+        "The maintainer holds all roles, as POL-ROLES states"
+      ],
+      "actions": [
+        "Watch for the first scheduled monitoring record"
+      ],
+      "nextReviewBy": "2027-12-03"
+    }
+  ],
+  "channelTests": [
+    {
+      "testedAt": "2026-12-03",
+      "channel": "Public issue tracker for license inquiries",
+      "method": "Test issue created, acknowledged and closed",
+      "reference": "https://github.com/TakashiNinjouji/selfcert-example/issues/35",
+      "result": "Received and acknowledged within the seven-day target"
+    },
+    {
+      "testedAt": "2026-12-03",
+      "channel": "Private vulnerability reporting",
+      "method": "Public verification only: the GitHub API reports the setting as enabled and SECURITY.md describes the channel. No report was submitted.",
+      "reference": "https://api.github.com/repos/TakashiNinjouji/selfcert-example/private-vulnerability-reporting",
+      "result": "Available"
+    }
+  ],
+  "legalExpertiseConfirmation": {
+    "confirmedAt": "2026-12-03",
+    "route": "Legal consultation service of the bar association serving the maintainer's place of residence",
+    "basis": "F05 of 2026-12-01, reconfirmed by the maintainer on 2026-12-03",
+    "use": "Access confirmed. No consultation has taken place.",
+    "nextReviewBy": "2027-12-03"
+  },
+  "securityExpertiseConfirmation": {
+    "confirmedAt": "2026-12-03",
+    "routine": [
+      "GitHub repository security advisories for private collaboration on fixes, with CVE requests through GitHub as a CNA",
+      "RustSec advisory database and the security channels of upstream projects"
+    ],
+    "guidance": [
+      "OpenSSF guide to coordinated vulnerability disclosure for open source projects"
+    ],
+    "escalation": [
+      "TODO: coordination bodies, as chosen by the maintainer",
+      "Paid external security expert, at the maintainer's expense"
+    ],
+    "basis": "F06 of 2026-12-01, with routes confirmed by the maintainer on 2026-12-03",
+    "use": "Routes identified. Not yet used.",
+    "nextReviewBy": "2027-12-03"
+  },
+  "metricMeasurements": [
+    {
+      "measuredAt": "2026-12-03",
+      "period": "2026-12-01 to 2026-12-03",
+      "outstandingFindings": 0,
+      "timeToTriage": "Not applicable: no findings",
+      "completedReviews": {
+        "programReviews": 0,
+        "checklistItemReviewsOnMain": 17
+      },
+      "technicalGateFailures": {
+        "mainRuns": 36,
+        "failed": 1,
+        "reference": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46730377397",
+        "cause": "Gemara validation with an outdated CUE version"
+      },
+      "basis": "compliance/records/vulnerabilities.json, the latest RustSec result and GitHub Actions history for main"
+    }
+  ],
+  "improvements": [
+    {
+      "recordedAt": "2026-12-01",
+      "trigger": "Initial CI failed Gemara validation",
+      "change": "Pinned the CUE version that Gemara v1.6.0 requires",
+      "reference": "docs/FINDINGS.md"
+    },
+    {
+      "recordedAt": "2026-12-03",
+      "trigger": "One filled field satisfied every item citing an operational record",
+      "change": "Items now name the record fields they require",
+      "reference": "https://github.com/TakashiNinjouji/selfcert-example/pull/28"
+    },
+    {
+      "recordedAt": "2026-12-03",
+      "trigger": "Binary items stayed Unknown although no binary is distributed",
+      "change": "Binary approval is required only once a binary is distributed",
+      "reference": "https://github.com/TakashiNinjouji/selfcert-example/pull/28"
+    },
+    {
+      "recordedAt": "2026-12-03",
+      "trigger": "No durable record of each supply event",
+      "change": "Append-only supply and monitoring records on the evidence branch",
+      "reference": "https://github.com/TakashiNinjouji/selfcert-example/pull/31"
+    },
+    {
+      "recordedAt": "2026-12-03",
+      "trigger": "Reviews dated in local time were evaluated as future-dated in UTC",
+      "change": "Review dates are evaluated in the project time zone",
+      "reference": "https://github.com/TakashiNinjouji/selfcert-example/pull/32"
+    }
+  ],
+  "threatReviews": [
+    {
+      "reviewedAt": "2026-12-03",
+      "reviewedBy": "TakashiNinjouji",
+      "document": "compliance/THREATS.md",
+      "result": "Threats and residual risks reviewed for the two-tier supply, the ledger job and both rulesets",
+      "nextReviewBy": "2027-12-03"
+    }
+  ]
 }
