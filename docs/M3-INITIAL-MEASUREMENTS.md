@@ -92,3 +92,44 @@ jq '.["@graph"][] | select(.type == "CreationInfo" or .type == "Tool")' \
    output/sbom-source.spdx.json output/sbom-binary.spdx.json
 jq '.profiles["Telco-1.2"].checks' output/sbom-quality.json
 ```
+
+## Cargo identifier and dependency follow-up
+
+The local consistency report already checks package identities, PURLs,
+direct dependency edges, relationship endpoints and the lockfile.
+The profile rules now reuse those checks to record two separately scoped
+outcomes for each SBOM and each pinned profile. They compare
+`software_packageUrl` against the expected crates.io PURL for each
+resolved registry package, and compare directed Cargo `dependsOn` edges
+with the lock-bound Cargo metadata. They require unique graph IDs and
+resolvable dependency endpoints. The PURL rule concerns the project's
+resolved crates.io packages. Telco recommends PURLs and prescribes the
+SPDX property when they are present. The same rule supplies partial
+identifier evidence for CISA and BSI.
+
+| Baseline | Identifier and dependency references | Source | Binary |
+| --- | --- | --- | --- |
+| Telco 1.2 | §3.2, component identifiers and component dependency relationship | PASS / PASS | PASS / PASS |
+| CISA 2026 v2.1 | p. 12, Component Identifiers and p. 11, Component Dependency Relationship | PASS / PASS | PASS / PASS |
+| BSI TR-03183-2 v2.1.0 | §5.2.4 Table 5, other identifiers and §5.2.2 Table 3, dependencies | PASS / PASS | PASS / PASS |
+
+The source resolution on `e8463c7` had 11 registry packages and 16 direct
+edges. The target resolution had five registry packages and five direct
+edges. The rule coverage is the Cargo-resolved context. Rust toolchain
+and ELF components, actual binary composition, other identifier schemes,
+non-Cargo dependency edges, and dependency completeness for the delivered
+artifact require additional evidence.
+
+Using the pinned Rust toolchain and Cargo.lock, the local build and both
+official SPDX 3.0.1 SHACL checks passed. All 39 Python tests and six
+technical checks passed. The fixture tests exercise both export kinds,
+including missing and mismatched PURLs, missing and reversed edges and
+an unbound lockfile. The 12 new rule results passed. The report contains
+28 rule passes and two unknown source executable hashes in total.
+Signatures, delivery, operational evidence and all profile-wide results
+remain `UNKNOWN`.
+
+Use the [local replay commands](#local-replay) and inspect
+`profiles.*.checks.*.registryCargoPurls` and
+`profiles.*.checks.*.resolvedCargoDependencies` in
+`output/sbom-quality.json`.

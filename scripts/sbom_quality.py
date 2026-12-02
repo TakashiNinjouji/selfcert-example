@@ -10,7 +10,7 @@ from binary import (
     cargo_observation, embedded_kinds, executable_hashes, inspect_elf, matches_executable, sha,
 )
 from export import cargo_graph, graph_base, package_identity, package_ids, package_url
-from sbom_profiles import BASELINES, evaluate
+from sbom_profiles import BASELINES, cargo_rules, evaluate
 
 
 def check(doc, metadata, kind, info=None, binary=None, audit=None):
@@ -35,6 +35,7 @@ def check(doc, metadata, kind, info=None, binary=None, audit=None):
     }
     actual_edges = {edge for edge in relationships if edge[0] == 'dependsOn' and edge[1] in cargo_ids}
     expected_packages = set(cargo_ids)
+    purls = {key: package_url(package) for key, package in packages.items()}
     boms = [node for node in graph if node['type'] == 'software_Sbom']
     documents = [node for node in graph if node['type'] == 'SpdxDocument']
     root_id = ids[root]
@@ -44,8 +45,13 @@ def check(doc, metadata, kind, info=None, binary=None, audit=None):
             by_id.get(ids[key], {}).get('type') == 'software_Package'
             and by_id[ids[key]].get('name') == package['name']
             and by_id[ids[key]].get('software_packageVersion') == package['version']
-            and by_id[ids[key]].get('software_packageUrl') == package_url(package)
+            and by_id[ids[key]].get('software_packageUrl') == purls[key]
             for key, package in packages.items()
+        ),
+        'registryPurls': all(
+            by_id.get(ids[key], {}).get('type') == 'software_Package'
+            and by_id[ids[key]].get('software_packageUrl') == purl
+            for key, purl in purls.items() if purl is not None
         ),
         'dependencyEdges': actual_edges == expected_edges,
         'relationshipReferences': all(source in by_id and target in by_id for _, source, target in relationships),
@@ -142,6 +148,9 @@ def main():
                 checks = check(doc, metadata, kind)['checks']
             checks['lockedResolution'] = locked
             reports[label] = report(checks)
+            has_registry_packages = any(package_url(package) is not None for package in resolved.values())
+            for profile, rules in cargo_rules(checks, locked, has_registry_packages).items():
+                profiles[profile]['checks'][label].update(rules)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as e:
             reports[label] = {'status': 'ERROR', 'reason': str(e)}
             for profile in profiles.values():

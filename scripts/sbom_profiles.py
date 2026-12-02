@@ -42,6 +42,32 @@ def primary_file_digest(graph, boms, executable, digests, algorithm):
     return True, f'{algorithm} matches the supplied local executable bytes.'
 
 
+CARGO_LOCATORS = {
+    'Telco-1.2': ('§3.2, component identifiers', '§3.2, component dependency relationship'),
+    'CISA-2026': ('p. 12, Component Identifiers', 'p. 11, Component Dependency Relationship'),
+    'BSI-2.1.0': ('§5.2.4, Table 5, other identifiers', '§5.2.2, Table 3, dependencies'),
+}
+
+
+def cargo_rules(checks, locked, has_registry_packages):
+    purl_status = (checks['uniqueIds'] and checks['registryPurls']) if has_registry_packages else None
+    dependency_status = all(checks[key] for key in ('uniqueIds', 'dependencyEdges', 'relationshipReferences'))
+    purl_detail = 'Compare expected crates.io PURLs and their SPDX property to the resolved Cargo identities.'
+    edge_detail = 'Compare directed Cargo dependsOn edges to Cargo metadata and require resolved endpoints.'
+    if not locked:
+        purl_status = dependency_status = False
+        purl_detail = edge_detail = 'Cargo resolution could not be bound to the checked-in lockfile.'
+    elif not has_registry_packages:
+        purl_detail = 'No crates.io packages are in the resolved Cargo graph.'
+    return {
+        profile: {
+            'registryCargoPurls': result(purl_ref, purl_status, purl_detail),
+            'resolvedCargoDependencies': result(edge_ref, dependency_status, edge_detail),
+        }
+        for profile, (purl_ref, edge_ref) in CARGO_LOCATORS.items()
+    }
+
+
 def evaluate(doc, kind, filename, executable=None):
     graph = doc.get('@graph', [])
     documents = select(graph, 'SpdxDocument')

@@ -130,3 +130,11 @@ reports are `output/sbom-quality.json`, `output/sbom.log` and
 `output/binary.log`. The two source executable hash checks and all
 profile-wide results remain `UNKNOWN`.
 [Generator measurements](M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)
+
+On `e8463c7`, the Cargo identifier and dependency follow-up passed all
+12 scoped checks across the two SBOMs and three profiles. The 39 Python
+tests, six technical checks and both official SHACL validations passed.
+Run `python scripts/run_checks.py` and `python scripts/sbom_quality.py`
+and inspect `output/sbom-quality.json`. Coverage outside the resolved
+Cargo graph, actual delivery and signatures remain open.
+[Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
