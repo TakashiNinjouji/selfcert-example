@@ -92,8 +92,7 @@
       "compliance/PROCEDURES.md"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji",
-    "instruction": "Approve the source distribution boundaries and exclusions"
+    "owner": "TakashiNinjouji"
   },
   {
     "id": "OC-5230-12",
@@ -319,6 +318,7 @@
   {
     "id": "OC-5230-30",
     "candidateEvidence": [
+      "POLICY.md",
       "CONTRIBUTING.md"
     ],
     "technicalChecks": [],

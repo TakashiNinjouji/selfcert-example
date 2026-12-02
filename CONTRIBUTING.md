@@ -9,7 +9,7 @@ by pull request with relevant tests, REUSE annotations and dependency impact.
 Confirm your right to contribute under Apache-2.0, preserve attribution and
 keep confidential material out of the pull request.
 
-Each merge to `main` is a supply event under the proposed policy. The
+Each merge to `main` is a supply event under the policy. The
 maintainer checks license obligations, security implications and the
 [pre-supply requirements](compliance/PROCEDURES.md#supply-events) before merging.
 
