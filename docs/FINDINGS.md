@@ -53,10 +53,14 @@ The experiment leaves attestation and conformance score fields empty.
 [CDXA field mapping](M6-CDXA-Q17.md#field-mapping-and-limits)
 
 The draft two-tier policy scope treats each merge to `main` as a supply
-event. On 2026-12-02 the GitHub API reported `main` as unprotected with no
-rulesets, and private vulnerability reporting as disabled. The merge gate
-and the vulnerability inquiry channel therefore depend on repository
-settings outside the evaluated files. `reviewMonths` in `automation.json`
+event. On 2026-12-02 the GitHub API first reported `main` as unprotected
+with no rulesets. The maintainer then activated ruleset `main-supply-gate`
+on the default branch with no bypass actors. It requires a pull request
+with zero approvals and an up-to-date passing `evaluate` check, and it
+blocks deletion and force pushes. Private vulnerability reporting was
+reported as disabled. The merge gate and the vulnerability inquiry channel
+depend on repository settings outside the evaluated files, and no
+collector records them yet. `reviewMonths` in `automation.json`
 is declared but not read by the evaluators, which use a fixed 365-day age
 limit and the 18-month checklist condition.
 [Policy](../POLICY.md#POL-SCOPE) · [Procedures](../compliance/PROCEDURES.md)

@@ -189,7 +189,8 @@ published releases, role-holder participants, consequences enforced by
 the existing gates, an upstream contribution policy and section anchors.
 `SECURITY.md` becomes part of the security assurance policy. The
 procedures now use the 12-month review period and the configured
-monitoring interval. Branch protection, private vulnerability reporting,
+monitoring interval. Ruleset `main-supply-gate` now requires a pull
+request and the `evaluate` check on `main`. Private vulnerability reporting,
 durable per-revision records for `main` and evaluator use of
 `reviewMonths` remain open. All 69 reviews remain `pending`.
 [Policy](../POLICY.md) · [Findings](FINDINGS.md)
