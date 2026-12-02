@@ -41,6 +41,10 @@ recorded for the rule design phase. The first two rules inspect the dates of
 completed reviews. Both results are `UNKNOWN` on the empty real history.
 [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) · [Date checks](M4-REVIEW-DATES.md)
 
+The language-independent core of this milestone is extracted into a
+reusable kit. Other projects can apply the 69-control catalog, the
+evaluator and the templates without the Rust sample. [Kit](../kit/README.md)
+
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
 - **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
 - **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. All 69 item decisions remain pending. [Checklist mapping](../compliance/checklist.json) · [Assessment tests](../tests/test_checklist.py)

@@ -7,3 +7,4 @@
 - SPDX: https://spdx.github.io/spdx-spec/v3.0.1/
 - REUSE: https://reuse.software/spec/
 Local checklist summaries are original paraphrases, not normative text or an official mapping. Review against the original standard and checklist.
+- Kit checklist index: [kit/guidance/openchain-checklists.json](../kit/guidance/openchain-checklists.json) records the pinned commit and SHA-256 of both checklists. The OpenChain Reference-Material repository is licensed under CC0-1.0.

@@ -42,6 +42,9 @@ beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo
 - A SHACL pass establishes that the data passed the model's constraints. The local checks compare specified claims against build evidence. Telco, CISA and BSI requirements still need separate applicability and content checks.
 - Gemara schema validation checks record structure. Program evidence still requires substantive review.
 - The digest manifest can detect changed bytes relative to its recorded values. Verifying provenance and authorization requires separate trust and replay checks. The currently tested archive examples are synthetic.
+- For an operational record cited by a `yes` answer, the evaluator only rejects a file with every field empty. One filled field in `operations.json` satisfies this check for all 10 items that cite it, and the same holds for the 11 items that cite `releases.json`. Each item's specific evidence still depends on the maintainer's review.
+- The policy applies binary obligations only when a binary is distributed, but the evaluator has no notion of applicability. The 8 items that cite `binary-review.json` stay `Unknown` while no binary is distributed.
+- The decision always reports `releaseStatus` as `BLOCKED` and lists the unimplemented trust features as blockers. The packaging step, which requires `READY`, therefore cannot run in the current design.
 
 The OpenChain crosswalk found a unique match by ordinal for every question
 and recorded 19 wording or evidence gaps and 11 scope decisions.

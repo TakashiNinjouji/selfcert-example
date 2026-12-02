@@ -5,6 +5,8 @@ This proof of concept explores how activities supporting self-certification agai
 
 The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. 
 
+To try the approach in your own project, use the language-independent [kit](kit/README.md). It adds a policy, procedures and records to a project without changing its code or build, and evaluates all 69 checklist items into a Gemara Evaluation Log in three steps.
+
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
 ## Architecture
@@ -40,7 +42,7 @@ flowchart TD
 | --- | --- | --- |
 | Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src/), [Cargo.lock](Cargo.lock) |
 | Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
-| Reusable kit | Checklist index, Gemara checklist catalog and evaluator that other projects can reuse | [kit/](kit/) |
+| Reusable kit | Checklist index, Gemara checklist catalog, evaluator, templates and `init` that other projects can reuse | [kit/](kit/) |
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
 | Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
@@ -113,6 +115,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - A locked x86-64 GNU build and a CI job that keeps failure diagnostics. [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
 - SPDX 3.0.1 source and build SBOMs that pass official-model SHACL validation and consistency checks against Cargo and ELF evidence. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
 - Gemara catalogs and evaluation logs that pass CUE validation, plus review-record checks for age and digests
+- A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](kit/README.md)
 - A fail-closed decision report, a local digest manifest and an archive verifier tested with synthetic fixtures
 - A CRA-inspired deadline calculation that runs on synthetic events only
 
@@ -144,7 +147,7 @@ the `v` prefix. Candidate approaches include:
 | M3 | SBOM quality assessment | Evaluate SBOMs against SPDX and selected guidelines from OpenChain Telco, CISA and BSI | Partially implemented |
 | M4 | Continuous conformance assessment | Explore how Gemara and policy as code can support assessment against both standards | Partially implemented |
 | M5 | Security and enforcement | Explore vulnerability monitoring, enforcement, corrective actions and CRA-inspired workflows | Partially implemented |
-| M6 | Interoperable assurance | Investigate exchange of assessment information with CDXA and SPDX 3.1 | Planned |
+| M6 | Interoperable assurance | Investigate exchange of assessment information with CDXA and SPDX 3.1 | Partially implemented |
 | M7 | Verifiable self-certification | Explore declaration generation, attestation and independent verification | Partially implemented |
 | M8 | Integrated PoC release | Integrate the workflows into a reproducible reference example | Partially implemented |
 
@@ -199,4 +202,4 @@ A recipient could then verify integrity and provenance within the disclosed scop
 
 Feedback is welcome on the information models, assessment methods, automation boundaries, interoperability and the limitations identified so far. For public issues, include the commit or CI run and the steps to reproduce. Follow the DCO and REUSE requirements when contributing, and use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors.
+Licensed under [Apache-2.0](LICENSE). The kit templates in [kit/templates/](kit/templates/) are dedicated to the public domain under [CC0-1.0](LICENSES/CC0-1.0.txt). Copyright 2026 selfcert-example contributors.
