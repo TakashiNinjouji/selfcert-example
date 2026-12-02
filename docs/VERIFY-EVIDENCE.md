@@ -1,0 +1,81 @@
+# Verify a signed evaluation of main
+
+Each push to `main` and each scheduled run evaluates the checklist, and
+the `ledger` job appends a record to the `evidence` branch. After a passed
+evaluation, the `attest` job signs three files with a GitHub artifact
+attestation (Sigstore):
+
+- `gemara-checklist-evaluation.json`
+- `readiness.json`
+- `selfcert.cdxa.json`
+
+The predicate type is
+`https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1`.
+The predicate holds the commit, the run ID, `declarationStatus` and the
+`Passed`, `Failed` and `Unknown` counts for ISO/IEC 5230 and ISO/IEC 18974.
+
+The record names the attestation under `attestation`: the signer
+workflow, the predicate type, the signed files and the directory that
+holds copies of them. The file digests are in the record's `digests`.
+
+## Steps
+
+Use a recent GitHub CLI whose `gh attestation verify` supports
+`--source-ref`, signed in to GitHub.
+
+1. Fetch the evidence branch and find the record for the commit.
+
+   ```bash
+   git clone https://github.com/TakashiNinjouji/selfcert-example
+   cd selfcert-example
+   git fetch origin evidence:refs/remotes/origin/evidence
+   commit=<full commit SHA on main>
+   git ls-tree -r --name-only origin/evidence records/ | grep "${commit:0:12}"
+   ```
+
+2. Extract the record and the copies, and compare the digests.
+
+   ```bash
+   record=records/supply/<name>.json
+   git show "origin/evidence:$record" > record.json
+   dir=$(jq -r .attestation.copies record.json)
+   for f in $(jq -r '.attestation.subjects[]' record.json); do
+     git show "origin/evidence:$dir$f" > "$f"
+     test "$(sha256sum "$f" | cut -d' ' -f1)" = "$(jq -r --arg f "$f" '.digests[$f]' record.json)" && echo "match $f"
+   done
+   ```
+
+3. Verify each signature against the expected repository, workflow and
+   predicate type, and check that it names the commit.
+
+   ```bash
+   for f in $(jq -r '.attestation.subjects[]' record.json); do
+     gh attestation verify "$f" --repo TakashiNinjouji/selfcert-example \
+       --signer-workflow TakashiNinjouji/selfcert-example/.github/workflows/ci.yml \
+       --predicate-type https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1 \
+       --source-ref refs/heads/main --format json \
+       | jq -e --arg c "$commit" 'any(.[]; .verificationResult.statement.predicate.commit == $c)'
+   done
+   ```
+
+`python scripts/verify_evidence.py --commit <sha>` runs steps 2 and 3 for
+the latest record of the commit. It fails if a copy differs from its
+recorded digest, if the record names another signer or predicate type,
+or if no verified signature names the commit and run.
+
+## Limits
+
+- A verified signature shows that the files were produced by
+  `.github/workflows/ci.yml` in this repository, on `main`, for the stated
+  commit, and that they have not changed since. It does not show that the
+  maintainer reviews behind the results are adequate, or that the
+  checklist is satisfied.
+- Records written before signing was added, and records of failed
+  evaluations, have no signature.
+- The record is written before the `attest` job runs. If signing fails,
+  the record still names the attestation, and step 3 fails.
+- The scheduled workflow has not run since 2026-12-01, so signatures on
+  monitoring records have not been observed.
+- The evidence branch rejects deletion and force pushes, but a new commit
+  could still change a stored copy or its record. The digest comparison
+  or the signature check then fails.

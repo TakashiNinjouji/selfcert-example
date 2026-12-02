@@ -74,8 +74,8 @@ The maintainer still reviews detection coverage and the method used.
 ## M7 Verifiable Self-Certification
 
 - **Objective.** Bind evidence, workflow identity, scope and authorization, and let a third party verify the resulting assessment and declaration lifecycle.
-- **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Authenticated standing delegation, signed continuous status, declaration issuance and independent replay remain open.
-- **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. A local Q17 replay used a separate clone and saved evidence and rejected modified inputs. Authentic signing, external replay and authorization verification remain open. [Q17 replay](M7-Q17-REPLAY.md) [Manifest](../scripts/manifest.py) · [Archive tests](../tests/test_binary.py)
+- **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Each passed evaluation of `main` is signed with a GitHub artifact attestation, copies of the signed files are kept on the `evidence` branch, and a script verifies them. [Verification steps](VERIFY-EVIDENCE.md) Authenticated standing delegation, declaration issuance and independent replay remain open.
+- **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. A local Q17 replay used a separate clone and saved evidence and rejected modified inputs. The signing job passed syntax and condition checks on a branch, where it does not run. Signing on `main`, external replay and authorization verification remain unverified. [Q17 replay](M7-Q17-REPLAY.md) [Manifest](../scripts/manifest.py) · [Archive tests](../tests/test_binary.py)
 - **Acceptance.** A09–A10, A23–A24, A26–A27.
 - **Open questions.** How should verifiers confirm authorization freshness, exact source and workflow identity, and access to the required evidence? What evidence is sufficient for the OpenChain process?
 
