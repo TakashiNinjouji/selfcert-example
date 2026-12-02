@@ -22,8 +22,9 @@ def supply(commit=HEAD, lock=LOCK, result='success'):
             'evaluation': {'result': result}, 'lockfileSha256': lock, 'digests': {}}
 
 
-def monitor(when, result='success'):
+def monitor(when, result='success', event='schedule', ref='refs/heads/main'):
     return {'schema': s.SCHEMA, 'kind': 'monitor', 'commit': HEAD, 'recordedAt': when,
+            'run': {'id': '1', 'event': event, 'ref': ref},
             'evaluation': {'result': result}, 'lockfileSha256': LOCK, 'digests': {}}
 
 
@@ -58,6 +59,29 @@ class SupplyRecords(unittest.TestCase):
         self.assertEqual(results([supply(), monitor('2026-12-03T06:00:00Z')])['monitor']['exit'], 0)
         self.assertEqual(results([supply(), monitor('2026-12-01T06:00:00Z')])['monitor']['exit'], 1)
         self.assertEqual(results([supply(), monitor('2026-12-04T06:00:00Z')])['monitor']['exit'], 1)
+
+    def test_manual_monitoring_run_on_main_counts_like_a_scheduled_one(self):
+        r = results([supply(), monitor('2026-12-03T06:00:00Z', event='workflow_dispatch')])
+        self.assertEqual(r['monitor']['exit'], 0)
+        self.assertIn('workflow_dispatch', r['monitor']['message'])
+        stale = monitor('2026-12-02T11:59:59Z', event='workflow_dispatch')
+        self.assertEqual(results([supply(), stale])['monitor']['exit'], 1)
+
+    def test_monitor_records_from_other_runs_do_not_count(self):
+        for record in (monitor('2026-12-03T06:00:00Z', event='workflow_dispatch', ref='refs/heads/topic'),
+                       monitor('2026-12-03T06:00:00Z', event='push'),
+                       monitor('2026-12-03T06:00:00Z', event='pull_request', ref='refs/pull/1/merge'),
+                       {**monitor('2026-12-03T06:00:00Z'), 'run': {}}):
+            with self.subTest(run=record['run']):
+                self.assertEqual(results([supply(), record])['monitor']['exit'], 127)
+
+    def test_record_names_the_event_and_ref(self):
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict(
+                os.environ, {'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_REF': 'refs/heads/main'}):
+            record = s.build_record('monitor', Path(tmp), commit=HEAD, when=AT, result='success',
+                                    lock_digest=lambda c: LOCK)
+            self.assertEqual((record['run']['event'], record['run']['ref']), ('workflow_dispatch', 'refs/heads/main'))
+            self.assertTrue(s.monitoring_run(record))
 
     def test_record_holds_digests_and_results_only(self):
         with tempfile.TemporaryDirectory() as tmp:

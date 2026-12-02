@@ -1,7 +1,8 @@
 # Verify a signed evaluation of main
 
-Each push to `main` and each scheduled run evaluates the checklist, and
-the `ledger` job appends a record to the `evidence` branch. After a passed
+Each push to `main`, each scheduled run and each manual monitoring run on
+`main` evaluates the checklist, and the `ledger` job appends a record to
+the `evidence` branch. After a passed
 evaluation, the `attest` job signs three files with a GitHub artifact
 attestation (Sigstore):
 
@@ -76,8 +77,11 @@ or if no verified signature names the commit and run.
   evaluations, have no signature.
 - The record is written before the `attest` job runs. If signing fails,
   the record still names the attestation, and step 3 fails.
-- The scheduled workflow has not run since 2026-12-01, so signatures on
-  monitoring records have not been observed.
+- The scheduled workflow has not run since 2026-12-01. A maintainer can
+  start the same monitoring by hand with `workflow_dispatch` and
+  `monitor: true` on `main`. Its record keeps `run.event` as
+  `workflow_dispatch` and `run.ref` as `refs/heads/main`, and is signed
+  and verified like any other. Use `--kind monitor` to select it.
 - The evidence branch rejects deletion and force pushes, but a new commit
   could still change a stored copy or its record. The digest comparison
   or the signature check then fails.

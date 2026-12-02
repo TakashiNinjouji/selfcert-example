@@ -70,7 +70,7 @@ def build_record(kind, out=OUT, commit=None, when=None, result=None, lock_digest
         'kind': kind,
         'commit': commit,
         'recordedAt': when.isoformat().replace('+00:00', 'Z'),
-        'run': {'id': run, 'event': os.getenv('GITHUB_EVENT_NAME'),
+        'run': {'id': run, 'event': os.getenv('GITHUB_EVENT_NAME'), 'ref': os.getenv('GITHUB_REF'),
                 'url': f'{server}/{repo}/actions/runs/{run}' if server and repo and run else None},
         'evaluation': {'result': result},
         'lockfileSha256': lock_digest(commit),
@@ -186,6 +186,13 @@ def passed(record):
     return record.get('evaluation', {}).get('result') == 'success'
 
 
+def monitoring_run(record):
+    """True for a scheduled run, or a manual monitoring run on main."""
+    run = record.get('run') or {}
+    return run.get('event') == 'schedule' or (
+        run.get('event') == 'workflow_dispatch' and run.get('ref') == 'refs/heads/main')
+
+
 def check(records, head, at, lock_digest=lockfile_digest, invalid=()):
     """Return the supply and monitor technical results with explanations."""
     if records is None:
@@ -196,7 +203,7 @@ def check(records, head, at, lock_digest=lockfile_digest, invalid=()):
         return [{'id': 'supply', 'exit': 1, 'message': message},
                 {'id': 'monitor', 'exit': 1, 'message': message}]
     supplies = [r for r in records if r['kind'] == 'supply']
-    monitors = [r for r in records if r['kind'] == 'monitor']
+    monitors = [r for r in records if r['kind'] == 'monitor' and monitoring_run(r)]
     if not supplies:
         supply = {'id': 'supply', 'exit': 127, 'message': 'No supply records yet'}
     elif not head:
@@ -215,7 +222,8 @@ def check(records, head, at, lock_digest=lockfile_digest, invalid=()):
         else:
             supply = {'id': 'supply', 'exit': 0, 'message': 'Supply record covers main revision ' + head[:12]}
     if not monitors:
-        monitor = {'id': 'monitor', 'exit': 127, 'message': 'No monitoring records yet'}
+        monitor = {'id': 'monitor', 'exit': 127,
+                   'message': 'No monitoring records from a scheduled run or a manual monitoring run on main'}
     else:
         when = lambda r: dt.datetime.fromisoformat(r['recordedAt'].replace('Z', '+00:00'))
         latest = max(monitors, key=when)
@@ -224,7 +232,8 @@ def check(records, head, at, lock_digest=lockfile_digest, invalid=()):
         ok = fresh and passed(latest)
         state = ('fresh' if fresh else 'stale') + ', evaluation ' + str(latest.get('evaluation', {}).get('result'))
         monitor = {'id': 'monitor', 'exit': 0 if ok else 1,
-                   'message': f"Latest scheduled scan record {when(latest).isoformat()} ({state})"}
+                   'message': f"Latest monitoring record {when(latest).isoformat()} "
+                              f"from {latest['run']['event']} ({state})"}
     return [supply, monitor]
 
 
