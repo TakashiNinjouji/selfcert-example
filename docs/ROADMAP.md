@@ -62,8 +62,8 @@ The maintainer still reviews detection coverage and the method used.
 ## M6 Interoperable Assurance
 
 - **Objective.** Export canonical assessment results and evidence references to CDXA and experimental SPDX 3.1, with explicit semantic gaps.
-- **Implementation.** Planned. Neither exporter nor a synthetic private-policy end-to-end scenario is implemented.
-- **Verification.** Pending. Model comparison identifies candidate concepts for experiments. There are no generated exports to validate or replay. [Assurance design](HANDOFF.md#8-assurance-declarations-and-signing) · [Experimental findings](FINDINGS.md)
+- **Implementation.** Partially implemented. An unsigned CDXA experiment covers development RustSec evidence for Q17. Full CDXA coverage, the SPDX 3.1 exporter and the synthetic private-policy scenario remain open.
+- **Verification.** The local Q17 export passed the pinned CycloneDX 1.7 JSON schema and a source projection check. [Mapping and measurements](M6-CDXA-Q17.md) [Assurance design](HANDOFF.md#8-assurance-declarations-and-signing) · [Experimental findings](FINDINGS.md)
 - **Acceptance.** A08, A11.
 - **Open questions.** Which claims retain the same meaning in both models? Which references can an external verifier resolve when policy inputs are restricted?
 
