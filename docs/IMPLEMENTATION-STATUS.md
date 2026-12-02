@@ -1,6 +1,24 @@
 # PoC implementation status
 
-Status through PR #28 on 2026-12-02 JST, plus the CI tool cache in PR #29. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #42 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+
+## Current figures
+
+Figures from the main run after PR #42 on `78a8f5a`, unless stated otherwise.
+
+| Figure | Value | Source |
+| --- | --- | --- |
+| Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 46967205980](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980) |
+| Items `Unknown` | OC-5230-33 and OC-18974-34, the completeness affirmations | Same run |
+| Items `Failed` | 0 | Same run |
+| Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](../compliance/checklist.json) |
+| Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
+| Decision | `NOT_DECLARED`, release `BLOCKED` with two blockers: authorization verification and independent verification | Same run |
+| Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
+| Monitoring record | First record from a manual run on `main`, 2026-12-02T20:36:27Z; no scheduled run since 2026-12-01 | [Run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) |
+| Python tests | 100 passed | Same run |
+
+Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
 ## PoC prerelease version
 
