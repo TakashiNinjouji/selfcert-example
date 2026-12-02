@@ -60,6 +60,17 @@ project property and could link hashed evidence using native references.
 The experiment leaves attestation and conformance score fields empty.
 [CDXA field mapping](M6-CDXA-Q17.md#field-mapping-and-limits)
 
+The full kit export kept every answer and result, but only as BOM-level
+properties linked to items by name. CDXA claims carry no properties, and
+evidence data has no hash field, so digests sit in the claim's references
+and match the evidence by path. A `yes` maps to a claim and a `no` to a
+counterclaim, while `pending` and unavailable checks (exit 127) have no
+native form. The Evaluation Log is not digested because its assessment
+times change on every run. In the same CI run, the sample's `asOf` was
+2026-12-03 in `Asia/Tokyo` and the minimal example's was 2026-12-02,
+because the template sets no time zone.
+[Kit export mapping](../kit/export/CDXA.md)
+
 ## Two-tier supply policy
 
 The draft treats each merge to `main` as a supply event, which depends

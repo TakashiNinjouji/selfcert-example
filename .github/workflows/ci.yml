@@ -51,6 +51,7 @@ jobs:
         run: |
           mkdir -p .cache output
           bash scripts/bootstrap-ci.sh 2>&1 | tee output/bootstrap.log
+          python kit/export/cdxa.py fetch-schemas .cache/cdxa-1.7 2>&1 | tee -a output/bootstrap.log
       - name: Evaluate technical controls
         shell: bash
         env:
@@ -64,6 +65,8 @@ jobs:
           python scripts/assess_checklist.py
           python scripts/sbom_quality.py
           python scripts/decision.py > output/decision.json
+          python kit/export/cdxa.py export --schemas .cache/cdxa-1.7 2>&1 | tee output/cdxa.log
+          python kit/export/cdxa.py check --schemas .cache/cdxa-1.7 2>&1 | tee -a output/cdxa.log
           python scripts/cra.py examples/cra-events.json 2026-12-04T00:00:00Z > output/cra-simulation.json
       - name: Validate Gemara documents against pinned schema
         shell: bash

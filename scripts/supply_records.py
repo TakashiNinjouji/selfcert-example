@@ -27,7 +27,8 @@ SCHEMA = 'selfcert-example/supply-record/v1'
 MONITOR_MAX_AGE = dt.timedelta(hours=24)
 DIGESTED = ('Cargo.lock', 'cargo-metadata.json', 'sbom-source.spdx.json', 'sbom-binary.spdx.json',
             'development-audit.json', 'audit.log', 'distribution-inventory.json', 'release-monitor.json',
-            'gemara-evaluation.json', 'gemara-checklist-evaluation.json', 'readiness.json', 'decision.json')
+            'gemara-evaluation.json', 'gemara-checklist-evaluation.json', 'readiness.json', 'decision.json',
+            'selfcert.cdxa.json')
 
 
 def git(*args, check=True):

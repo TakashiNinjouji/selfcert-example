@@ -106,8 +106,24 @@ Gemara commit and passed both CUE validations. All 69 example items were
 `decision.json`. `evaluate` passed in the same run.
 [Run 46923708754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46923708754)
 
-Later steps: CDXA export of the evaluation log, and signing with
-independent verification.
+`kit/export/cdxa.py` exports all 69 items from `readiness.json` and the
+Evaluation Log to unsigned CycloneDX 1.7 attestations and validates them
+against the pinned official schema. The Q17 experiment now uses its schema
+pins and validator. Maintainer reviews and CI checks are separate
+assessors, and gating and item-only checks are separate CI attestations.
+Results, answers and exit codes are properties. Conformance, affirmation
+and signatures stay empty. [Mapping](../kit/export/CDXA.md)
+
+In a manually dispatched run on `9ae4114`, the pinned schemas matched
+their digests, and both `evaluate` and `kit-example` exported a
+schema-valid CDXA that passed `check`. The sample export kept 63 `yes`
+and 6 `pending` answers with 63 `Passed` and 6 `Unknown` results, and
+recorded `monitor` as `item-only` with exit 127. The minimal example kept
+69 `pending` answers. All 88 Python tests passed, including six export
+tests. The export is digested in supply records.
+[Run 46941460676](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46941460676)
+
+Later step: signing with independent verification.
 
 ## Supply and monitoring records
 
@@ -337,7 +353,7 @@ still needs CI-bound input attribution and exact distribution terms.
 | M3 SBOM quality | Source and build consistency reports ran in CI. Published Telco 1.2 is selected. The CISA 2026 v2.1 and BSI TR-03183-2 v2.1.0 PDFs and all three verification tables are pinned for review. All profile results are `UNKNOWN`. | Profile validators, operational and delivery evidence, SBOM signature verification, Gemara quality records, OPA gating and replay. |
 | M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Crosswalk verified 34 and 35 unique section/ordinal/ID matches. Six checklist tests passed. Correspondence: 39 matches, 19 gaps and 11 scope decisions. The two completed review date checks both returned `UNKNOWN` for the empty history. On `35cb409`, 31 local Python tests, six technical checks and checklist CUE validation passed. Replay with `python scripts/assess_checklist.py --as-of 2026-12-02` and inspect `output/readiness.json`. Remaining rules, operational evidence and all 69 human reviews are pending. [Date checks](M4-REVIEW-DATES.md) · [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) |
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
-| M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) | Full CDXA coverage, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
+| M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) On `9ae4114`, CI exported and validated all 69 items for the sample and the minimal example. [Kit export](#reusable-kit) | Native mapping of results and answers, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
 | M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. | Authenticated standing delegation, signed status and declaration, independent replay, and trust and recovery cases. |
 | M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable PoC evidence. |
 
