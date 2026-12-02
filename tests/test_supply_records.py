@@ -28,9 +28,9 @@ def monitor(when, result='success', event='schedule', ref='refs/heads/main'):
             'evaluation': {'result': result}, 'lockfileSha256': LOCK, 'digests': {}}
 
 
-def results(records, head=HEAD, invalid=()):
+def results(records, head=HEAD, invalid=(), history=((), True)):
     return {r['id']: r for r in s.check(records, head, AT, lock_digest=lambda c: LOCK if c == HEAD else None,
-                                        invalid=invalid)}
+                                        invalid=invalid, history=history)}
 
 
 class SupplyRecords(unittest.TestCase):
@@ -159,3 +159,74 @@ class SupplyRecords(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AppendOnlyHistory(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo = Path(self.tmp.name) / 'repo'
+        subprocess.run(['git', 'init', '-q', str(self.repo)], check=True)
+        self.cwd = os.getcwd()
+        os.chdir(self.repo)
+        self.git('checkout', '-q', '--orphan', 'ledger')
+        self.write('README.md', 'ledger\n')
+        self.write('records/supply/one.json', '{}\n')
+        self.commit('first')
+        self.write('records/monitor/two.json', '{}\n')
+        self.commit('second')
+
+    def tearDown(self):
+        os.chdir(self.cwd)
+        self.tmp.cleanup()
+
+    def git(self, *args):
+        return subprocess.run(['git', *args], check=True, capture_output=True, text=True).stdout
+
+    def write(self, name, text):
+        path = self.repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def commit(self, message):
+        self.git('add', '-A')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', message)
+
+    def test_added_records_only_is_append_only(self):
+        self.assertEqual(s.history_issues('HEAD'), ([], True))
+
+    def test_modified_or_deleted_record_is_reported(self):
+        self.write('records/supply/one.json', '{"changed": true}\n')
+        self.commit('change')
+        (self.repo / 'records/monitor/two.json').unlink()
+        self.commit('remove')
+        problems, complete = s.history_issues('HEAD')
+        self.assertTrue(complete)
+        self.assertEqual(len(problems), 2)
+        self.assertIn('modified records/supply/one.json', problems[1])
+        self.assertIn('deleted records/monitor/two.json', problems[0])
+        r = results([supply()], history=(problems, complete))
+        self.assertEqual((r['supply']['exit'], r['monitor']['exit']), (1, 1))
+        self.assertIn('not append-only', r['monitor']['message'])
+
+    def test_changes_outside_records_are_allowed(self):
+        self.write('README.md', 'ledger, updated\n')
+        self.commit('readme')
+        self.assertEqual(s.history_issues('HEAD'), ([], True))
+
+    def test_merge_commit_is_reported(self):
+        self.git('checkout', '-q', '-b', 'side', 'HEAD~1')
+        self.write('records/supply/three.json', '{}\n')
+        self.commit('side')
+        self.git('checkout', '-q', 'ledger')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'merge', '-q', '--no-edit', 'side')
+        problems, _ = s.history_issues('HEAD')
+        self.assertTrue(any(p.startswith('merge commit') for p in problems))
+
+    def test_shallow_history_is_unknown(self):
+        clone = Path(self.tmp.name) / 'clone'
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', '--branch', 'ledger',
+                        'file://' + str(self.repo), str(clone)], check=True)
+        os.chdir(clone)
+        self.assertEqual(s.history_issues('HEAD'), ([], False))
+        r = results([supply()], history=([], False))
+        self.assertEqual((r['supply']['exit'], r['monitor']['exit']), (127, 127))

@@ -213,8 +213,13 @@ requests. A cancelled run writes no record.
 
 The script only adds new files. The `evidence-ledger` ruleset blocks
 deleting the branch and rewriting its history. It does not stop a later
-commit from changing or removing an existing record, and nothing checks
-for that yet. Besides `ledger`, the `draft` job also holds
+commit from changing or removing an existing record. The `supply` and
+`monitor` checks and `scripts/verify_evidence.py` therefore walk the
+branch history. Any commit that modifies, deletes or retypes a file under
+`records/`, or a merge commit, fails both checks and the verifier. A
+shallow history gives `Unknown`. Local tests covered added, modified,
+deleted and merged histories and a shallow clone, and the real branch
+with 16 commits passed. Besides `ledger`, the `draft` job also holds
 `contents: write`.
 
 Two non-gating technical checks read the branch. `supply` requires a

@@ -83,5 +83,7 @@ or if no verified signature names the commit and run.
   `workflow_dispatch` and `run.ref` as `refs/heads/main`, and is signed
   and verified like any other. Use `--kind monitor` to select it.
 - The evidence branch rejects deletion and force pushes, but a new commit
-  could still change a stored copy or its record. The digest comparison
-  or the signature check then fails.
+  could still change a stored copy or its record. The script checks the
+  branch history first and fails if any commit modified, deleted or
+  retyped a file under `records/`. Fetch the branch without `--depth`, or
+  the check stops with an incomplete history.
