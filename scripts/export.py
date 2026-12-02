@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json, sys, hashlib
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import quote
 
 CRATES_IO = 'registry+https://github.com/rust-lang/crates.io-index'
@@ -55,21 +56,40 @@ def package_ids(base, packages):
     }
 
 
-def export(m):
+def generator_tools(kind):
+    scripts = [('export.py', 'cargo-metadata-poc-exporter')]
+    if kind == 'build':
+        scripts.append(('binary.py', 'elf-build-sbom-exporter'))
+    result = {}
+    for filename, name in scripts:
+        source = Path(__file__).with_name(filename)
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        result[filename] = {
+            'name': name,
+            'comment': f'Exporter revision: SHA-256 of scripts/{filename}.',
+            'verifiedUsing': [{'type': 'Hash', 'algorithm': 'sha256', 'hashValue': digest}],
+        }
+    return result
+
+
+def export(m, *, kind='source'):
     root, packages, dependencies = cargo_graph(m)
     base = graph_base(packages)
     ci = '_:creationinfo'
     creator_id = base + 'creator'
+    tools = {base + 'tool/' + filename: tool for filename, tool in generator_tools(kind).items()}
     g = [{
         'type': 'CreationInfo',
         '@id': ci,
         'specVersion': '3.0.1',
         'created': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z'),
         'createdBy': [creator_id],
+        'createdUsing': list(tools),
     }]
     def add(t,i,**kw):
         g.append({'type':t,'spdxId':i,'creationInfo':ci,**kw}); return i
-    add('Tool',base+'tool',name='cargo-metadata-poc-exporter')
+    for tool_id, tool in tools.items():
+        add('Tool', tool_id, **tool)
     add('Organization', creator_id, name='selfcert-example contributors')
     ids = package_ids(base, packages)
     def rel(a,b,t):
@@ -89,7 +109,7 @@ def export(m):
             rel(ids[k],lid,'hasDeclaredLicense')
         for dep in sorted(dependencies[k]): rel(ids[k],ids[dep],'dependsOn')
     members=[e['spdxId'] for e in g if 'spdxId' in e]
-    bom=add('software_Sbom',base+'sbom',rootElement=[ids[root]],element=members,software_sbomType=['source'])
+    bom=add('software_Sbom',base+'sbom',rootElement=[ids[root]],element=members,software_sbomType=[kind])
     add('SpdxDocument',base+'document',rootElement=[bom],element=members+[bom],profileConformance=['core','software','simpleLicensing'])
     return {'@context':'https://spdx.org/rdf/3.0.1/spdx-context.jsonld','@graph':g}
 if __name__=='__main__':

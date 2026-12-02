@@ -115,4 +115,12 @@ The local M3 starter run on `0aef363` exercised eight checks on each SBOM. It re
 passes, two missing Tool associations and two unknown source hash results.
 Both overall results remain `UNKNOWN` for each profile. Identifiers, full
 dependency and hash coverage, signatures, operational evidence and actual
-delivery remain pending. The next change should record the generator link and version. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
+delivery remain pending. The follow-up below records the generator link and version. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
+
+On `35cb409`, the generator follow-up passed the two Telco tool checks
+on each SBOM and all 26 Python tests. Run `python scripts/run_checks.py`
+and `python scripts/sbom_quality.py` to reproduce the result. The observed
+reports are `output/sbom-quality.json`, `output/sbom.log` and
+`output/binary.log`. The two source executable hash checks and all
+profile-wide results remain `UNKNOWN`.
+[Generator measurements](M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)

@@ -75,7 +75,7 @@ def make_sbom(metadata,audit,info):
     kinds = embedded_kinds(metadata, audit)
     _, packages, _ = cargo_graph(metadata)
     base = binary_base(packages, info)
-    d=export(metadata); g=d['@graph']; doc=next(x for x in g if x['type']=='SpdxDocument'); bom=next(x for x in g if x['type']=='software_Sbom'); root=bom['rootElement'][0]; ci=doc['creationInfo']
+    d=export(metadata, kind='build'); g=d['@graph']; doc=next(x for x in g if x['type']=='SpdxDocument'); bom=next(x for x in g if x['type']=='software_Sbom'); root=bom['rootElement'][0]; ci=doc['creationInfo']
     # Re-key the graph to avoid conflating separate source and build documents.
     mapping={x['spdxId']:binary_id(base,x['spdxId']) for x in g if 'spdxId' in x}
     def remap(v):
@@ -98,7 +98,7 @@ def make_sbom(metadata,audit,info):
                verifiedUsing=[{'type':'Hash','algorithm':algorithm,'hashValue':info[algorithm]}
                               for algorithm in HASH_ALGORITHMS],
                comment='GNU x86-64 ELF distribution artifact; see binary-info.json')
-    rel(root,binary,'hasDistributionArtifact'); bom['rootElement']=[binary]; bom['software_sbomType']=['build']
+    rel(root,binary,'hasDistributionArtifact'); bom['rootElement']=[binary]
     std=add('software_Package','rust-std',name=RUST_STD,comment=info['rustc']); rel(binary,std,'dependsOn')
     for lib in info['needed']:
         i=add('software_Package','external/'+lib,name=lib,comment=EXTERNAL_LIBRARY); rel(binary,i,'hasDynamicLink')

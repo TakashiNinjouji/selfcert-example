@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from binary import executable_hashes
+from export import generator_tools
 from sbom_profiles import SPDX_CONTEXT, evaluate
 
 
@@ -24,7 +25,7 @@ class ProfileChecksTest(unittest.TestCase):
             '@graph': [
                 self.creation, self.bom,
                 {'type': 'SpdxDocument', 'creationInfo': '_:ci'},
-                {'type': 'Tool', 'spdxId': 'https://example.test/tool', 'name': 'exporter'},
+                {'type': 'Tool', 'spdxId': 'https://example.test/tool', **generator_tools('source')['export.py']},
             ],
         }
 
@@ -52,6 +53,24 @@ class ProfileChecksTest(unittest.TestCase):
         self.assertEqual(rows['Telco-1.2']['toolNameLink']['status'], 'FAIL')
         self.assertEqual(rows['Telco-1.2']['filenameSuffix']['status'], 'FAIL')
         self.assertEqual(rows['CISA-2026']['generationContextField']['status'], 'FAIL')
+
+    def test_generator_link_and_version_must_match_the_exporter(self):
+        tool = self.doc['@graph'][-1]
+        self.creation['createdUsing'] = ['https://example.test/missing']
+        rows = evaluate(self.doc, 'source', 'sbom.spdx.json')['Telco-1.2']
+        self.assertEqual(rows['toolNameLink']['status'], 'FAIL')
+        self.assertEqual(rows['toolVersion']['status'], 'FAIL')
+
+        self.creation['createdUsing'] = [tool['spdxId']]
+        original_hash = tool.pop('verifiedUsing')
+        rows = evaluate(self.doc, 'source', 'sbom.spdx.json')['Telco-1.2']
+        self.assertEqual(rows['toolNameLink']['status'], 'PASS')
+        self.assertEqual(rows['toolVersion']['status'], 'FAIL')
+
+        tool['verifiedUsing'] = original_hash
+        tool['verifiedUsing'][0]['hashValue'] = '0' * 64
+        rows = evaluate(self.doc, 'source', 'sbom.spdx.json')['Telco-1.2']
+        self.assertEqual(rows['toolVersion']['status'], 'FAIL')
 
     def test_executable_hashes_match_or_identify_failure(self):
         original = b'example bytes'
