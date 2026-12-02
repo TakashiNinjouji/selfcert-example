@@ -27,8 +27,8 @@ flowchart TD
     T --> L5["L5 Evaluation Logs · Gemara<br/>Passed, Failed or Unknown with message"]
     H --> L5
     L5 --> L6["L6 Enforcement · local format<br/>readiness report, release BLOCKED"]
-    L6 --> X["Unsigned CDXA export<br/>planned SPDX 3.1 export"]
-    X -.-> L7["Planned L7 Audit<br/>signed attestation, independent replay"]
+    L6 --> X["CDXA export<br/>planned SPDX 3.1 export"]
+    X -.-> L7["L7 Audit<br/>signed evaluation of main, planned independent replay"]
     L7 -.-> D["Planned authorized declaration"]
     classDef gemara stroke-width:3px;
     classDef planned stroke-dasharray: 5 5;
@@ -124,7 +124,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - Assessment against the published OpenChain Telco SBOM Guide 1.2, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three results remain `UNKNOWN`. [Profile verification plan](docs/M3-PROFILE-BASELINES.md)
 - The mapping audit, substantive rules, GitHub operational evidence and all 69 item decisions
 - Monitoring of released revisions, exception tracking and corrective-action evidence
-- Signing the CDXA export, the SPDX 3.1 exporter and a synthetic private-policy scenario
+- Verification of signing on `main`, the SPDX 3.1 exporter and a synthetic private-policy scenario
 - Authenticated authorization, signed status, independent replay and a reviewed release candidate
 
 ### Possible next steps
