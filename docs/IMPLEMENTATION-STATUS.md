@@ -1,6 +1,6 @@
 # PoC implementation status
 
-Status through PR #26 on 2026-12-02 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #28 on 2026-12-02 JST, plus the CI tool cache in PR #29. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## PoC prerelease version
 
@@ -97,11 +97,19 @@ each tool binary in `output/bootstrap.log`. Push events now run only on
 `main`, so a pull request runs the workflow once per commit instead of
 twice.
 
-In the first PR #29 run on `d86b776`, the cache was not found. Installing
-tools took 277 seconds, the job took 5 minutes 11 seconds, and a
-12.43 MiB cache was saved. That run used the earlier key without the
-architecture and image. A run with a cache hit has not yet been measured.
-[Run 46905837184](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46905837184)
+Run 46907145345 on PR #29 commit `4497845` measured both cases.
+
+| Attempt | Cache | Install tools | `evaluate` job |
+| --- | --- | --- | --- |
+| 1 | Not found, about 12 MB saved | 267 s | 5 min 2 s |
+| 2 | Hit on the same key | 53 s | 1 min 26 s |
+
+In attempt 2, `cargo install --locked` logged each pinned version as
+already installed. The remaining install time was spent on the Rust
+toolchain, Python packages, CUE, Gemara and the SPDX files. The SHA-256 of
+all four tool binaries matched between the built and the restored copies.
+Both attempts passed 72 Python tests and the technical checks.
+[Run 46907145345](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46907145345)
 
 ## M1 development and CI baseline
 
