@@ -1,0 +1,80 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "supply",
+  "commit": "ec5bbdd9e9e0628f632b5b7f776bb4bd31fefc68",
+  "recordedAt": "2026-12-02T18:24:06Z",
+  "run": {
+    "id": "46939099914",
+    "event": "push",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46939099914"
+  },
+  "evaluation": {
+    "result": "success"
+  },
+  "lockfileSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+  "digests": {
+    "Cargo.lock": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+    "cargo-metadata.json": "ddc146137c16653bc1a9b0806ad5133a48f97be09dcc3bae4e2af0275fdd9bad",
+    "sbom-source.spdx.json": "9a773cf215ba8db6c7e82f78c107f0990afdb317141084916bd8e58f732159d2",
+    "sbom-binary.spdx.json": "03c9b50f197bff3063ccd930a41220bc78e3e8bc1f200e2f3eaff44fef6271b3",
+    "development-audit.json": "36a6bfa736de1b416b4c3ca5cb8e8642cc39dbdea77d27649d1eaac50c0e6d93",
+    "audit.log": "186d97b79cf9a2b357207bc3e33122ea06f65a1a673ea3e7dd6702c765d204a2",
+    "distribution-inventory.json": "d37ea43535e609d5e335e43abe74c891ceb281d2b1e53cd20fdb2456b0253c60",
+    "gemara-evaluation.json": "8b1ca44481d1c911195a9d626e6edd767eab269cb53d712c3fd7275336d3d681",
+    "gemara-checklist-evaluation.json": "a808d7d8e70a5d91b6befde31641cdd4356a7ac19c489810c5aece7367c584a9",
+    "readiness.json": "1b2b159f9a780e5d0042866330fae6e32a53b803fa9d9a6f36a88a7816768d04",
+    "decision.json": "d8c18a1c34fdc15b2fcaab502e60d5d49df82f0b2db7d7df9b5d4a40cbfcd9c1"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 0
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 127
+    }
+  ],
+  "advisoryDatabaseCommit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+  "checklist": {
+    "technicalResult": "Passed",
+    "coverage": {
+      "5230": {
+        "Passed": 32,
+        "Failed": 0,
+        "Unknown": 2
+      },
+      "18974": {
+        "Passed": 31,
+        "Failed": 0,
+        "Unknown": 4
+      }
+    },
+    "pending": 6,
+    "status": "NOT_DECLARED"
+  }
+}
