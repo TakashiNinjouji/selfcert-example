@@ -1,6 +1,18 @@
-# Alpha implementation status
+# PoC implementation status
 
-Status through the M2 merge on 2026-12-02 JST. The target is `v0.1.0-alpha.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [Alpha acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through the M2 merge on 2026-12-02 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+
+## PoC prerelease version
+
+Cargo and `VERSION` identify the package as `0.1.0-poc.1`. The draft
+release job uses the tag `v0.1.0-poc.1`. The A01–A37 acceptance table
+continues to apply.
+
+Local verification on the version change passed 57 Python tests, all six
+technical checks, the pinned Gemara validations and `actionlint`.
+`cargo metadata --locked` and both validated SPDX 3.0.1 SBOMs show the
+new package version. The local decision remained `BLOCKED` and
+`NOT_DECLARED`. GitHub Actions for this change has yet to run.
 
 ## M1 development and CI baseline
 
@@ -167,7 +179,7 @@ still needs CI-bound input attribution and exact distribution terms.
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
 | M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) | Full CDXA coverage, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
 | M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. | Authenticated standing delegation, signed status and declaration, independent replay, and trust and recovery cases. |
-| M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable Alpha evidence. |
+| M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable PoC evidence. |
 
 On `35cb409`, `python scripts/monitor_release.py` reported `NO_TARGET` and
 saved `output/release-monitor.json`. The 31 Python tests and six technical

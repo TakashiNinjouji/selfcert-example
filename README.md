@@ -125,7 +125,9 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 
 ### Possible next steps
 
-Work proceeds in milestone order toward `v0.1.0-alpha.1`. Candidate approaches include:
+Work proceeds in milestone order toward `v0.1.0-poc.1`. The package and
+`VERSION` use the SemVer prerelease `0.1.0-poc.1`. Git release tags add
+the `v` prefix. Candidate approaches include:
 
 - pinning the exact revisions of the SBOM guidelines
 - expressing substantive checklist rules in OPA/Rego
@@ -145,7 +147,7 @@ Work proceeds in milestone order toward `v0.1.0-alpha.1`. Candidate approaches i
 | M7 | Verifiable self-certification | Explore declaration generation, attestation and independent verification | Partially implemented |
 | M8 | Integrated PoC release | Integrate the workflows into a reproducible reference example | Partially implemented |
 
-The status reflects the progress of the experiment. It does not indicate conformance with a standard or readiness for operational use. A milestone may record limitations or unresolved questions even when its workflow ran successfully. [Detailed roadmap](docs/ROADMAP.md) · [Alpha acceptance criteria](docs/ALPHA-COMPLETION.md) · [Implementation status](docs/IMPLEMENTATION-STATUS.md)
+The status reflects the progress of the experiment. It does not indicate conformance with a standard or readiness for operational use. A milestone may record limitations or unresolved questions even when its workflow ran successfully. [Detailed roadmap](docs/ROADMAP.md) · [PoC acceptance criteria](docs/ALPHA-COMPLETION.md) · [Implementation status](docs/IMPLEMENTATION-STATUS.md)
 
 ## Reference notes
 
