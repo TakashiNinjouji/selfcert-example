@@ -101,6 +101,12 @@ passed 21 tests. On `35cb409`, 25 Python tests passed and
 | M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. | Authenticated standing delegation, signed status and declaration, independent replay, and trust and recovery cases. |
 | M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable Alpha evidence. |
 
+On `35cb409`, `python scripts/monitor_release.py` reported `NO_TARGET` and
+saved `output/release-monitor.json`. The 31 Python tests and six technical
+checks passed locally. The workflow passed `actionlint`. The scheduled
+path and an actual released-revision scan remain unverified.
+[Release monitor](M5-RELEASE-MONITOR.md)
+
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
 events and sends no reports. The Telco 1.2 draft and published text are

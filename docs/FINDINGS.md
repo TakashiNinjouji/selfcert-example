@@ -6,6 +6,10 @@ The first M3 profile checks found an absent Telco tool association in both
 SHACL-valid SBOMs. CISA SHA-256 and BSI SHA-512 checks matched the local
 executable only. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
 
+The released-revision monitor returned `NO_TARGET` on the actual repository.
+An empty release list prevents a released lockfile scan. Fixtures cover
+the remaining monitor branches. [Release monitor](M5-RELEASE-MONITOR.md)
+
 ## Hypotheses
 
 - Versioned controls and evidence references can make routine checks reproducible and missing evidence visible to reviewers.

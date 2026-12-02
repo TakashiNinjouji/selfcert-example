@@ -56,6 +56,11 @@ jobs:
           ) 2>&1 | tee output/gemara.log
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
+      - name: Observe the latest published release
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/monitor_release.py
       - name: Package reviewed candidate
         if: github.event_name == 'workflow_dispatch' && inputs.package_candidate && github.ref == 'refs/heads/main'
         run: |
@@ -89,6 +94,7 @@ jobs:
             output/technical-results.json
             output/gemara-evaluation.json
             output/sbom-quality.json
+            output/release-monitor.json
           if-no-files-found: ignore
 
   draft:
