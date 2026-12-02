@@ -1,0 +1,200 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Append supply and monitoring records to the evidence branch, and check them.
+
+  python scripts/supply_records.py record --kind supply   # build a record from output/
+  python scripts/supply_records.py append --kind supply   # add it to the evidence branch
+  python scripts/supply_records.py check                  # add supply and monitor results
+
+Records hold public-safe digests and results only. The evidence branch only
+receives new files; existing records are never changed.
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+OUT = Path('output')
+BRANCH = 'evidence'
+REMOTE_REF = 'refs/remotes/origin/' + BRANCH
+SCHEMA = 'selfcert-example/supply-record/v1'
+MONITOR_MAX_AGE = dt.timedelta(hours=24)
+DIGESTED = ('Cargo.lock', 'cargo-metadata.json', 'sbom-source.spdx.json', 'sbom-binary.spdx.json',
+            'development-audit.json', 'audit.log', 'distribution-inventory.json', 'release-monitor.json',
+            'gemara-evaluation.json', 'gemara-checklist-evaluation.json', 'readiness.json', 'decision.json')
+
+
+def git(*args, check=True):
+    return subprocess.run(['git', *args], check=check, capture_output=True, text=True).stdout
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def build_record(kind, out=OUT, commit=None, when=None):
+    """Describe one supply or monitoring event from the evaluation outputs."""
+    commit = commit or os.getenv('GITHUB_SHA') or git('rev-parse', 'HEAD').strip()
+    when = when or now()
+    digests = {name: sha256((out / name).read_bytes()) for name in DIGESTED if (out / name).is_file()}
+    technical = json.loads((out / 'technical-results.json').read_text()) if (out / 'technical-results.json').is_file() else []
+    readiness = json.loads((out / 'readiness.json').read_text()) if (out / 'readiness.json').is_file() else {}
+    audit = json.loads((out / 'development-audit.json').read_text()) if (out / 'development-audit.json').is_file() else {}
+    server, repo, run = os.getenv('GITHUB_SERVER_URL'), os.getenv('GITHUB_REPOSITORY'), os.getenv('GITHUB_RUN_ID')
+    return {
+        'schema': SCHEMA,
+        'kind': kind,
+        'commit': commit,
+        'recordedAt': when.isoformat().replace('+00:00', 'Z'),
+        'run': {'id': run, 'event': os.getenv('GITHUB_EVENT_NAME'),
+                'url': f'{server}/{repo}/actions/runs/{run}' if server and repo and run else None},
+        'digests': digests,
+        'technical': [{'id': t['id'], 'exit': t['exit']} for t in technical],
+        'advisoryDatabaseCommit': audit.get('advisoryDatabaseCommit'),
+        'checklist': {'technicalResult': readiness.get('technicalResult'), 'coverage': readiness.get('coverage'),
+                      'pending': readiness.get('pending'), 'status': readiness.get('status')},
+    }
+
+
+def record_path(record):
+    stamp = record['recordedAt'].replace('-', '').replace(':', '')
+    return f"records/{record['kind']}/{stamp}-{record['commit'][:12]}.json"
+
+
+def append(record, workdir):
+    """Write the record into a checkout of the evidence branch and push it."""
+    workdir = Path(workdir)
+    fetched = subprocess.run(['git', 'fetch', '--no-tags', 'origin', f'{BRANCH}:{REMOTE_REF}'],
+                             capture_output=True, text=True).returncode == 0
+    if fetched:
+        git('worktree', 'add', '--detach', str(workdir), REMOTE_REF)
+    else:
+        git('worktree', 'add', '--detach', str(workdir))
+        subprocess.run(['git', '-C', str(workdir), 'checkout', '--orphan', 'ledger'], check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(workdir), 'rm', '-rfq', '.'], check=True, capture_output=True)
+        (workdir / 'README.md').write_text(
+            '# Supply and monitoring records\n\n'
+            'Append-only, public-safe records written by the CI workflow on `main`. '
+            'Each file describes one supply event or one scheduled scan. '
+            'See compliance/PROCEDURES.md on the main branch.\n')
+    target = workdir / record_path(record)
+    if target.exists():
+        raise SystemExit('Record already exists: ' + record_path(record))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(record, indent=2) + '\n')
+    run = lambda *a: subprocess.run(['git', '-C', str(workdir), *a], check=True, capture_output=True, text=True)
+    run('add', '-A')
+    run('-c', 'user.name=github-actions[bot]',
+        '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
+        'commit', '-q', '-m', f"Record {record['kind']} for {record['commit'][:12]}")
+    run('push', 'origin', f'HEAD:refs/heads/{BRANCH}')
+    subprocess.run(['git', 'worktree', 'remove', '--force', str(workdir)], capture_output=True)
+    return record_path(record)
+
+
+def ledger_records(ref=REMOTE_REF):
+    """Return all records on the fetched evidence branch, or None if it is absent."""
+    if subprocess.run(['git', 'rev-parse', '--verify', '--quiet', ref], capture_output=True).returncode:
+        return None
+    names = [n for n in git('ls-tree', '-r', '--name-only', ref, 'records/').splitlines() if n.endswith('.json')]
+    records = []
+    for name in names:
+        try:
+            records.append(json.loads(git('show', f'{ref}:{name}')))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+    return records
+
+
+def supplied_head():
+    """The main revision that is currently supplied, as seen by this run."""
+    event = os.getenv('GITHUB_EVENT_NAME')
+    if event == 'push' and os.getenv('GITHUB_REF') == 'refs/heads/main':
+        return os.getenv('SELFCERT_BEFORE_SHA')
+    if event == 'pull_request':
+        return os.getenv('SELFCERT_BASE_SHA')
+    if os.getenv('GITHUB_REF') == 'refs/heads/main':
+        return os.getenv('GITHUB_SHA')
+    try:
+        return git('rev-parse', 'refs/remotes/origin/main').strip()
+    except subprocess.CalledProcessError:
+        return None
+
+
+def lockfile_digest(commit):
+    try:
+        return sha256(subprocess.run(['git', 'show', f'{commit}:Cargo.lock'], check=True, capture_output=True).stdout)
+    except subprocess.CalledProcessError:
+        return None
+
+
+def check(records, head, at, lock_digest=lockfile_digest):
+    """Return the supply and monitor technical results with explanations."""
+    if records is None:
+        return [{'id': 'supply', 'exit': 127, 'message': 'Evidence branch not available'},
+                {'id': 'monitor', 'exit': 127, 'message': 'Evidence branch not available'}]
+    supplies = [r for r in records if r.get('kind') == 'supply' and r.get('schema') == SCHEMA]
+    monitors = [r for r in records if r.get('kind') == 'monitor' and r.get('schema') == SCHEMA]
+    if not supplies:
+        supply = {'id': 'supply', 'exit': 127, 'message': 'No supply records yet'}
+    elif not head:
+        supply = {'id': 'supply', 'exit': 127, 'message': 'Supplied main revision could not be determined'}
+    else:
+        match = [r for r in supplies if r.get('commit') == head]
+        expected = lock_digest(head)
+        if not match:
+            supply = {'id': 'supply', 'exit': 1, 'message': 'No supply record for main revision ' + head[:12]}
+        elif expected is None or match[-1]['digests'].get('Cargo.lock') != expected:
+            supply = {'id': 'supply', 'exit': 1, 'message': 'Supply record lockfile digest does not match ' + head[:12]}
+        else:
+            supply = {'id': 'supply', 'exit': 0, 'message': 'Supply record covers main revision ' + head[:12]}
+    if not monitors:
+        monitor = {'id': 'monitor', 'exit': 127, 'message': 'No monitoring records yet'}
+    else:
+        latest = max(dt.datetime.fromisoformat(r['recordedAt'].replace('Z', '+00:00')) for r in monitors)
+        age = at - latest
+        ok = dt.timedelta(0) <= age <= MONITOR_MAX_AGE
+        monitor = {'id': 'monitor', 'exit': 0 if ok else 1,
+                   'message': f"Latest scheduled scan record {latest.isoformat()} ({'fresh' if ok else 'stale'})"}
+    return [supply, monitor]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest='command', required=True)
+    for name in ('record', 'append'):
+        p = sub.add_parser(name)
+        p.add_argument('--kind', choices=('supply', 'monitor'), required=True)
+        p.add_argument('--workdir', help='Worktree for the evidence branch (default: a new temporary directory)')
+    sub.add_parser('check')
+    args = parser.parse_args(argv)
+    if args.command == 'record':
+        print(json.dumps(build_record(args.kind), indent=2))
+    elif args.command == 'append':
+        workdir = args.workdir or Path(tempfile.mkdtemp(prefix='evidence-')) / 'ledger'
+        print('appended', append(build_record(args.kind), workdir))
+    else:
+        subprocess.run(['git', 'fetch', '--no-tags', '--quiet', 'origin', f'{BRANCH}:{REMOTE_REF}'], capture_output=True)
+        subprocess.run(['git', 'fetch', '--no-tags', '--quiet', 'origin', 'main:refs/remotes/origin/main'], capture_output=True)
+        head = supplied_head()
+        if head:
+            subprocess.run(['git', 'fetch', '--no-tags', '--quiet', '--depth=1', 'origin', head], capture_output=True)
+        results = check(ledger_records(), head, now())
+        (OUT / 'supply-check.json').write_text(json.dumps(results, indent=2) + '\n')
+        path = OUT / 'technical-results.json'
+        technical = [t for t in json.loads(path.read_text()) if t['id'] not in ('supply', 'monitor')]
+        path.write_text(json.dumps(technical + [{'id': r['id'], 'exit': r['exit']} for r in results], indent=2) + '\n')
+        for r in results:
+            print(f"{r['id']}: exit={r['exit']} {r['message']}")
+
+
+if __name__ == '__main__':
+    sys.exit(main())

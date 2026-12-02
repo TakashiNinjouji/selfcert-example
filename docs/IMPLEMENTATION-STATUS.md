@@ -74,9 +74,27 @@ define three storage layers: workflow artifacts, an append-only
 `evidence` branch, and release attachments. The `evidence` branch is not
 yet implemented.
 
-Later steps: supply records on the `evidence` branch, a reusable
-workflow, CDXA export of the evaluation log, and signing with independent
-verification.
+Later steps: a reusable workflow, CDXA export of the evaluation log, and
+signing with independent verification.
+
+## Supply and monitoring records
+
+`scripts/supply_records.py` builds a public-safe record of digests and
+results from each evaluation. On a push to `main` the `ledger` job appends
+a supply record to the `evidence` branch, and the six-hour schedule
+appends a monitoring record. The job holds `contents: write` and never
+runs for pull requests. Records are added as new files and never changed.
+
+Two non-gating technical checks read the branch. `supply` requires a
+record for the currently supplied `main` revision whose lockfile digest
+matches Git. `monitor` requires a scheduled scan record from the last
+24 hours. Both report `Unknown` until the first records exist, and they
+do not block merges. Eleven items that previously cited the empty
+`releases.json` or `vulnerabilities.json` now combine a review of the
+procedures with these checks, so a growing record does not invalidate
+reviews. The checklist now has 54 manual and 15 hybrid items. A local
+trial against a temporary Git remote created the branch, appended both
+record kinds and passed both checks.
 [Kit](../kit/README.md)
 
 ## CI tool cache (M1)

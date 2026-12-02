@@ -106,7 +106,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
 - Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats, and audit (L7) is not implemented.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
-- 55 of the 69 entries currently rely on manual review alone, and the remaining 14 combine review with technical checks. Where the boundary of automation should lie remains an open question.
+- 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
 ## Current status
 

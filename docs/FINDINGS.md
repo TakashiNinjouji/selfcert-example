@@ -79,7 +79,7 @@ maintainer's resource review is a first-party assessment.
 
 ## Open research questions
 
-- Reviews bind to file digests, but supply records grow with every merge. A review that cites a growing record is invalidated by the next merge. Can a machine check of record coverage and freshness, combined with a review of the procedure, replace digest-bound review for continuously updated records?
+- Reviews bind to file digests, but supply records grow with every merge, so a review that cites a growing record is invalidated by the next merge. The sample now reviews the procedure and checks record coverage and freshness by machine. How well does this split preserve the meaning of the checklist questions that ask for actual records?
 
 - The published Telco 1.2 baseline adds SPDX 3.0.1 to the earlier draft's SPDX 2.2 and 2.3 scope. Can one author-signed envelope satisfy the mandatory §3.2 requirement and supply the evidence for the §3.13 recommendation? [Telco verification table](M3-TELCO-1.2-VERIFICATION.md)
 - CISA's hash element refers to executable artifact bytes. BSI's deployable SHA-512 field depends on file and delivery scope. Which observed artifacts can be bound to both expectations, and where must the result record missing evidence or an applicability condition? [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)
