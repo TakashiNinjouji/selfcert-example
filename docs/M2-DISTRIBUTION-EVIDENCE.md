@@ -53,3 +53,58 @@ The executables were byte-identical. SHA-256 was `e102b23a8a4641093a321ae374a005
 Each crate's README is also retained. The original `memchr` `COPYING` describes dual licensing, and the MIT file includes its copyright and permission notice. The installed Rust library notice lists a `memchr` 2.8.0 entry, distinct from Cargo's 2.8.3 entry. Confirm the exact toolchain archive identity and its terms separately. The reviewer must confirm applicable license branches, copyright notices and required source or other materials. For native objects, trace installed package ownership to the corresponding source and check actual terms, exceptions and delivery obligations. The installed package documents are starting points for that review.
 
 Local verification passed 21 Python tests, six technical checks, both official SPDX 3.0.1 SHACL and consistency checks, and four Gemara CUE validations. The evidence manifest verified. The maintainer's review and actual candidate archive verification remain pending. Release readiness is `BLOCKED` by the incomplete checklist, unresolved SBOM quality, and pending authorization verification, assurance exports and independent verification. [Release procedure](BINARY-RELEASE.md) · [Implementation status](IMPLEMENTATION-STATUS.md)
+
+## Link evidence for the CI build
+
+The existing evaluate job runs the collector after the normal locked
+release build and technical checks. The diagnostic build uses a separate
+Cargo target directory in the same checkout and runner. The collector
+compares the normal executable with `output/binary-info.json`, checks the
+checked-in lockfile, and compares the normal and diagnostic bytes. The existing evidence
+manifest includes `output/link-evidence.json` alongside the SBOM and
+other technical reports.
+
+```bash
+python scripts/run_checks.py
+jq -e 'length == 6 and all(.[]; .exit == 0)' output/technical-results.json
+python scripts/link_evidence.py --public-report output/link-evidence.json
+jq '{status,evidenceScope,commit,github,runner,lockSha256,referenceExecutable,
+     diagnosticExecutable,byteIdentical,observations,diagnosticElf}' output/link-evidence.json
+```
+
+| Summary status | Attribution |
+| --- | --- |
+| `MATCHED` | The linker evidence applies to both binaries after the SHA-256, SHA-512 and byte comparisons agree. |
+| `MISMATCH` | Observations describe the diagnostic executable. The report includes sizes, the first differing byte offset and ELF metadata comparison to guide follow-up. |
+| `ERROR` | Collection or validation failed. The report records a sanitized stage and retains any available comparison and diagnostic exit information. The normal executable has no linker attribution from this report. |
+
+The report records the commit, CI run and attempt when present, selected
+runner labels, Rust compiler identity, lockfile digest and both executable
+hashes. It publishes only counts, allowlisted section families, focused
+archive origins, native object names, direct ELF dependencies and hashes
+of the underlying reports. The raw trace, command, map and executables
+stay in the ignored local target or cache. The summary currently
+recognizes the LLD map format. It counts positive-sized map rows rather
+than claiming a complete static inventory.
+
+On local Linux x86-64, the two release builds at `a5635f5` with this
+change in the worktree matched byte for byte. Both had SHA-256
+`e102b23a8a4641093a321ae374a005897e227faca3d7ef18a317c3abff46ee02`
+and SHA-512
+`8f812b7322c71cbbf5c55cf3b0638f04e54361ec6cb76572f56e940a7bc8910891032b585b8e10c8b4fe93d28d4902503336655a2d323cd9393764bc81b9aff3`.
+The summary measured 24 Rust archive arguments and 14 distinct archives
+with positive-sized member rows. The three direct ELF dependencies were
+`ld-linux-x86-64.so.2`, `libc.so.6` and `libgcc_s.so.1`.
+
+| Focused input | Local observations | Remaining review |
+| --- | --- | --- |
+| Cargo `memchr` and `serde_core` | Each appears as a linker archive argument. Zero positive-sized member rows from either archive. | Establish any inlined or copied contributions and review the source shipment separately. |
+| Toolchain `memchr` | One archive argument and four positive-sized rows spanning `.text`, `.data` and `.eh_frame`. | Match the exact archive and resolve the version discrepancy in the installed notice. |
+| glibc startup objects | `Scrt1.o`, `crti.o` and `crtn.o` appear in the linker trace and have positive-sized rows. | Identify exact packages on the intended CI runner and determine whether their file-level grants apply. |
+| GCC startup objects | `crtbeginS.o` and `crtendS.o` appear as inputs. Only `crtbeginS.o` has positive-sized rows. | Verify the actual runner inputs and the runtime exception's build conditions. |
+
+All 57 Python tests, the six technical checks and workflow lint passed
+locally. The latest baseline push run `46835196980` succeeded on
+`a5635f5` before this change. The local observation has no GitHub run ID.
+The added step and its actual CI link attribution await a signed PR run.
+[Baseline push run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46835196980)

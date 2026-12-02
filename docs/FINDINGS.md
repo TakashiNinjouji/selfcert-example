@@ -89,3 +89,8 @@ archive digest after direct cloud downloads returned HTTP 403. A
 separate checkout reproduced the CI Q17 machine result. The CI and
 local distribution inventories matched even though the recorded
 executable hashes differed. [CI replay observations](M7-CI-Q17-REPLAY.md)
+
+A path-free local link report identified the focused Cargo and toolchain
+archive arguments, retained section families and native inputs without
+publishing raw linker commands. GitHub runner reproduction remains open.
+[Link summary observations](M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
