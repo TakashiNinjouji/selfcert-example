@@ -45,6 +45,7 @@ beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo
 - For an operational record cited by a `yes` answer, the evaluator originally only rejected a file with every field empty, so one filled field satisfied every item that cited the file. The mapping can now name the fields each item requires. Nine of the ten items that cite `operations.json` name a field. The items that cite `releases.json` still use the weaker check until supply records exist.
 - The policy applies binary obligations only when a binary is distributed. The mapping now adds `binary-review.json` as evidence only under the `binaryDistributed` condition. Four procedure items cite the binary release procedure instead, and four items that need actual component records remain blocked by the empty release record.
 - The decision always reports `releaseStatus` as `BLOCKED` and lists the unimplemented trust features as blockers. The packaging step, which requires `READY`, therefore cannot run in the current design.
+- On a cache hit, CI uses tool binaries built by an earlier run instead of rebuilding them. The cache key binds the toolchain and pinned versions, but the restored binaries are not compared with a recorded digest. Their integrity relies on GitHub's cache scoping, under which a pull request can read `main` caches but cannot write them.
 
 The OpenChain crosswalk found a unique match by ordinal for every question
 and recorded 19 wording or evidence gaps and 11 scope decisions.

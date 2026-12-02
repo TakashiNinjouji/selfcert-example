@@ -79,6 +79,23 @@ workflow, CDXA export of the evaluation log, and signing with independent
 verification.
 [Kit](../kit/README.md)
 
+## CI tool cache (M1)
+
+In run 46899249033 the `evaluate` job took about five minutes. Installing
+tools took 274 seconds of that time. Building `cargo-audit` and
+`cargo-deny` from source took about 127 and 94 seconds. The technical
+evaluation step took 9 seconds.
+[Run 46899249033](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46899249033)
+
+The workflow now restores the four Cargo tools from the GitHub Actions
+cache. The cache key covers the runner OS, `rust-toolchain.toml` and
+`scripts/bootstrap-ci.sh`, which pins the tool versions. The bootstrap
+still runs `cargo install --locked` for each tool. A local test showed
+that this skips an already installed version, exits 0 and logs the
+version. Push events now run only on `main`, so a pull request runs the
+workflow once per commit instead of twice. The cache step has not yet
+run in GitHub Actions, and the time saved has not been measured.
+
 ## M1 development and CI baseline
 
 The checked-out initial revision `16940cf` already contains Cargo.lock and
