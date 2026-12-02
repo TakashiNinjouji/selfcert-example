@@ -1,6 +1,6 @@
 # PoC implementation status
 
-Status through PR #26 on 2026-12-02 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #28 on 2026-12-02 JST, plus the CI tool cache in PR #29. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## PoC prerelease version
 
@@ -78,6 +78,38 @@ Later steps: supply records on the `evidence` branch, a reusable
 workflow, CDXA export of the evaluation log, and signing with independent
 verification.
 [Kit](../kit/README.md)
+
+## CI tool cache (M1)
+
+In run 46899249033 the `evaluate` job took about five minutes. Installing
+tools took 274 seconds of that time. Building `cargo-audit` and
+`cargo-deny` from source took about 127 and 94 seconds. The technical
+evaluation step took 9 seconds.
+[Run 46899249033](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46899249033)
+
+The workflow now restores the four Cargo tools from the GitHub Actions
+cache. The cache key covers the runner OS, architecture and image,
+`rust-toolchain.toml` and `scripts/bootstrap-ci.sh`, which pins the tool
+versions. The bootstrap still runs `cargo install --locked` for each
+tool. A local test showed that this skips an already installed version,
+exits 0 and logs the version. The bootstrap then logs the SHA-256 of
+each tool binary in `output/bootstrap.log`. Push events now run only on
+`main`, so a pull request runs the workflow once per commit instead of
+twice.
+
+Run 46907145345 on PR #29 commit `4497845` measured both cases.
+
+| Attempt | Cache | Install tools | `evaluate` job |
+| --- | --- | --- | --- |
+| 1 | Not found, about 12 MB saved | 267 s | 5 min 2 s |
+| 2 | Hit on the same key | 53 s | 1 min 26 s |
+
+In attempt 2, `cargo install --locked` logged each pinned version as
+already installed. The remaining install time was spent on the Rust
+toolchain, Python packages, CUE, Gemara and the SPDX files. The SHA-256 of
+all four tool binaries matched between the built and the restored copies.
+Both attempts passed 72 Python tests and the technical checks.
+[Run 46907145345](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46907145345)
 
 ## M1 development and CI baseline
 

@@ -14,6 +14,9 @@ cargo install cargo-deny --version 0.22.2 --locked
 cargo install cargo-audit --version 0.23.0 --locked
 cargo install cargo-auditable --version 0.7.7 --locked
 cargo install rust-audit-info --version 0.5.4 --locked
+# Record the tool binaries in use, whether built here or restored from a cache.
+sha256sum "$(command -v cargo-deny)" "$(command -v cargo-audit)" \
+    "$(command -v cargo-auditable)" "$(command -v rust-audit-info)"
 
 mkdir -p .cache/bin
 GOBIN="$PWD/.cache/bin" GOTOOLCHAIN=local go install cuelang.org/go/cmd/cue@v0.15.1
