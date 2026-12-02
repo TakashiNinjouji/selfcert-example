@@ -1,0 +1,2023 @@
+{
+  "metadata": {
+    "id": "OPENCHAIN-SELFCERT-EVAL",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "description": "All 69 checklist assessments; see readiness.json for review evidence",
+    "author": {
+      "id": "ci",
+      "name": "selfcert CI",
+      "type": "Software"
+    }
+  },
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example",
+    "type": "Software",
+    "version": "a84d2aba7c7df275f45ce18f849cb9e861fb05e8"
+  },
+  "result": "Unknown",
+  "evaluations": [
+    {
+      "name": "License policy",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-01"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-01-01"
+          },
+          "description": "Approve the license policy for the defined program",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Policy communication",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-02"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-02-01"
+          },
+          "description": "Check onboarding and notification records for every participant",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Role assignment",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-03"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-03-01"
+          },
+          "description": "Confirm all compliance duties have assigned owners",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Required competencies",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-04"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-04-01"
+          },
+          "description": "Review role-specific skills and criteria",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Competence assessment",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-05"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-05-01"
+          },
+          "description": "Assess each participant against those criteria using actual work and training",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Policy awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-06"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-06-01"
+          },
+          "description": "Confirm each participant knows the policy and its location",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Objective awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-07"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-07-01"
+          },
+          "description": "Confirm each participant acknowledges program objectives",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Expected contributions",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-08"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-08-01"
+          },
+          "description": "Confirm each participant acknowledges expected duties",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Consequences awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-09"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-09-01"
+          },
+          "description": "Confirm each participant understands consequences of noncompliance",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Scope process",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-10"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-10-01"
+          },
+          "description": "Review triggers and decision process for scope changes",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Scope statement",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-11"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-11-01"
+          },
+          "description": "Approve the scope statement, including supplied software boundaries and exclusions",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Rights and obligations review",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-12"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-12-01"
+          },
+          "description": "Review actual dependency license texts, rights and obligations and chosen alternatives",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Public inquiry channel",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-13"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-13-01"
+          },
+          "description": "Test public inquiry channel and record outcome",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Inquiry response",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-14"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-14-01"
+          },
+          "description": "Review inquiry handling and escalation procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Named role holders",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-15"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-15-01"
+          },
+          "description": "Confirm named role holders and current assignments",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Staffing and funding",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-16"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-16-01"
+          },
+          "description": "Confirm sufficient time and funding for operation and escalation",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Legal expertise",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-17"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-17-01"
+          },
+          "description": "Confirm bar association consultation route and access to suitable legal expertise",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Internal responsibilities",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-18"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-18-01"
+          },
+          "description": "Confirm responsibility and escalation assignments",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Noncompliance remediation",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-19"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-19-01"
+          },
+          "description": "Review correction, withdrawal and closure procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Component review and archive process",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-20"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-20-01"
+          },
+          "description": "Review component inventory, approval and archive procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Component records",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-21"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-21-01"
+          },
+          "description": "Inspect actual release component records against locked dependencies and archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Binary distribution procedure",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-22"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-22-01"
+          },
+          "description": "Review binary distribution safeguards even when distribution is not planned. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Source distribution procedure",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-23"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-23-01"
+          },
+          "description": "Review source distribution obligations and delivery checklist",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Integration obligations",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-24"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-24-01"
+          },
+          "description": "Review integration scenarios and additional obligations. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Modified OSS",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-25"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-25-01"
+          },
+          "description": "Review modification detection and upstream notice preservation",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Incompatible combinations",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-26"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-26-01"
+          },
+          "description": "Review incompatible combinations and actual dependency license selection",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Attribution",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-27"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-27-01"
+          },
+          "description": "Inspect attribution procedure and actual notices; REUSE alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Compliance artifact delivery",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-28"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-28-01"
+          },
+          "description": "Review artifact preparation and delivery procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Artifact retention",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-29"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-29-01"
+          },
+          "description": "Review archive retention and retrieval procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Upstream contribution policy",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-30"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-30-01"
+          },
+          "description": "Approve upstream contribution policy",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Contribution procedure",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-31"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-31-01"
+          },
+          "description": "Review upstream approval, rights and recordkeeping procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Contribution awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-32"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-32-01"
+          },
+          "description": "Confirm participant awareness of contribution policy",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Completeness affirmation",
+      "result": "Unknown",
+      "message": "Maintainer review pending",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-33"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-33-01"
+          },
+          "description": "Confirm complete program evidence and dated maintainer affirmation",
+          "result": "Unknown",
+          "message": "Maintainer review pending",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Maintainer review pending"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Periodic conformance review",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-34"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-34-01"
+          },
+          "description": "Verify dated review for this standard and next review no later than 18 months",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Security policy",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-01"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-01-01"
+          },
+          "description": "Approve security assurance policy",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Policy communication",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-02"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-02-01"
+          },
+          "description": "Verify policy communication to all participants",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Role assignment",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-03"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-03-01"
+          },
+          "description": "Confirm security assurance responsibilities",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Competencies",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-04"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-04-01"
+          },
+          "description": "Review required role-specific security skills",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Participant register",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-05"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-05-01"
+          },
+          "description": "Verify participant roster and role assignment",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Competence assessment",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-06"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-06-01"
+          },
+          "description": "Assess security competence against role criteria",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Process review records",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-07"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-07-01"
+          },
+          "description": "Inspect dated process reviews and change records",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Alignment with practices and roles",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-08"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-08-01"
+          },
+          "description": "Review alignment with current project practices and staffing",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Policy awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-09"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-09-01"
+          },
+          "description": "Confirm security policy awareness",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Objective awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-10"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-10-01"
+          },
+          "description": "Confirm security objectives awareness",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Expected contributions",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-11"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-11-01"
+          },
+          "description": "Confirm expected security contributions awareness",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Consequences awareness",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-12"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-12-01"
+          },
+          "description": "Confirm consequences of noncompliance awareness",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Scope",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-13"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-13-01"
+          },
+          "description": "Approve scope and limits",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Performance metrics",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-14"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-14-01"
+          },
+          "description": "Review defined metrics and measurement method",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Continuous improvement evidence",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-15"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-15-01"
+          },
+          "description": "Inspect actual improvement and review records",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Threat identification",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-16"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-16-01"
+          },
+          "description": "Review threat model and residual risks for supplied source and CI",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Known vulnerability detection",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-17"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-17-01"
+          },
+          "description": "Review vulnerability detection sources, coverage and actual results",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability follow-up",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-18"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-18-01"
+          },
+          "description": "Review tracking, triage and corrective action procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "User notification",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-19"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-19-01"
+          },
+          "description": "Review notification triggers and communication procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Post-release monitoring",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-20"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-20-01"
+          },
+          "description": "Verify monitoring of all supported supplied revisions, not just current main",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Repeated pre-release security testing",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-21"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-21-01"
+          },
+          "description": "Review repeated security tests and release checks; build alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Risk treatment gate",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-22"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-22-01"
+          },
+          "description": "Review risk treatment and release approval gate",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Risk information export",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-23"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-23-01"
+          },
+          "description": "Review export of risk information with appropriate redaction",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability inquiry channel",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-24"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-24-01"
+          },
+          "description": "Test monitored vulnerability inquiry channel",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Inquiry response procedure",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-25"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-25-01"
+          },
+          "description": "Review confidential inquiry response and escalation",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Named roles",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-26"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-26-01"
+          },
+          "description": "Confirm named security roles",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Resources",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-27"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-27-01"
+          },
+          "description": "Confirm adequate staffing and resources for security duties",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Security expertise",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-28"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-28-01"
+          },
+          "description": "Confirm access to suitable vulnerability expertise and escalation",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Security responsibilities",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-29"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-29-01"
+          },
+          "description": "Review security responsibility assignment procedure",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Lifecycle component inventory process",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-30"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-30-01"
+          },
+          "description": "Review inventory and source archive across supported lifecycle",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Component records",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-31"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-31-01"
+          },
+          "description": "Inspect component records and actual archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability resolution process",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-32"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-32-01"
+          },
+          "description": "Review vulnerability resolution workflow",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability action records",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-33"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-33-01"
+          },
+          "description": "Inspect vulnerability register including no-action decisions and no-findings scan records",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Completeness affirmation",
+      "result": "Unknown",
+      "message": "Maintainer review pending",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-34"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-34-01"
+          },
+          "description": "Confirm complete program evidence and dated maintainer affirmation",
+          "result": "Unknown",
+          "message": "Maintainer review pending",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Maintainer review pending"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Periodic review",
+      "result": "Passed",
+      "message": "Recorded answer: yes",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-35"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-35-01"
+          },
+          "description": "Verify dated review for this standard and next review no later than 18 months",
+          "result": "Passed",
+          "message": "Recorded answer: yes",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "Recorded answer: yes"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-02T21:40:00.308846+00:00",
+          "end": "2026-12-02T21:40:00.308846+00:00"
+        }
+      ]
+    }
+  ]
+}
