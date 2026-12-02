@@ -1,40 +1,56 @@
 # selfcert-example
 
 A personal open source experiment in Continuous Compliance and Compliance as Code.  
-This proof of concept explores how activities supporting self-certification against ISO/IEC 5230:2020 and ISO/IEC 18974:2023 might be integrated into CI/CD pipelines. The primary objective is to investigate the feasibility of such workflows rather than to provide a comprehensive or production-ready compliance solution. This project is a personal initiative and is not undertaken on behalf of any employer or affiliated organization. [OpenChain license compliance](https://openchainproject.org/license-compliance) · [OpenChain security assurance](https://openchainproject.org/security-assurance)
+This proof of concept explores how activities supporting self-certification against ISO/IEC 5230:2020 and ISO/IEC 18974:2023 might be integrated into CI/CD pipelines. The primary objective is to investigate the feasibility of such workflows rather than to provide a comprehensive or production-ready compliance solution. 
 
-The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. [Policy](POLICY.md) · [Declaration status](compliance/DECLARATION.md)
+The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. 
 
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
-## Continuous compliance and compliance as code
-
-In this experiment, **continuous compliance** means rerunning selected checks as code and dependencies change, keeping evidence, and making stale or missing evidence visible. **Compliance as code** means versioning the inputs, mappings and executable checks that can be evaluated consistently. A CI run can expose evidence gaps, make changes easier to review and help another evaluator reproduce checks. Activities such as training, inquiries and decisions about distribution obligations require records of actual work and accountable review.
-
 ## Architecture
 
-Solid boxes and arrows show the implemented workflow. Dashed branches show planned extensions. [GitHub Actions workflow](.github/workflows/ci.yml) · [Design handoff](docs/HANDOFF.md)
+
+### Overview
+
+The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents, and "local format" marks project-specific files.
 
 ```mermaid
 flowchart TD
-    A["Push, PR, manual or scheduled run"] --> B["Locked Rust build, tests, REUSE and dependency scans"]
-    B --> C["Cargo and ELF evidence, SPDX source and build SBOMs"]
-    C --> D["SPDX SHACL and inventory consistency checks"]
-    B --> E["Technical results and Gemara evaluation log"]
-    F["Local checklist mappings and review records"] --> G["Python checklist evaluation and Gemara log"]
-    E --> G
-    D --> H["CI check result and evidence artifact"]
-    E --> H
-    G --> H
-    G --> I["Readiness report and blocked release decision"]
-    D -.-> J["Planned SBOM profile checks and OPA rules"]
-    G -.-> K["Planned CDXA and SPDX 3.1 assurance exports"]
-    J -.-> L["Planned signed evidence, replay and authorized declaration"]
-    K -.-> L
+    OC["OpenChain ISO/IEC 5230 and 18974<br/>official checklists, 34 + 35 questions"]
+    OC --> L1["L1 Guidance · local format<br/>compliance/checklist.json, 69 entries"]
+    L1 --> L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist controls"]
+    L2 --> L3["L3 Policy · local format<br/>POLICY.md, policies/automation.json"]
+    L3 --> T["L4 Technical activities · CI<br/>Cargo, ELF, REUSE, advisories, SPDX SBOMs"]
+    L3 --> H["L4 Human activities · records<br/>reviews, participants, operations"]
+    T --> L5["L5 Evaluation Logs · Gemara<br/>Passed, Failed or Unknown with message"]
+    H --> L5
+    L5 --> L6["L6 Enforcement · local format<br/>readiness report, release BLOCKED"]
+    L6 -.-> X["Planned CDXA and SPDX 3.1 exports"]
+    X -.-> L7["Planned L7 Audit<br/>signed attestation, independent replay"]
+    L7 -.-> D["Planned authorized declaration"]
+    classDef gemara stroke-width:3px;
     classDef planned stroke-dasharray: 5 5;
-    class J,K,L planned;
+    class L2,L5 gemara;
+    class X,L7,D planned;
 ```
 
+### Components
+
+| Component | Role | Location |
+| --- | --- | --- |
+| Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src/), [Cargo.lock](Cargo.lock) |
+| Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
+| Checklist mapping | 69 local entries that refer to the official checklist questions | [compliance/checklist.json](compliance/checklist.json) |
+| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/](compliance/) |
+| Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
+| Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
+| SBOM generation | SPDX 3.0.1 source and build SBOMs, SHACL validation | [scripts/export.py](scripts/export.py), [scripts/binary.py](scripts/binary.py), [scripts/validate.py](scripts/validate.py) |
+| SBOM consistency | Comparison of SBOM claims with build evidence | [scripts/sbom_quality.py](scripts/sbom_quality.py) |
+| Checklist evaluation | Evaluation of review records and technical results per entry | [scripts/assess_checklist.py](scripts/assess_checklist.py) |
+| Decision | Fail-closed readiness, declaration and release status | [scripts/decision.py](scripts/decision.py) |
+| Pipeline | Triggers, gates, evidence upload and draft release jobs | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
+
+                                                        
 ## Run the experiment
 
 Use x86-64 Linux with rustup, Python 3.12.14, Go 1.26.11, Git, curl, binutils, a C toolchain and jq. CI uses Ubuntu 24.04. The bootstrap uses `rust-toolchain.toml`, `Cargo.lock` and `requirements-dev.txt`. Run these commands at the repository root.
@@ -52,46 +68,132 @@ python scripts/decision.py > output/decision.json
 ```
 
 Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. [Verified implementation status](docs/IMPLEMENTATION-STATUS.md)
+## Applying Gemara to OpenChain self-certification
 
-## OpenChain and Gemara
+### How Gemara is used
 
-The repository models six technical checks and 69 project-specific checklist entries with Gemara v1.6.0 Control Catalogs and Evaluation Logs. The checklist IDs identify ordinal positions in the 34-item and 35-item OpenChain checklists. A Python evaluator checks recorded answers and supporting evidence, and CUE validates the generated Gemara documents. The original questions are authoritative. The mapping still needs an item-by-item audit, and the program records remain pending. An ordinary CI pass establishes the technical result for that run. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
+Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
-NIST OSCAL v1.1.3 organizes control information into control, implementation and assessment models, including catalogs, profiles, system security plans and assessment results. Gemara v1.6.0 provides CUE schemas for artifacts such as guidance, controls, policy, evaluation and enforcement. The experiment chose Gemara because its Control Catalog and Evaluation Log match the current trial of mapping OpenChain checklist entries to controls and emitting evidence-linked results from CI. Mapping those results to OSCAL is a possible interoperability study. [NIST OSCAL v1.1.3](https://github.com/usnistgov/OSCAL/tree/v1.1.3) · [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0)
+The diagram traces one entry that combines technical checks with a human review.
 
-## SBOMs and quality assessment
+```mermaid
+flowchart TD
+    Q["OpenChain ISO/IEC 5230 checklist<br/>question 21"] --> E["OC-5230-21 · Component records<br/>method: hybrid"]
+    E --> C["Gemara checklist control<br/>requirement OC-5230-21-01"]
+    C --> TC["Technical checks in CI<br/>sbom, binary"]
+    C --> RV["Maintainer review record<br/>answer, reviewer, rationale, date"]
+    RV --> EV["Reviewed evidence with SHA-256<br/>releases.json, binary-review.json"]
+    TC --> R["Evaluation result<br/>Passed, Failed or Unknown"]
+    RV --> R
+    EV --> R
+    R --> LOG["Gemara L5 entry<br/>and readiness.json issues"]
+```
 
-The SPDX 3.0.1 source SBOM records the lock-resolved Cargo graph, including build and development context where present. The build SBOM adds embedded Cargo observations, the executable's SHA-256 and SHA-512, and direct external ELF links. An embedded Cargo entry can overreport bytes linked into the executable. ELF `DT_NEEDED` covers direct links, and GLIBC symbol versions describe ABI requirements. The full static composition and deployed dependency closure remain open. [SPDX 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/) · [Binary evidence and review](docs/BINARY-RELEASE.md)
+An entry is `Failed` when the review answer is `no` or a linked technical check fails. It is `Passed` only when the answer is `yes`, the review is at most one year old, and every required evidence file was reviewed with a matching digest. Every other case is `Unknown`.
 
-Both SBOMs passed official-model SHACL validation and local identity, relationship and evidence checks. Quality assessment against the OpenChain Telco SBOM Guide 1.2 draft, CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0 remains `UNKNOWN` for both documents. M3 will pin the exact reference revisions and evaluate applicability, content, consistency and authenticity for each SBOM independently. [Roadmap](docs/ROADMAP.md#m3-sbom-quality-assessment)
+### Potential benefits
 
-## Assurance exchange experiments
+- The layers separate what is required (L1 to L3), what was done (L4), what was concluded (L5) and how the conclusion is acted on (L6). This makes it easier to see where a gap lies.
+- Schema validation detects malformed records in the same pipeline that produces them.
+- Technical and human-reviewed results share one record format while keeping their sources distinct.
+- A single evaluation record can serve as the common input for later assurance exports.
 
-The planned **CDXA** exporter targets the declarations model in CycloneDX 1.7. Its fields include targets, assessors, claims, evidence and attestations, with an affirmation where applicable. The planned **SPDX 3.1** experiment will study how an RDF graph can link assurance information to software and existing SBOM elements. The 3.1 RC1 model includes `Specification` and `Requirement`, with `RequirementVerification` in the Functional Safety profile. Whether these terms can express general compliance evidence faithfully is an open question. Both planned exporters derive from the same Gemara evaluation and evidence records. [CycloneDX 1.7 schema](https://github.com/CycloneDX/specification/blob/1.7/schema/bom-1.7.schema.json) · [SPDX 3.1 RC1](https://spdx.github.io/spdx-spec/v3.1-RC1/)
+### Current challenges
 
-Possible approaches include linking external assurance records to stable SPDX element identifiers and digests, mapping concepts to native SPDX 3.1 terms when their semantics fit, and recording gaps for concepts that need supplementary data. An export should retain enough source references to reconstruct why a claim was mapped. [Research questions](docs/FINDINGS.md)
+- The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
+- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas. Guidance, policy and enforcement use local formats, and audit (L7) is not implemented.
+- Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
+- 55 of the 69 entries currently rely on manual review alone, and the remaining 14 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
-## Public and non-public policy environments
+## Current status
 
-The project uses public examples and public-safe evidence. An organization could run the same collectors with access-controlled policy and review records, then publish a scoped summary and digests where disclosure is authorized. A recipient with access to the public artifacts could verify integrity and provenance within the disclosed scope if the necessary verification material were provided. Full replay would require access to the relevant restricted inputs. The planned private-policy demonstration uses synthetic material. [Trust boundaries](docs/HANDOFF.md#4-architecture-and-trust-boundaries)
+### What works
 
-## Roadmap
+- A locked x86-64 GNU build and a CI job that keeps failure diagnostics. [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
+- SPDX 3.0.1 source and build SBOMs that pass official-model SHACL validation and consistency checks against Cargo and ELF evidence. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+- Gemara catalogs and evaluation logs that pass CUE validation, plus review-record checks for age and digests
+- A fail-closed decision report, a local digest manifest and an archive verifier tested with synthetic fixtures
+- A CRA-inspired deadline calculation that runs on synthetic events only
 
-| Milestone | Current status |
-| --- | --- |
-| M1<br>Development and CI Baseline | Implemented and experimentally verified in GitHub Actions |
-| M2<br>Software Supply Chain Evidence | Partially implemented. Build and SBOM evidence verified in CI. Static-input, license-obligation and candidate-archive review remain open |
-| M3<br>SBOM Quality Assessment | Partially implemented. Local consistency checks verified. External profiles are pending |
-| M4<br>Continuous Conformance Assessment | Partially implemented. Catalogs, logs and record checks exist. Substantive assessment and genuine evidence are pending |
-| M5<br>Security and Enforcement | Partially implemented. CI scanning and CRA deadline simulation exist. Release monitoring and enforcement remain open |
-| M6<br>Interoperable Assurance | Planned. CDXA, SPDX 3.1 and synthetic private-policy demonstrations are pending |
-| M7<br>Verifiable Self-Certification | Partially implemented. Digest and archive checks exist. Authorization, signing and independent replay remain open |
-| M8<br>Integrated PoC Release | Partially implemented. Draft workflow exists. The target `v0.1.0-alpha.1` remains blocked |
+### What remains open
 
-Each milestone links its verification evidence, acceptance criteria and remaining research questions. [Detailed roadmap](docs/ROADMAP.md) · [Alpha acceptance criteria](docs/ALPHA-COMPLETION.md) · [Experimental findings](docs/FINDINGS.md)
+- Assessment against the OpenChain Telco SBOM Guide 1.2 draft, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three currently report `UNKNOWN`.
+- The mapping audit, substantive rules, GitHub operational evidence and all 69 item decisions
+- Monitoring of released revisions, exception tracking and corrective-action evidence
+- The CDXA and SPDX 3.1 exporters and a synthetic private-policy scenario
+- Authenticated authorization, signed status, independent replay and a reviewed release candidate
+
+### Possible next steps
+
+Work proceeds in milestone order toward `v0.1.0-alpha.1`. Candidate approaches include:
+
+- pinning the exact revisions of the SBOM guidelines
+- expressing substantive checklist rules in OPA/Rego
+- deriving both assurance exports from the same Gemara evaluation record
+- binding evidence with in-toto attestations so that a third party can replay the checks
+
+### Milestones
+
+| ID | Milestone | Experimental objective | Status |
+| --- | --- | --- | --- |
+| M1 | Development and CI baseline | Establish a repeatable build and CI workflow that preserves diagnostics | Implemented and verified in CI |
+| M2 | Software supply chain evidence | Generate source and build SBOMs and bind them to the distributed bytes | Partially implemented |
+| M3 | SBOM quality assessment | Evaluate SBOMs against SPDX and selected guidelines from OpenChain Telco, CISA and BSI | Partially implemented |
+| M4 | Continuous conformance assessment | Explore how Gemara and policy as code can support assessment against both standards | Partially implemented |
+| M5 | Security and enforcement | Explore vulnerability monitoring, enforcement, corrective actions and CRA-inspired workflows | Partially implemented |
+| M6 | Interoperable assurance | Investigate exchange of assessment information with CDXA and SPDX 3.1 | Planned |
+| M7 | Verifiable self-certification | Explore declaration generation, attestation and independent verification | Partially implemented |
+| M8 | Integrated PoC release | Integrate the workflows into a reproducible reference example | Partially implemented |
+
+The status reflects the progress of the experiment. It does not indicate conformance with a standard or readiness for operational use. A milestone may record limitations or unresolved questions even when its workflow ran successfully. [Detailed roadmap](docs/ROADMAP.md) · [Alpha acceptance criteria](docs/ALPHA-COMPLETION.md) · [Implementation status](docs/IMPLEMENTATION-STATUS.md)
+
+## Reference notes
+
+These notes record the reasoning behind design choices in this experiment. They are not general evaluations of the specifications.
+
+### Gemara and OSCAL
+
+| Aspect | Gemara v1.6.0 | NIST OSCAL v1.1.3 |
+| --- | --- | --- |
+| Scope | Layered model from guidance and controls to policy, evaluation, enforcement and audit | Control, implementation and assessment models, including catalogs, profiles, system security plans and assessment results |
+| Format | CUE schemas | XML, JSON and YAML with published schemas |
+| Maturity | Recent and still evolving | Established, with a broad ecosystem of tools and adopters |
+| Fit for the current trial | Control Catalogs and Evaluation Logs correspond directly to checklist entries and per-run CI results | Assessment results could represent similar information. The mapping is not yet studied |
+
+The experiment uses Gemara because its Control Catalog and Evaluation Log closely match the current scope, and CUE validation fits easily into CI. This choice does not imply that one specification is preferable to the other. Mapping the Gemara records to OSCAL is a possible interoperability study. [NIST OSCAL v1.1.3](https://github.com/usnistgov/OSCAL/tree/v1.1.3)
+
+### CDXA and SPDX 3.1
+
+| Aspect | CDXA in CycloneDX 1.7 | SPDX 3.1 RC1 |
+| --- | --- | --- |
+| Status | Published specification | Release candidate |
+| Relevant concepts | Declarations with targets, assessors, claims, evidence and attestations, and an affirmation where applicable | `Specification` and `Requirement`, with `RequirementVerification` in the Functional Safety profile |
+| Potential strength | Designed for statements of conformance to standards | Can link assurance information to software and SBOM elements in one RDF graph |
+| Open question | How to represent the scope and provenance of mixed technical and human evidence | Whether terms from a safety context can express general compliance evidence faithfully |
+| Role in this project | Planned exchange exporter | Planned experimental exporter |
+
+The two formats need not be mutually exclusive. Both planned exporters derive from the same Gemara evaluation and evidence records and do not make conformance decisions of their own, so that information lost in each mapping can be compared on the same data. [CycloneDX 1.7 schema](https://github.com/CycloneDX/specification/blob/1.7/schema/bom-1.7.schema.json) · [SPDX 3.1 RC1](https://spdx.github.io/spdx-spec/v3.1-RC1/)
+
+To make further use of SPDX 3, the following approaches could be considered:
+
+- link external assurance records to stable SPDX element identifiers and digests
+- map concepts to native SPDX 3.1 terms where the semantics fit
+- record gaps for concepts that need supplementary data, as input for discussion with the SPDX community
+
+In each case, an export should keep enough source references to reconstruct why a claim was mapped. [Research questions](docs/FINDINGS.md)
+
+### Public and non-public policies in organizations
+
+This project uses public examples and public-safe evidence only. In an organization, some policies, procedures and review records are likely to be confidential. One possible approach is outlined below.
+
+- Keep the controls and the public policy summary in the open, and refer to internal documents by identifier and digest.
+- Run the same collectors and evaluators in an access-controlled environment.
+- Publish a scoped summary, digests and signed attestations where disclosure is authorized.
+
+A recipient could then verify integrity and provenance within the disclosed scope, but full replay would still require access to the restricted inputs. The planned demonstration uses synthetic material only. [Trust boundaries](docs/HANDOFF.md#4-architecture-and-trust-boundaries)
 
 ## Feedback and contributions
 
-Feedback is welcome on evidence gaps, SBOM validation, reproducibility and mappings between models. For public issues, include the commit or CI run and steps to reproduce. Follow the DCO and REUSE requirements when contributing. Use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+Feedback is welcome on the information models, assessment methods, automation boundaries, interoperability and the limitations identified so far. For public issues, include the commit or CI run and the steps to reproduce. Follow the DCO and REUSE requirements when contributing, and use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors.
