@@ -2,8 +2,30 @@
 """Gather original license evidence and gate binary distribution on a bound human review."""
 import hashlib,json,shutil,sys,tarfile,datetime
 from pathlib import Path
-from binary import TARGET,sha,dump,executable_hashes
+from binary import TARGET,call,sha,dump,executable_hashes
 OUT=Path('output'); RECORD=Path('compliance/records/binary-review.json')
+
+
+def collect_toolchain_notices(sysroot, out):
+    """Copy installed Rust notices and retain their sysroot-relative origin."""
+    notices = sysroot / 'share/doc/rust'
+    files = []
+    for source in sorted(notices.rglob('*')):
+        if not source.is_file() or not source.name.startswith(('COPYRIGHT', 'LICENSE')):
+            continue
+        origin = source.relative_to(sysroot).as_posix()
+        label = hashlib.sha256(origin.encode()).hexdigest()[:12]
+        destination = out / 'third-party/rust-toolchain' / f'{label}-{source.name}'
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        files.append({
+            'origin': origin,
+            'path': destination.relative_to(out).as_posix(),
+            'sha256': sha(destination),
+        })
+    return files
+
+
 def collect():
     meta=json.loads((OUT/'cargo-metadata-target.json').read_text()); dest=OUT/'third-party'; dest.mkdir(exist_ok=True)
     inventory=[]
@@ -15,12 +37,17 @@ def collect():
             if f.is_file() and f.name.lower().startswith(('license','licence','copying','copyright','notice','authors','readme')):
                 shutil.copyfile(f,folder/f.name); files.append({'path':str((folder/f.name).relative_to(OUT)),'sha256':sha(f)})
         inventory.append({'name':p['name'],'version':p['version'],'license':p.get('license'),'source':p.get('source'),'files':files})
-    # Toolchain notices from the actual installed Rust distribution, if present.
-    import subprocess
-    sysroot=Path(subprocess.check_output(['rustc','--print','sysroot'],text=True).strip()); folder=dest/'rust-toolchain'; folder.mkdir(exist_ok=True)
-    for f in (sysroot/'share/doc/rust').glob('**/LICENSE*'):
-        if f.is_file(): shutil.copyfile(f,folder/(hashlib.sha256(str(f.relative_to(sysroot)).encode()).hexdigest()[:12]+'-'+f.name))
-    dump(OUT/'distribution-inventory.json',{'target':TARGET,'components':inventory,'toolchainFiles':[{'path':str(f.relative_to(OUT)),'sha256':sha(f)} for f in sorted(folder.iterdir())],'binary':{k:v for k,v in json.loads((OUT/'binary-info.json').read_text()).items() if k not in ('sha256','sha512','commit','size')},'lockSha256':sha(Path('Cargo.lock'))})
+    sysroot = Path(call('rustc', '--print', 'sysroot').strip())
+    info = json.loads((OUT / 'binary-info.json').read_text())
+    if call('rustc', '-Vv') != info['rustc']:
+        raise ValueError('Installed Rust toolchain differs from the binary evidence')
+    dump(OUT / 'distribution-inventory.json', {
+        'target': TARGET,
+        'components': inventory,
+        'toolchainFiles': collect_toolchain_notices(sysroot, OUT),
+        'binary': {key: value for key, value in info.items() if key not in ('sha256', 'sha512', 'commit', 'size')},
+        'lockSha256': sha(Path('Cargo.lock')),
+    })
 def gate():
     r=json.loads(RECORD.read_text()); inv=OUT/'distribution-inventory.json'; data=json.loads(inv.read_text());
     if r.get('decision')!='approved' or r.get('reviewer')!='TakashiNinjouji' or r.get('inventorySha256')!=sha(inv) or not r.get('rationale'): raise ValueError('Pending or stale binary obligations review')
@@ -46,7 +73,18 @@ def package():
     if any(info.get(algorithm) != value for algorithm, value in executable_hashes(b.read_bytes()).items()):
         raise ValueError('Executable changed since evidence collection')
     root=Path('.cache/package/selfcert-example'); shutil.rmtree(root,ignore_errors=True); root.mkdir(parents=True)
-    shutil.copy2(b,root/'selfcert-example'); shutil.copy2('LICENSE',root/'LICENSE'); shutil.copytree('LICENSES',root/'LICENSES'); shutil.copytree(OUT/'third-party',root/'third-party'); shutil.copy2(OUT/'sbom-binary.spdx.json',root/'sbom.spdx.json'); shutil.copy2(OUT/'binary-info.json',root/'build-info.json')
+    shutil.copy2(b,root/'selfcert-example'); shutil.copy2('LICENSE',root/'LICENSE'); shutil.copytree('LICENSES',root/'LICENSES'); shutil.copy2(OUT/'sbom-binary.spdx.json',root/'sbom.spdx.json'); shutil.copy2(OUT/'binary-info.json',root/'build-info.json')
+    inventory = json.loads((OUT / 'distribution-inventory.json').read_text())
+    notices = inventory['toolchainFiles'] + [
+        notice for component in inventory['components'] for notice in component['files']
+    ]
+    for notice in notices:
+        path = Path(notice['path'])
+        if not path.is_relative_to('third-party') or '..' in path.parts:
+            raise ValueError('Invalid third-party notice path')
+        destination = root / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(OUT / path, destination)
     (root/'SOURCE.md').write_text('Source: https://github.com/TakashiNinjouji/selfcert-example/tree/'+info['commit']+'\nSee reviewed obligations and accompanying third-party material.\n')
     for row in r['components']:
         for rel in row.get('additionalDeliverables',[]) if isinstance(row.get('additionalDeliverables'),list) else []:

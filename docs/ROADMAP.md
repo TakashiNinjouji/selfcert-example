@@ -16,7 +16,7 @@ Acceptance IDs refer to the [Alpha criteria](ALPHA-COMPLETION.md). Run and artif
 
 - **Objective.** Generate source and build SPDX 3.0.1 SBOMs and bind their scope to the compilation and the distributed bytes.
 - **Implementation.** Partially implemented. The pipeline collects Cargo, ELF, digest and license-document evidence. It compares locked package identities and edges, identifies embedded observations, and distinguishes external ELF links. A gated packaging path and archive verifier are present.
-- **Verification.** Both SBOMs passed the official SHACL model and local consistency checks. Main CI uploaded evidence after PR #2 merged. The local test suite rejected missing components and tampering. Archive verification used synthetic fixtures. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
+- **Verification.** Both SBOMs passed the official SHACL model and local consistency checks. Main CI uploaded evidence after PR #2 merged. A local follow-up captured two installed Rust notices and linked archive members and startup objects to a byte-identical diagnostic build. Archive verification used synthetic fixtures. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360) · [Distribution evidence](M2-DISTRIBUTION-EVIDENCE.md)
 - **Acceptance.** A02–A05, A18, A32–A33.
 - **Open questions.** Which Rust and native static linker inputs can be traced to the executable? Which original notices and source or other materials must accompany distribution? How can reviewers inspect an actual candidate under the existing distribution and release controls? [Binary review procedure](BINARY-RELEASE.md)
 

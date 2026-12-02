@@ -57,6 +57,15 @@ toolchain provides `COPYRIGHT-library.html`, which the `LICENSE*` collection
 pattern misses. The native and static inputs, actual third-party obligations
 and a reviewed candidate archive remain open. [Binary review procedure](BINARY-RELEASE.md)
 
+In the follow-up based on `1037754`, local collection captured two installed
+Rust notices, including `COPYRIGHT-library.html`, and the diagnostic map
+identified nonzero-sized input sections from 14 Rust archives and native
+startup objects. The diagnostic and normal x86-64 GNU executables matched
+byte for byte. The 21 Python tests, six technical checks, both SBOM SHACL
+and consistency checks, and four Gemara validations passed. Complete static
+composition, license selection and actual candidate review remain open.
+[M2 distribution evidence](M2-DISTRIBUTION-EVIDENCE.md)
+
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
