@@ -36,6 +36,12 @@ The application is deliberately trivial; the compliance pipeline is the research
 
 D02: licenses compatible with Apache-2.0 for the actual usage/linking/distribution; restrict approved set to real dependencies of this PoC. Initial provisional crate allowlist Apache-2.0 and MIT; consider Unicode-3.0 only if resolved dependencies require it and approved. No broad blanket compatibility claim. Native/toolchain review separate. D04: CRA-inspired security objectives and report simulation (section 7). D01, D03, D05, D08 as table above. These decisions were supplied by the maintainer in the design consultation, not independently authenticated Git records. A maintainer-authenticated commit/approval must bind the actual policy and delegation before real declarations can be emitted. Do not impersonate the maintainer or fabricate a DCO sign-off; agent commits should use authorized actual contributor identity. A maintainer may sign off their own commits after reviewing them.
 
+The [Version 1.0 policy draft](../POLICY.md#POL-SCOPE) captures the
+maintainer's updated scope decision: each merge to `main` is a source
+supply event, and support covers both the current `main` head and the
+latest published release. The table above preserves the earlier
+latest-release-only design. Adoption is recorded separately.
+
 ### 2.1 Persistent first-party human evidence (confirmed 2026-12-01)
 
 F01 responsibility for OSS license/security management; F02 ability to secure time, tools and funds; F03 self-assessed competence based on training/experience; F04 awareness of policy, objectives, roles and consequences; F05 access to legal expertise via legal consultation services of the bar association serving the maintainer's place of residence; F06 ability to assess security or obtain appropriate expert assistance. All six explicitly confirmed by maintainer. Next review target 2027-12-01; invalidate sooner on relevant role, competence, scope, policy or resource changes. Do not infer that an actual legal consultation occurred or that all 69 requirements are satisfied. Record role-specific competence and evidence; verify public badges as feasible. Preserve provenance of supplied assertions and bind them to adopted scope/policy; request only genuine missing factual confirmation.

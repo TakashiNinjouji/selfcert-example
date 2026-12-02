@@ -12,7 +12,32 @@ Local verification on the version change passed 57 Python tests, all six
 technical checks, the pinned Gemara validations and `actionlint`.
 `cargo metadata --locked` and both validated SPDX 3.0.1 SBOMs show the
 new package version. The local decision remained `BLOCKED` and
-`NOT_DECLARED`. GitHub Actions for this change has yet to run.
+`NOT_DECLARED`. The main push following PR #23 passed on `ec1d2b1`.
+[Main run 46862302826](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46862302826)
+
+## Policy revision draft
+
+Version 1.0 describes two supply tiers, role-holder participation,
+policy awareness, and pre-supply license and security review. It also
+defines the review, resource and evidence-retention procedures. The
+draft follows up on [PR #20](https://github.com/TakashiNinjouji/selfcert-example/pull/20).
+Adoption is pending in OC-5230-01 and OC-18974-01. All 69 answers remain
+`pending`.
+
+Before adoption, the maintainer must confirm the pre-supply process,
+choose durable storage for supply records and confirm how failed checks
+will keep a PR unmerged or a release unpublished. GitHub currently
+requires a passing `evaluate` check for merges. Durable per-supply
+records and automatic stops based on available resources are pending.
+[Procedures](../compliance/PROCEDURES.md) · [Settings observations](FINDINGS.md#two-tier-supply-policy)
+
+Local validation on the policy draft passed 57 Python tests
+(`python -m unittest discover -s tests -v`), standalone `reuse lint`,
+the six checks in `python scripts/run_checks.py`, four pinned Gemara
+validations and `actionlint`. `python scripts/assess_checklist.py --as-of
+2026-12-02` still reported 69 pending answers. The decision remained
+`BLOCKED` and `NOT_DECLARED`. The draft's GitHub `evaluate` result is
+pending a push.
 
 ## M1 development and CI baseline
 

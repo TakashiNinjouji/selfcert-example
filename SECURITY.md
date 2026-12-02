@@ -1,3 +1,16 @@
 # Security policy
 
-Only the latest published release is supported; before the first release the current main revision is the development target. Report vulnerabilities privately via GitHub Security > Report a vulnerability. Do not include confidential details in public issues. The maintainer must enable and verify the private reporting channel. Scan every six hours and on changes; monitoring of the actual released revision is a separate acceptance criterion. Record awareness time, affected versions, severity, exploitation, decision, evidence, treatment, deadlines and notification. See policies/automation.json for triage and remediation targets. These targets are not a guaranteed service level. CRA Article 14 reporting deadlines are simulated only; no regulatory report is submitted. Do not publish a release with an untriaged vulnerability, failed scan or unresolved distribution obligation. Notify affected users through advisories when warranted. No claim of CRA compliance or absence of vulnerabilities is made.
+## Supported software
+
+The [policy](POLICY.md#POL-SCOPE) defines the supported source as the current
+`main` head and the supported release as the latest published release and
+its supplied assets.
+
+## Reporting and disclosure
+
+Report known or newly discovered vulnerabilities privately under **Security →
+Report a vulnerability**. Keep confidential details out of public issues.
+Notify affected users when they need to act, and coordinate disclosure to
+protect reporters and sensitive information.
+
+CRA reporting is simulated. The project makes no claim of CRA compliance.

@@ -1,21 +1,104 @@
 # Open source license compliance and security assurance policy
 
-Status: proposed for maintainer adoption. This is a personal project, not an employer program.
+Version 1.0. This version takes effect when the maintainer records its adoption in the reviews of OC-5230-01 and OC-18974-01 in compliance/records/assessments.json.
 
-## Scope and ownership
-The program covers the source and x86_64-unknown-linux-gnu binary distribution of selfcert-example, its Cargo dependencies, and the repository's development, compliance and security processes. Binary publication requires target-specific inventory, native dependency review, original notices and fulfillment of all distribution obligations. No raw executable is uploaded before approval. Changes to distribution, participants, platforms or dependencies trigger scope review. The maintainer, Takashi Ninjouji (@TakashiNinjouji), is accountable for approval, implementation, inquiries, records, risk decisions and conformance. Contributors become program participants when assigned a compliance-affecting role. The maintainer records roles, available time and resources, skills and awareness before assigning duties. If resources or competence are inadequate, suspend release and seek assistance.
+The policy documents are this file and [SECURITY.md](SECURITY.md). See the
+[program procedures](compliance/PROCEDURES.md) for implementation.
 
-## License compliance
-Project code uses Apache-2.0. Dependencies must be compatible with distribution of the project under Apache-2.0 in their actual use. The conservative preapproved list is Apache-2.0 and MIT (initial crate-only allowlist; extend only after actual dependency review); this is not an exhaustive legal compatibility determination. For OR expressions choose and document an allowed alternative; for AND satisfy every obligation. Unknown licenses, exceptions and unapproved expressions require review before release. Review actual license texts, copyright and notices, patent terms, restrictions, source or attribution obligations, and modifications; metadata alone is insufficient. Preserve upstream notices and license texts, document modifications and provide required source or other artifacts. Use REUSE for project-owned files; preserve third-party ownership. Generate and review a locked dependency inventory and SPDX 3 JSON-LD on each change. Record approval, selected license and obligations for each release. No distribution of incompatible combinations. For legal matters, when needed use legal consultation offered by the bar association in the maintainer's place of residence; confirm relevant expertise or seek referral before proceeding.
+<a id="POL-PURPOSE"></a>
+
+## Purpose and objectives
+
+To contribute to the sustainable development of the open source ecosystem, the project respects open source license compliance and security assurance and develops and distributes its software transparently.
+
+- **O1** Supply software only after its license obligations are met.
+- **O2** Supply software only after known vulnerabilities are triaged and treated within the policy targets.
+- **O3** Publish the policy, assessment results and public-safe evidence so third parties can verify them.
+
+<a id="POL-SCOPE"></a>
+
+## Supplied software
+
+- Each merge to `main` supplies a source revision. Support covers the current head.
+- Published GitHub releases supply source archives and, when approved, a distribution archive containing the `x86_64-unknown-linux-gnu` executable. Support covers the latest published release, and [binary distribution obligations](docs/BINARY-RELEASE.md) apply when a binary is distributed.
+
+Other branches, pull requests, superseded main revisions, draft releases,
+ordinary CI artifacts and other targets fall outside this program's supply
+scope. Review and record any change to that scope.
+
+<a id="POL-ROLES"></a>
+
+## Program roles
+
+The maintainer is accountable for the program and currently holds all its
+roles. Participants are people assigned a program role, and other
+contributors follow the [contribution guide](CONTRIBUTING.md).
+
+<a id="POL-AWARENESS"></a>
+
+## Awareness
+
+Participants confirm their understanding of the policy, objectives, roles,
+expected contributions and consequences before taking a role and after each
+policy revision. Propose policy changes through a pull request.
+
+<a id="POL-CONSEQUENCES"></a>
+
+## Consequences and corrective action
+
+Stop an affected merge or release and withhold or withdraw the declaration
+when program conditions are unmet. Correct or withdraw affected supplied
+software, notify users when warranted, and record deviations, exceptions
+and corrective actions.
+
+<a id="POL-LICENSE"></a>
+
+## License obligations
+
+Meet applicable license obligations before supplying software. Consult the
+[preapproved crate license candidates](policies/automation.json), review
+other terms before supply, and exclude incompatible combinations.
+
+<a id="POL-CONTRIBUTION"></a>
+
+## Upstream contributions
+
+Prefer upstream fixes for this project, follow the upstream license and
+contribution rules, protect confidential information, and report undisclosed
+vulnerabilities through the upstream security channel. Record the upstream
+link or the reason for retaining a change locally.
+
+<a id="POL-SECURITY"></a>
 
 ## Security assurance
-Identify threats for the CLI, dependencies, build runner and release process; review untrusted input, dependency tampering, CI credentials and artifact integrity. Run tests, REUSE, cargo-deny, cargo-audit and SBOM validation on changes and every six hours. Track vulnerabilities from RustSec, GitHub advisories and reports; scan supported source revisions after release using their lockfiles. Record affected versions, severity, exploitability, decisions, rationale, owner and corrective action in the vulnerability register or private advisory. Do not publish with unresolved risks unless documented review establishes acceptable treatment; the initial CI deliberately blocks all audit failures. Notify affected users through GitHub advisories or release notes when warranted. Share SBOM, relevant risk and remediation information, with appropriate redactions. See SECURITY.md.
 
-## Inquiries and remediation
-Monitor GitHub Issues and private vulnerability reporting. Acknowledge within seven days as a target, assess and assign ownership, obtain legal or security expertise as needed, correct or withdraw affected releases, notify reporters and record closure. Do not disclose confidential reports. Record policy deviations and corrective actions; no silent exceptions.
+Monitor the sources in the [procedures](compliance/PROCEDURES.md) and notify
+users when supported software is affected and they need to act. Only the
+maintainer may accept risk, with the scope, rationale and expiry recorded.
+Response targets describe operating objectives.
 
-## Participation and competence
-Before taking a role, read POLICY.md, CONTRIBUTING.md and SECURITY.md; acknowledge objectives, duties and consequences (blocked release or removal of approval authority). The maintainer assesses role-specific competence using training, practical review and experience and records it. Review annually and on role or process changes. Training links alone do not prove competence or awareness.
+<a id="POL-INQUIRIES"></a>
 
-## Evidence and review
-Archive release source revision, Cargo.lock, component records, license selections, notices, SBOM, scan outputs, approvals and risk decisions in durable release records (not only expiring CI artifacts). Retain for at least three years after last offer or longer if obligations require. Preserve sensitive evidence privately. Track evaluation pass rate, unresolved findings, time to triage and review date; record corrective actions and review outcomes. Review program conformance at least annually and no later than 18 months, and after material change. Use both official OpenChain checklists. Self-certification requires actual evidence for every applicable requirement and a valid maintainer delegation and automated affirmation; release publication remains manually approved. CI does not grant third-party certification. No employer endorsement is implied.
+## Inquiries
+
+Use the [public issue tracker](https://github.com/TakashiNinjouji/selfcert-example/issues)
+for license inquiries and the [private reporting channel](SECURITY.md#reporting-and-disclosure)
+for known or newly discovered vulnerabilities.
+
+<a id="POL-RECORDS"></a>
+
+## Records and retention
+
+Keep durable evidence for each supply event and retain it for the period
+defined in the procedures, measured from the last supply. A `main`
+revision's last supply is when the next revision replaces it.
+
+<a id="POL-REVIEW"></a>
+
+## Review and resources
+
+Review the program on the schedule in the procedures and after material
+changes, using the measures defined there. At each review, the maintainer
+checks whether time, tools and funding are adequate and seeks legal or
+security expertise as needed. Suspend supply if a resource shortfall or
+maintainer absence prevents the required work, and notify users when warranted.
