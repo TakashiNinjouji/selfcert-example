@@ -1,22 +1,23 @@
 # PoC implementation status
 
-Status through PR #42 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #47 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## Current figures
 
-Figures from the main run after PR #42 on `78a8f5a`, unless stated otherwise.
+Figures from the main run after PR #47 on `c5c7927`, unless stated otherwise.
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 46967205980](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980) |
+| Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 46992956569](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46992956569) |
 | Items `Unknown` | OC-5230-33 and OC-18974-34, the completeness affirmations | Same run |
 | Items `Failed` | 0 | Same run |
 | Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](../compliance/checklist.json) |
 | Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
-| Decision | `NOT_DECLARED`, release `BLOCKED` with two blockers: authorization verification and independent verification | Same run |
+| Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](../scripts/decision.py) |
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
-| Monitoring record | First record from a manual run on `main`, 2026-12-02T20:36:27Z; no scheduled run since 2026-12-01 | [Run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) |
-| Python tests | 100 passed | Same run |
+| Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
+| Gemara documents | L2 and L5 used by the evaluation; L1, L3 and L6 exported for reference and validated against the pinned experimental schemas | Same run |
+| Python tests | 118 passed | Same run |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
@@ -162,6 +163,23 @@ example does not attest. In the run below, its skipped `attest` job did
 not require these permissions from a caller that grants `contents: read`.
 Signing through the kit workflow, called with `attest: true` from another
 repository, is unverified.
+
+## Gemara reference exports (M4)
+
+`kit/evaluate/catalog.py` now generates a Gemara Guidance Catalog with one
+guideline per checklist question in two groups, one for each standard,
+and links each of the 69 controls to its guideline. `kit/export/gemara.py`
+writes the project's Policy and an Enforcement Log on each evaluation.
+The Policy has 69 assessment plans, the maintainer review method, eight
+technical-check methods, the release and declaration gates, and 11
+assessment requirement modifications for project-specific instructions.
+The Enforcement Log records both gates as `Enforced`, each citing the two
+open completeness items. The Guidance Catalog, Policy and Enforcement Log
+schemas are experimental in Gemara v1.6.0, so the evaluation and the
+decision do not read these documents. In CI on the branch and on `main`
+after PR #47, all three passed the pinned CUE validation in this
+repository and in the kit example, 118 Python tests passed and the result
+stayed at 67 of 69. [Main run 46992956569](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46992956569) · [Feedback drafts](GEMARA-FEEDBACK.md)
 
 ## Signed evaluation of main (M7)
 

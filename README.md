@@ -18,16 +18,16 @@ On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Pa
 
 ### Overview
 
-The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents, and "local" marks project-specific formats.
+The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents that the evaluation uses, and "local" marks project-specific formats. L1, L3 and L6 are also exported to Gemara documents for reference.
 
 ```mermaid
 flowchart LR
     subgraph define["Define"]
         direction TB
         OC["OpenChain 5230 + 18974<br/>34 + 35 checklist questions"]
-        L1["L1 Guidance · local<br/>69 entries"]
+        L1["L1 Guidance · local<br/>+ Gemara export, experimental"]
         L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist"]
-        L3["L3 Policy · local<br/>POLICY.md, parameters"]
+        L3["L3 Policy · local<br/>+ Gemara export, experimental"]
         OC --> L1 --> L2 --> L3
     end
     subgraph act["Act"]
@@ -40,7 +40,7 @@ flowchart LR
     subgraph evaluate["Evaluate"]
         direction TB
         L5["L5 Evaluation Log · Gemara<br/>Passed, Failed or Unknown"]
-        L6["L6 Enforcement · local<br/>merge gate, release BLOCKED"]
+        L6["L6 Enforcement · local<br/>+ Gemara export, experimental"]
         L5 --> L6
     end
     subgraph attest["Attest"]
@@ -68,6 +68,7 @@ flowchart LR
 | Reusable kit | Checklist index, Gemara checklist catalog, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](kit/), [selfcert.yml](.github/workflows/selfcert.yml) |
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
 | Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
+| Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](kit/guidance/), [kit/export/gemara.py](kit/export/gemara.py) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
 | Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
 | SBOM generation | SPDX 3.0.1 source and build SBOMs, SHACL validation | [scripts/export.py](scripts/export.py), [scripts/binary.py](scripts/binary.py), [scripts/validate.py](scripts/validate.py) |
@@ -101,7 +102,7 @@ Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/
 
 ### How Gemara is used
 
-Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
+Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](kit/README.md#gemara-exports) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
 The diagram traces one entry that combines technical checks with a human review.
 
@@ -143,7 +144,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 ### Current challenges
 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
-- Only the Control Catalogs (L2) and the Evaluation Logs (L5) use native Gemara schemas, which are stable in v1.6.0. Guidance, policy and enforcement use local formats because the corresponding Gemara schemas are experimental. Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
+- The evaluation reads only the Control Catalogs (L2) and writes the Evaluation Logs (L5), whose schemas are stable in v1.6.0. Guidance, policy and enforcement stay in local formats and are exported to the experimental Gemara schemas for reference. The export found gaps between those schemas and this use. [Feedback drafts](docs/GEMARA-FEEDBACK.md) Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
 - 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
@@ -158,6 +159,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - Maintainer reviews for 67 of the 69 items, each bound to the digests of the reviewed files, with the merge gate and the supply records in operation
 - Append-only supply and monitoring records on the `evidence` branch, and a signed evaluation of every push to `main`. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980)
 - A CycloneDX 1.7 attestation export of all 69 items, validated against the pinned schema
+- Reference exports of the guidance (L1), the policy (L3) and the gates (L6) to Gemara v1.6.0, validated against the pinned experimental schemas
 - A fail-closed decision report, a local digest manifest and an archive verifier tested with synthetic fixtures
 - A CRA-inspired deadline calculation that runs on synthetic events only
 
@@ -165,7 +167,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 
 - Assessment against the published OpenChain Telco SBOM Guide 1.2, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three results remain `UNKNOWN`. [Profile verification plan](docs/M3-PROFILE-BASELINES.md)
 - The mapping audit, substantive rules and the two completeness affirmations
-- A working six-hour schedule. GitHub has not started a scheduled run since 2026-12-01, so monitoring currently relies on manual runs. [Findings](docs/FINDINGS.md)
+- A reliable six-hour schedule. GitHub started the first scheduled run on 2026-12-02 at 21:41 UTC, more than a day after the schedule was added. Manual monitoring runs on `main` remain the fallback. [First scheduled run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) · [Findings](docs/FINDINGS.md)
 - Monitoring of released revisions, exception tracking and corrective-action evidence
 - The SPDX 3.1 exporter and a synthetic private-policy scenario
 - Authenticated authorization, independent verification outside CI and a reviewed release candidate
@@ -209,7 +211,7 @@ These notes record the reasoning behind design choices in this experiment. They 
 | Maturity | Recent and still evolving. Each schema has a lifecycle status. In v1.6.0 the Control Catalog, Threat Catalog and Evaluation Log are stable, and the Guidance Catalog, Policy, Enforcement Log, Audit Log and Mapping Document are experimental | Established, with a broad ecosystem of tools and adopters. v1.2.3 is a patch release from August 2026 that mainly updates dependencies |
 | Fit for the current trial | Control Catalogs and Evaluation Logs correspond directly to checklist entries and per-run CI results, and both are stable schemas | Assessment results could represent per-run results, and control mappings could relate checklist entries to other catalogs. The mapping is not yet studied |
 
-The experiment uses Gemara because its Control Catalog and Evaluation Log closely match the current scope, and CUE validation fits easily into CI. Gemara v1.6.0 also defines Guidance Catalog, Policy and Enforcement Log schemas, but they are experimental, so the trial keeps L1, L3 and L6 in local formats. This choice does not imply that one specification is preferable to the other. Possible correspondences for an interoperability study are the Gemara Control Catalog and the OSCAL catalog, the Evaluation Log and assessment results, and the Mapping Document and control mapping. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [NIST OSCAL v1.2.3](https://github.com/usnistgov/OSCAL/tree/v1.2.3) · [OSCAL v1.2.3 model reference](https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/)
+The experiment uses Gemara because its Control Catalog and Evaluation Log closely match the current scope, and CUE validation fits easily into CI. Gemara v1.6.0 also defines Guidance Catalog, Policy and Enforcement Log schemas, but they are experimental, so the trial keeps L1, L3 and L6 in local formats and exports them to those schemas for reference only. This choice does not imply that one specification is preferable to the other. Possible correspondences for an interoperability study are the Gemara Control Catalog and the OSCAL catalog, the Evaluation Log and assessment results, and the Mapping Document and control mapping. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [NIST OSCAL v1.2.3](https://github.com/usnistgov/OSCAL/tree/v1.2.3) · [OSCAL v1.2.3 model reference](https://pages.nist.gov/OSCAL-Reference/models/v1.2.3/)
 
 ### CDXA and SPDX 3.1
 

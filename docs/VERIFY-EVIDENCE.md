@@ -77,7 +77,8 @@ or if no verified signature names the commit and run.
   evaluations, have no signature.
 - The record is written before the `attest` job runs. If signing fails,
   the record still names the attestation, and step 3 fails.
-- The scheduled workflow has not run since 2026-12-01. A maintainer can
+- GitHub started the first scheduled run on 2026-12-02 at 21:41 UTC,
+  more than a day after the schedule was added. A maintainer can also
   start the same monitoring by hand with `workflow_dispatch` and
   `monitor: true` on `main`. Its record keeps `run.event` as
   `workflow_dispatch` and `run.ref` as `refs/heads/main`, and is signed

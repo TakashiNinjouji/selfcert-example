@@ -48,7 +48,7 @@ beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo
 - The `evidence-ledger` ruleset blocks deleting the `evidence` branch and rewriting its history. A new commit can still change or remove an existing record. The `supply` and `monitor` checks and the verifier now walk the branch history and fail if any commit modified, deleted or retyped a file under `records/` or merged another history, and they report `Unknown` when the history is shallow. The check detects such a change afterwards but does not prevent it, and it relies on the ruleset to keep earlier commits in place. Both jobs with `contents: write` can push to the branch, and a repository administrator can change the ruleset itself.
 - The decision always reports `releaseStatus` as `BLOCKED` and lists the unimplemented trust features as blockers. The packaging step, which requires `READY`, therefore cannot run in the current design.
 - The first recorded reviews, dated in the maintainer's local date in Japan, were evaluated as future-dated by a runner still on the previous UTC date. The evaluator now takes today's date in the time zone set in `selfcert.json`.
-- The workflow defines a six-hour schedule, but GitHub reported no scheduled run of it from 2026-12-01 to 2026-12-03. Monitoring that relies on the schedule has therefore produced no record yet, and the `monitor` check stays `Unknown`.
+- The workflow defines a six-hour schedule, but GitHub started no scheduled run of it from its addition on 2026-12-01 until 2026-12-02 at 21:41 UTC. That first run came at an unscheduled minute, about 75 minutes after a merge that changed the workflow file, and wrote and signed a monitoring record. Whether the change re-registered the schedule is not established. [First scheduled run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754)
 - The schedule was in the workflow file from the first commit on 2026-12-01, the workflow is `active`, and the cron expression is valid, yet the REST API listed no `schedule` run for the four expected times on 2026-12-02. GitHub documents that scheduled runs can be delayed or dropped under load, but four misses in a row suggest the schedule was not registered. That remains an inference: the repository's Actions settings could not be read from the development environment, and the API shows no registration state. A manual `workflow_dispatch` run with `monitor: true` on `main` now runs the same release observation and writes a monitoring record that names its event. The `monitor` check accepts it in place of a scheduled record, so a passed check no longer shows that the schedule works. Whether a manual run satisfies the documented procedure is a maintainer decision.
 - The maintainer allowed manual monitoring runs by adding one sentence to `compliance/PROCEDURES.md`. Because 33 items cite that file as a whole, the change returned all 31 of its `yes` reviews to `Unknown` until they were re-recorded. Digests per file make any change visible, but they cannot tell a one-sentence change in one section from a rewrite, so the cost of a re-review grows with the number of items that cite a file.
 - A signature on the evaluation of `main` shows which repository, workflow and commit produced the files and that they are unchanged. It does not show that the maintainer reviews are adequate. Records written before signing, and records of failed evaluations, have no signature. The record is written before signing, so a failed signing leaves a record that names a missing attestation. With no scheduled run since 2026-12-01, signatures on monitoring records cannot be checked yet. [Verification steps](VERIFY-EVIDENCE.md)
@@ -74,6 +74,21 @@ times change on every run. In the same CI run, the sample's `asOf` was
 2026-12-03 in `Asia/Tokyo` and the minimal example's was 2026-12-02,
 because the template sets no time zone.
 [Kit export mapping](../kit/export/CDXA.md)
+
+## Gemara reference exports
+
+Generating the Guidance Catalog, Policy and Enforcement Log from the
+existing records passed the pinned experimental schemas on the first CI
+run, without changing any result. The exports exposed four gaps between
+the schemas and this use. Mapping entries name an entry ID with
+`reference-id`, while single mappings use `entry-id`. An assessment plan
+cannot refer to an evaluation method defined in the same Policy, so the
+review method is repeated in all 69 plans. The Policy has no place for
+parameters shared by all plans, so the review age limit appears as text.
+An enforcement action must cite at least one evaluation result, so a gate
+held by a reason outside the evaluation, such as unimplemented
+authorization checks, can only cite unrelated entries.
+[Feedback drafts](GEMARA-FEEDBACK.md)
 
 ## Two-tier supply policy
 
