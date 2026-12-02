@@ -3,7 +3,7 @@ Keep the Rust example minimal. Preserve Apache-2.0 and REUSE metadata. Never fab
 
 Read [the engineering handoff](docs/HANDOFF.md) for the design and
 [implementation status](docs/IMPLEMENTATION-STATUS.md) for verified progress.
-Work in milestone order toward `v0.1.0-alpha.1`. Follow the DCO requirements in
+Work in milestone order toward `v0.1.0-poc.1`. Follow the DCO requirements in
 [CONTRIBUTING.md](CONTRIBUTING.md). Use only genuine contributor sign-offs.
 
 Use the checked-in Cargo.lock and rust-toolchain.toml. Follow the local setup
