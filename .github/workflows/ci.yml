@@ -13,6 +13,10 @@ on:
         description: Sign reviewed candidate and create an unpublished draft prerelease
         type: boolean
         default: false
+      monitor:
+        description: Run the scheduled monitoring now and record it on the evidence branch (main only)
+        type: boolean
+        default: false
   schedule:
     - cron: '17 */6 * * *'
 permissions:
@@ -83,7 +87,7 @@ jobs:
       - name: Summarize CI link evidence
         run: python scripts/link_evidence.py --public-report output/link-evidence.json
       - name: Observe the latest published release
-        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.monitor)) }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/monitor_release.py
@@ -139,8 +143,9 @@ jobs:
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,
-    # including runs whose evaluation failed.
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    # including runs whose evaluation failed. A manual monitoring run on
+    # main is recorded with its own event name.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.monitor)) }}
     needs: evaluate
     runs-on: ubuntu-24.04
     permissions:
@@ -166,12 +171,12 @@ jobs:
       - name: Append record
         env:
           SELFCERT_EVALUATION_RESULT: ${{ needs.evaluate.result }}
-        run: python3 scripts/supply_records.py append --kind ${{ github.event_name == 'schedule' && 'monitor' || 'supply' }}
+        run: python3 scripts/supply_records.py append --kind ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.monitor)) && 'monitor' || 'supply' }}
 
   attest:
     # Sign the evaluation that the ledger recorded. A separate job, so that
     # a signing failure leaves the record in place.
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.monitor)) }}
     needs: [evaluate, ledger]
     runs-on: ubuntu-24.04
     permissions:

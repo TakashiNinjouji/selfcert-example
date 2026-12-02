@@ -188,7 +188,9 @@ for that yet. Besides `ledger`, the `draft` job also holds
 Two non-gating technical checks read the branch. `supply` requires a
 record for the currently supplied `main` revision whose lockfile digest
 matches Git and whose evaluation passed. `monitor` requires a passed
-scheduled scan record from the last 24 hours. Both report `Unknown` until
+monitoring record from the last 24 hours, written by a scheduled run or
+by a manual `workflow_dispatch` run with `monitor: true` on `main`.
+Records from other events or refs do not count. Both report `Unknown` until
 the first records exist, and they do not block merges. A record that
 cannot be read or has an unexpected schema or kind fails both checks. Eleven items that previously cited the empty
 `releases.json` or `vulnerabilities.json` now combine a review of the
