@@ -1,0 +1,81 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "supply",
+  "commit": "e40e89683d644671777e2d203f6826626740bfbe",
+  "recordedAt": "2026-12-02T19:15:44Z",
+  "run": {
+    "id": "46949051272",
+    "event": "push",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46949051272"
+  },
+  "evaluation": {
+    "result": "success"
+  },
+  "lockfileSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+  "digests": {
+    "Cargo.lock": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+    "cargo-metadata.json": "ddc146137c16653bc1a9b0806ad5133a48f97be09dcc3bae4e2af0275fdd9bad",
+    "sbom-source.spdx.json": "9905b964869ed06f1f16e221eee9ef1f1238b3c7ef5d908af8ba4115f2a7d0ec",
+    "sbom-binary.spdx.json": "41ee7998d8d035b3bb5e7f8b5b07d8636fb1169dc637efb477c1af9fab235a01",
+    "development-audit.json": "b35169969293edece0033c3a1291913b0a46fb2da6e8fbf5eb140cbc7ea9c372",
+    "audit.log": "186d97b79cf9a2b357207bc3e33122ea06f65a1a673ea3e7dd6702c765d204a2",
+    "distribution-inventory.json": "d37ea43535e609d5e335e43abe74c891ceb281d2b1e53cd20fdb2456b0253c60",
+    "gemara-evaluation.json": "993c29b1b2a92c6c68e53b2fdcac0995808f3a6f2ed0391d468b30be7ed1faad",
+    "gemara-checklist-evaluation.json": "782fc42bc6f2e23767da194f95289b02079e845d77a9d482fb334646c1259f8c",
+    "readiness.json": "ef5ae57919cd64a76c7ac853b3eed6f81fee9db7414192d981b2a33e1621bf76",
+    "decision.json": "d8c18a1c34fdc15b2fcaab502e60d5d49df82f0b2db7d7df9b5d4a40cbfcd9c1",
+    "selfcert.cdxa.json": "ddd7a31bd31763cddd3bb7273a8e8133bc6660dacffbe4ed7179ca54e2798a80"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 0
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 127
+    }
+  ],
+  "advisoryDatabaseCommit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+  "checklist": {
+    "technicalResult": "Passed",
+    "coverage": {
+      "5230": {
+        "Passed": 32,
+        "Failed": 0,
+        "Unknown": 2
+      },
+      "18974": {
+        "Passed": 31,
+        "Failed": 0,
+        "Unknown": 4
+      }
+    },
+    "pending": 6,
+    "status": "NOT_DECLARED"
+  }
+}
