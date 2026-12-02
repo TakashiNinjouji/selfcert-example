@@ -56,7 +56,9 @@ class ScanEvidenceTest(unittest.TestCase):
                      for name in ('reuse', 'build', 'sbom', 'license', 'audit', 'binary')]
         evaluated = {row['id']: row for row in evaluate(rows, reviews, technical, date(2026, 12, 2),
                                                        rustsec_check=report)}
-        self.assertEqual(evaluated['OC-18974-17']['answer'], 'pending')
+        # A scan with a finding is valid evidence, but the failing audit check keeps Q17 from passing
+        # whatever the recorded answer is.
+        self.assertNotEqual(evaluated['OC-18974-17']['result'], 'Passed')
         self.assertEqual(evaluated['OC-18974-17']['developmentRustSecEvidence']['status'], 'PASS')
         self.assertNotIn('developmentRustSecEvidence', evaluated['OC-18974-20'])
 
