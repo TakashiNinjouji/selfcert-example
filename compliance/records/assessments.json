@@ -141,7 +141,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes.",
+    "rationale": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -149,7 +149,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -158,7 +158,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program.",
+    "rationale": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -166,7 +166,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -175,7 +175,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision.",
+    "rationale": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -187,7 +187,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -196,11 +196,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised.",
+    "rationale": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "compliance/records/operations.json",
@@ -213,11 +213,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure.",
+    "rationale": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -269,7 +269,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments.",
+    "rationale": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -277,7 +277,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -286,11 +286,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal.",
+    "rationale": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -299,11 +299,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply.",
+    "rationale": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -312,11 +312,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+    "rationale": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -325,11 +325,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate.",
+    "rationale": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "docs/BINARY-RELEASE.md",
@@ -342,11 +342,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them.",
+    "rationale": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -355,11 +355,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply.",
+    "rationale": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "POLICY.md",
@@ -376,11 +376,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices.",
+    "rationale": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -389,11 +389,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record.",
+    "rationale": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -402,11 +402,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record.",
+    "rationale": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -415,11 +415,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software.",
+    "rationale": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "docs/BINARY-RELEASE.md",
@@ -432,11 +432,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence.",
+    "rationale": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "docs/BINARY-RELEASE.md",
@@ -466,7 +466,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally.",
+    "rationale": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "CONTRIBUTING.md",
@@ -474,7 +474,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -697,7 +697,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions.",
+    "rationale": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -705,7 +705,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -714,11 +714,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures define four metrics, and the operations record holds their first dated measurement.",
+    "rationale": "The procedures define four metrics, and the operations record holds their first dated measurement. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "compliance/records/operations.json",
@@ -761,7 +761,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record.",
+    "rationale": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "SECURITY.md",
@@ -769,7 +769,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -778,7 +778,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure.",
+    "rationale": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "SECURITY.md",
@@ -786,7 +786,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -795,7 +795,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act.",
+    "rationale": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "SECURITY.md",
@@ -803,7 +803,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -829,11 +829,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record.",
+    "rationale": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -842,11 +842,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record.",
+    "rationale": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -855,11 +855,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels.",
+    "rationale": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       },
       {
         "path": "SECURITY.md",
@@ -889,7 +889,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details.",
+    "rationale": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "SECURITY.md",
@@ -897,7 +897,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -949,7 +949,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments.",
+    "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "POLICY.md",
@@ -957,7 +957,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -966,11 +966,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision.",
+    "rationale": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -979,11 +979,11 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+    "rationale": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
@@ -992,7 +992,7 @@
     "answer": "yes",
     "reviewer": "TakashiNinjouji",
     "reviewedAt": "2026-12-03",
-    "rationale": "The procedures require tracking each finding to closure and checking fixes before closing it.",
+    "rationale": "The procedures require tracking each finding to closure and checking fixes before closing it. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
     "evidence": [
       {
         "path": "SECURITY.md",
@@ -1000,7 +1000,7 @@
       },
       {
         "path": "compliance/PROCEDURES.md",
-        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
       }
     ]
   },
