@@ -47,6 +47,10 @@ completed reviews. Both results are `UNKNOWN` on the empty real history.
 - **Acceptance.** A06–A07, A14–A17, A19.
 - **Open questions.** Do local fields preserve the meaning and applicability of each original question? Which reviews can be reused after an input changes? How should inaccessible operational evidence be recorded?
 
+The Q17 check binds one development RustSec report to its exact checkout.
+The maintainer still reviews detection coverage and the method used.
+[Q17 scan evidence](M4-VULNERABILITY-DETECTION.md)
+
 ## M5 Security and Enforcement
 
 - **Objective.** Monitor supported releases and route findings, expired evidence and unresolved issues through traceable enforcement and recovery.

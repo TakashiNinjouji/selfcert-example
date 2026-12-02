@@ -1,4 +1,6 @@
 import json, subprocess, pathlib, os, sys, datetime, hashlib
+from scan_evidence import collect_development_audit
+
 P=pathlib.Path('output'); P.mkdir(exist_ok=True)
 def dump(n,obj): (P/n).write_text(json.dumps(obj,indent=2)+'\n')
 def run(name,cmd):
@@ -17,7 +19,7 @@ checks.append(run('build', ['bash', '-ec',
     'test "$(target/x86_64-unknown-linux-gnu/debug/selfcert-example)" = \'{"message":"Hello, world!"}\'']))
 checks.append(run('sbom',['bash','-ec','cargo metadata --locked --format-version 1 > output/cargo-metadata.json; cp Cargo.lock output/; python scripts/export.py output/cargo-metadata.json > output/sbom-source.spdx.json; python scripts/validate.py output/sbom-source.spdx.json .cache/context.jsonld .cache/model.ttl']))
 checks.append(run('license',['cargo','deny','check','licenses']))
-checks.append(run('audit',['cargo','audit','--json']))
+checks.append(collect_development_audit(pathlib.Path('.'), P))
 checks.append(run('binary',['bash','-ec', 'cargo auditable build --release --locked --target x86_64-unknown-linux-gnu && test "$(target/x86_64-unknown-linux-gnu/release/selfcert-example)" = \'{"message":"Hello, world!"}\' && cargo metadata --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu > output/cargo-metadata-target.json && python scripts/binary.py && python scripts/validate.py output/sbom-binary.spdx.json .cache/context.jsonld .cache/model.ttl && python scripts/distribution.py collect']))
 dump('technical-results.json',checks)
 cat=json.loads(pathlib.Path('compliance/gemara-controls.json').read_text())

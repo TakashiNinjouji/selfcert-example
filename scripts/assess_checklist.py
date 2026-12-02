@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from review_dates import QUESTIONS, check_dates
+from scan_evidence import review_development_audit
 
 ROOT = Path('.').resolve()
 OUT = ROOT / 'output'
@@ -23,7 +24,7 @@ def has_standard(records, standard):
         for record in records
     )
 
-def evaluate(rows, reviews, technical, today):
+def evaluate(rows, reviews, technical, today, *, rustsec_check=None):
     expected = {f'OC-{s}-{i:02}' for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)}
     for data in (rows, reviews):
         if len(data) != len(expected) or {x['id'] for x in data} != expected:
@@ -51,7 +52,10 @@ def evaluate(rows, reviews, technical, today):
         for name in row['technicalChecks']:
             if checks.get(name) != 0:
                 issues.append('Technical check not successful: '+name)
+        is_q17 = row['id'] == 'OC-18974-17'
         if answer == 'yes':
+            if is_q17 and (rustsec_check or {}).get('status') != 'PASS':
+                issues.append('Missing verified development RustSec evidence')
             if date_check is not None and date_check['status'] != 'PASS':
                 issues.append('Completed conformance review date check: ' + date_check['status'])
             if review.get('reviewer') != 'TakashiNinjouji' or not str(review.get('rationale') or '').strip():
@@ -110,6 +114,8 @@ def evaluate(rows, reviews, technical, today):
         result = {**row, 'answer': answer, 'result': status, 'issues': issues, 'review': review}
         if date_check is not None:
             result['completedReviewDates'] = date_check
+        if is_q17 and rustsec_check is not None:
+            result['developmentRustSecEvidence'] = rustsec_check
         results.append(result)
     for s in ('5230','18974'):
         complete = next(x for x in results if x['id'] == {'5230':'OC-5230-33','18974':'OC-18974-34'}[s])
@@ -125,7 +131,8 @@ def main():
     rows=read('compliance/checklist.json'); reviews=read('compliance/records/assessments.json'); technical=read('output/technical-results.json')
     now = dt.datetime.now(dt.timezone.utc)
     as_of = args.as_of or now.date()
-    results = evaluate(rows, reviews, technical, as_of)
+    rustsec_check = review_development_audit(ROOT, OUT, technical)
+    results = evaluate(rows, reviews, technical, as_of, rustsec_check=rustsec_check)
     counts={s:{k:sum(x['standard']==s and x['result']==k for x in results) for k in ('Passed','Failed','Unknown')} for s in ('5230','18974')}
     readiness={'asOf': as_of.isoformat(), 'status':'NOT_DECLARED','readiness':'READY_FOR_FINAL_REVIEW' if all(x['result']=='Passed' for x in results) and all(t['exit']==0 for t in technical) else 'NOT_READY','technicalResult':'Passed' if all(t['exit']==0 for t in technical) else 'Failed','pending':sum(x['result']!='Passed' for x in results),'coverage':counts,'checklist':results}
     (OUT/'readiness.json').write_text(json.dumps(readiness,indent=2)+'\n')

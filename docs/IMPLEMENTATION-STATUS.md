@@ -25,6 +25,16 @@ completed with zero Rust unit tests. Both SPDX SBOMs passed SHACL validation,
 both Gemara catalogs and evaluation logs passed CUE validation, and the
 evidence manifest verified. These are results from the M1 revision.
 
+## CI after PRs #12–#14
+
+PRs #12–#14 are merged. The push run for `e8463c7` succeeded and GitHub
+listed `compliance-evidence` artifact `15574007832` for that commit.
+The archive download returned HTTP 403 from this environment.
+The run and artifact metadata were verified. No scheduled run was listed
+after PR #14. The local `python scripts/monitor_release.py` returned
+`NO_TARGET` against the actual repository.
+[Push run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46817093364) · [Artifact](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46817093364/artifacts/15574007832)
+
 ## M2 build and SBOM evidence
 
 The source SBOM covers the lock-resolved Cargo graph. The build SBOM retains
@@ -106,6 +116,15 @@ saved `output/release-monitor.json`. The 31 Python tests and six technical
 checks passed locally. The workflow passed `actionlint`. The scheduled
 path and an actual released-revision scan remain unverified.
 [Release monitor](M5-RELEASE-MONITOR.md)
+
+The Q17 development RustSec binding check passed locally on `e8463c7`
+with `NO_FINDINGS`. The 43 Python tests and all six technical checks
+passed. Run `python scripts/run_checks.py` followed by
+`python scripts/assess_checklist.py --as-of 2026-12-02` and inspect
+`output/development-audit.json` and `output/readiness.json`. All human
+answers are still `pending`. Published-revision scans and detection coverage
+of supplied software remain open.
+[Q17 evidence check](M4-VULNERABILITY-DETECTION.md)
 
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
