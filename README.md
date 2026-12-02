@@ -117,7 +117,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 
 ### What remains open
 
-- Assessment against the OpenChain Telco SBOM Guide 1.2 draft, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three currently report `UNKNOWN`.
+- Assessment against the published OpenChain Telco SBOM Guide 1.2, the CISA 2026 Minimum Elements and BSI TR-03183-2 v2.1.0. All three results remain `UNKNOWN`. [Profile verification plan](docs/M3-PROFILE-BASELINES.md)
 - The mapping audit, substantive rules, GitHub operational evidence and all 69 item decisions
 - Monitoring of released revisions, exception tracking and corrective-action evidence
 - The CDXA and SPDX 3.1 exporters and a synthetic private-policy scenario
