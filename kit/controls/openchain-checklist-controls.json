@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "id": "SELFCERT-CHECKLIST",
+    "id": "OPENCHAIN-SELFCERT",
     "type": "ControlCatalog",
     "gemara-version": "1.6.0",
-    "description": "Project-specific assessment controls mapped one-to-one to OpenChain checklist ordinals",
+    "description": "One control per question of the OpenChain ISO/IEC 5230 and ISO/IEC 18974 self-certification checklists. Paraphrased; the official checklists remain authoritative.",
     "author": {
-      "id": "selfcert-example",
+      "id": "selfcert-kit",
       "name": "selfcert-example contributors",
       "type": "Human"
     },
@@ -13,16 +13,16 @@
       {
         "id": "project",
         "title": "Project",
-        "description": "Source distribution and CI checks"
+        "description": "Supplied software and the program that governs it"
       }
     ]
   },
-  "title": "OpenChain checklist coverage",
+  "title": "OpenChain self-certification checklist controls",
   "groups": [
     {
       "id": "project",
       "title": "Project",
-      "description": "Source distribution and CI checks"
+      "description": "Supplied software and the program that governs it"
     }
   ],
   "controls": [
@@ -199,13 +199,13 @@
     {
       "id": "OC-5230-11",
       "title": "Scope statement",
-      "objective": "Approve the source distribution boundaries and exclusions",
+      "objective": "Approve the scope statement, including supplied software boundaries and exclusions",
       "group": "project",
       "state": "Active",
       "assessment-requirements": [
         {
           "id": "OC-5230-11-01",
-          "text": "Approve the source distribution boundaries and exclusions",
+          "text": "Approve the scope statement, including supplied software boundaries and exclusions",
           "applicability": [
             "project"
           ],
@@ -301,13 +301,13 @@
     {
       "id": "OC-5230-17",
       "title": "Legal expertise",
-      "objective": "Confirm bar association consultation route and access to suitable legal expertise",
+      "objective": "Confirm access to suitable legal expertise and the escalation route",
       "group": "project",
       "state": "Active",
       "assessment-requirements": [
         {
           "id": "OC-5230-17-01",
-          "text": "Confirm bar association consultation route and access to suitable legal expertise",
+          "text": "Confirm access to suitable legal expertise and the escalation route",
           "applicability": [
             "project"
           ],
@@ -375,7 +375,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-21-01",
-          "text": "Inspect actual release component records against locked dependencies and archive Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Inspect actual release component records against locked dependencies and archive",
           "applicability": [
             "project"
           ],
@@ -392,7 +392,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-22-01",
-          "text": "Review binary distribution safeguards even when distribution is not planned Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Review binary distribution safeguards even when distribution is not planned",
           "applicability": [
             "project"
           ],
@@ -426,7 +426,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-24-01",
-          "text": "Review integration scenarios and additional obligations Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Review integration scenarios and additional obligations",
           "applicability": [
             "project"
           ],
@@ -477,7 +477,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-27-01",
-          "text": "Inspect attribution procedure and actual notices; REUSE alone is insufficient Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Inspect attribution procedure and actual notices; REUSE alone is insufficient",
           "applicability": [
             "project"
           ],
@@ -494,7 +494,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-28-01",
-          "text": "Review artifact preparation and delivery procedure Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Review artifact preparation and delivery procedure",
           "applicability": [
             "project"
           ],
@@ -511,7 +511,7 @@
       "assessment-requirements": [
         {
           "id": "OC-5230-29-01",
-          "text": "Review archive retention and retrieval procedure Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Review archive retention and retrieval procedure",
           "applicability": [
             "project"
           ],
@@ -862,13 +862,13 @@
     {
       "id": "OC-18974-16",
       "title": "Threat identification",
-      "objective": "Review threat model and residual risks for supplied source and CI",
+      "objective": "Review the threat model and residual risks for the supplied software and its build and release process",
       "group": "project",
       "state": "Active",
       "assessment-requirements": [
         {
           "id": "OC-18974-16-01",
-          "text": "Review threat model and residual risks for supplied source and CI",
+          "text": "Review the threat model and residual risks for the supplied software and its build and release process",
           "applicability": [
             "project"
           ],
@@ -930,13 +930,13 @@
     {
       "id": "OC-18974-20",
       "title": "Post-release monitoring",
-      "objective": "Verify monitoring of all supported supplied revisions, not just current main",
+      "objective": "Verify monitoring of all supported supplied software",
       "group": "project",
       "state": "Active",
       "assessment-requirements": [
         {
           "id": "OC-18974-20-01",
-          "text": "Verify monitoring of all supported supplied revisions, not just current main",
+          "text": "Verify monitoring of all supported supplied software",
           "applicability": [
             "project"
           ],
@@ -953,7 +953,7 @@
       "assessment-requirements": [
         {
           "id": "OC-18974-21-01",
-          "text": "Review repeated security tests and release checks; build alone is insufficient Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Review repeated security tests and release checks; build alone is insufficient",
           "applicability": [
             "project"
           ],
@@ -1123,7 +1123,7 @@
       "assessment-requirements": [
         {
           "id": "OC-18974-31-01",
-          "text": "Inspect component records and actual archive Review target-specific GNU binary inventory and distribution evidence.",
+          "text": "Inspect component records and actual archive",
           "applicability": [
             "project"
           ],

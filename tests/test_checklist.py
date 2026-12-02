@@ -8,7 +8,7 @@ import assess_checklist as a
 
 class Checklist(unittest.TestCase):
     def setUp(self):
-        self.rows=a.read('compliance/checklist.json');self.reviews=a.read('compliance/records/assessments.json');self.tech=[{'id':i,'exit':0} for i in ['reuse','build','sbom','license','audit','binary']];self.today=dt.date(2026,12,1)
+        self.rows=a.load_rows();self.reviews=a.read('compliance/records/assessments.json');self.tech=[{'id':i,'exit':0} for i in ['reuse','build','sbom','license','audit','binary']];self.today=dt.date(2026,12,1)
     def test_all_pending(self):
         r=a.evaluate(self.rows,self.reviews,self.tech,self.today);self.assertEqual(len(r),69);self.assertTrue(all(x['result']=='Unknown' for x in r))
     def test_missing(self):
