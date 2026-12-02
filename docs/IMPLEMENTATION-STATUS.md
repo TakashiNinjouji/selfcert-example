@@ -82,19 +82,32 @@ signing with independent verification.
 `scripts/supply_records.py` builds a public-safe record of digests and
 results from each evaluation. On a push to `main` the `ledger` job appends
 a supply record to the `evidence` branch, and the six-hour schedule
-appends a monitoring record. The job holds `contents: write` and never
-runs for pull requests. Records are added as new files and never changed.
+appends a monitoring record. The job also runs when `evaluate` failed. It
+then reads the `ci-diagnostics` artifact instead of `compliance-evidence`.
+Each record states the evaluation result and the SHA-256 of `Cargo.lock`
+taken from Git. The job holds `contents: write` and never runs for pull
+requests. A cancelled run writes no record.
+
+The script only adds new files. The `evidence-ledger` ruleset blocks
+deleting the branch and rewriting its history. It does not stop a later
+commit from changing or removing an existing record, and nothing checks
+for that yet. Besides `ledger`, the `draft` job also holds
+`contents: write`.
 
 Two non-gating technical checks read the branch. `supply` requires a
 record for the currently supplied `main` revision whose lockfile digest
-matches Git. `monitor` requires a scheduled scan record from the last
-24 hours. Both report `Unknown` until the first records exist, and they
-do not block merges. Eleven items that previously cited the empty
+matches Git and whose evaluation passed. `monitor` requires a passed
+scheduled scan record from the last 24 hours. Both report `Unknown` until
+the first records exist, and they do not block merges. A record that
+cannot be read or has an unexpected schema or kind fails both checks. Eleven items that previously cited the empty
 `releases.json` or `vulnerabilities.json` now combine a review of the
 procedures with these checks, so a growing record does not invalidate
 reviews. The checklist now has 54 manual and 15 hybrid items. A local
-trial against a temporary Git remote created the branch, appended both
-record kinds and passed both checks.
+trial against a temporary Git remote created the branch and appended a
+failed supply record and a passed monitoring record. `supply` then
+failed with the recorded evaluation result, and `monitor` passed. After
+an unreadable file was added to the branch, both checks failed and named
+it.
 [Kit](../kit/README.md)
 
 ## CI tool cache (M1)

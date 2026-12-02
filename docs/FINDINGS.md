@@ -43,8 +43,9 @@ beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo
 - A SHACL pass establishes that the data passed the model's constraints. The local checks compare specified claims against build evidence. Telco, CISA and BSI requirements still need separate applicability and content checks.
 - Gemara schema validation checks record structure. Program evidence still requires substantive review.
 - The digest manifest can detect changed bytes relative to its recorded values. Verifying provenance and authorization requires separate trust and replay checks. The currently tested archive examples are synthetic.
-- For an operational record cited by a `yes` answer, the evaluator originally only rejected a file with every field empty, so one filled field satisfied every item that cited the file. The mapping can now name the fields each item requires. Nine of the ten items that cite `operations.json` name a field. The items that cite `releases.json` still use the weaker check until supply records exist.
-- The policy applies binary obligations only when a binary is distributed. The mapping now adds `binary-review.json` as evidence only under the `binaryDistributed` condition. Four procedure items cite the binary release procedure instead, and four items that need actual component records remain blocked by the empty release record.
+- For an operational record cited by a `yes` answer, the evaluator originally only rejected a file with every field empty, so one filled field satisfied every item that cited the file. The mapping can now name the fields each item requires. Nine of the ten items that cite `operations.json` name a field. No item cites `releases.json` any longer. Items that need supply or monitoring records use the `supply` and `monitor` checks instead.
+- The policy applies binary obligations only when a binary is distributed. The mapping now adds `binary-review.json` as evidence only under the `binaryDistributed` condition. Four procedure items cite the binary release procedure instead. The four items that need actual component records rely on the `supply` check, which reports `Unknown` until supply records exist.
+- The `evidence-ledger` ruleset blocks deleting the `evidence` branch and rewriting its history. A new commit can still change or remove an existing record, and no check compares the branch with its earlier state. Both jobs with `contents: write` can push to the branch, and a repository administrator can change the ruleset itself.
 - The decision always reports `releaseStatus` as `BLOCKED` and lists the unimplemented trust features as blockers. The packaging step, which requires `READY`, therefore cannot run in the current design.
 - On a cache hit, CI uses tool binaries built by an earlier run instead of rebuilding them. The cache key binds the runner image, the toolchain and the pinned versions. The bootstrap log records the SHA-256 of each tool binary, but no step compares it with an expected value. Their integrity relies on GitHub's cache scoping, under which a pull request can read `main` caches but cannot write them.
 
@@ -67,7 +68,10 @@ It requires zero approving reviews. The API also reported private
 vulnerability reporting as enabled. These are repository settings.
 The pipeline has no collector for them, and the setting alone supplies
 no reporting or response history.
-[Ruleset](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rulesets/28547585) · [Effective branch rules](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rules/branches/main) · [Private reporting setting](https://api.github.com/repos/TakashiNinjouji/selfcert-example/private-vulnerability-reporting)
+On 2026-12-03 JST, the API also reported `evidence-ledger` as active on
+`refs/heads/evidence` with no bypass actors. It blocks deletion and
+non-fast-forward updates only.
+[Ruleset](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rulesets/28547585) · [Evidence ruleset](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rulesets/28578486) · [Effective branch rules](https://api.github.com/repos/TakashiNinjouji/selfcert-example/rules/branches/main) · [Private reporting setting](https://api.github.com/repos/TakashiNinjouji/selfcert-example/private-vulnerability-reporting)
 
 The evaluators do not read `support` or `reviewMonths` in
 `policies/automation.json`. The workflow defines its schedule in YAML,

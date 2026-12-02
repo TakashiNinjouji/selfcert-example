@@ -83,9 +83,9 @@ The diagram traces one entry that combines technical checks with a human review.
 flowchart TD
     Q["OpenChain ISO/IEC 5230 checklist<br/>question 21"] --> E["OC-5230-21 · Component records<br/>method: hybrid"]
     E --> C["Gemara checklist control<br/>requirement OC-5230-21-01"]
-    C --> TC["Technical checks in CI<br/>sbom, binary"]
+    C --> TC["Technical checks in CI<br/>sbom, binary, supply"]
     C --> RV["Maintainer review record<br/>answer, reviewer, rationale, date"]
-    RV --> EV["Reviewed evidence with SHA-256<br/>releases.json, binary-review.json"]
+    RV --> EV["Reviewed evidence with SHA-256<br/>PROCEDURES.md, binary-review.json if distributed"]
     TC --> R["Evaluation result<br/>Passed, Failed or Unknown"]
     RV --> R
     EV --> R
