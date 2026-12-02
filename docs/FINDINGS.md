@@ -31,6 +31,11 @@ as Tool elements. Both SHACL-valid documents passed local tool linkage and
 version checks against the scripts' SHA-256 digests.
 [Generator measurements](M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)
 
+The Cargo profile follow-up compared registry PURLs and directed dependency
+edges in both actual SBOMs. These comparisons establish consistency for the
+resolved Cargo graph. The binary inventory still needs coverage evidence
+beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
+
 ## Identified limitations
 
 - GNU ELF direct links and embedded Cargo observations leave the full runtime closure and actual linked static composition unresolved. The license documents collected for a component still require review against its role in distribution.
