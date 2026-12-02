@@ -501,11 +501,16 @@
   },
   {
     "id": "OC-5230-34",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The 5230 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+    "evidence": [
+      {
+        "path": "compliance/records/conformance.json",
+        "sha256": "a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+      }
+    ]
   },
   {
     "id": "OC-18974-01",
@@ -804,11 +809,20 @@
   },
   {
     "id": "OC-18974-20",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Supported supplied revisions are the head of main; no release has been published. main is evaluated on every change, and the same workflow observes the latest release on schedule or, when the schedule does not run, by a manual run on main. The monitor check confirms a passed monitoring record within 24 hours.",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      },
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+      }
+    ]
   },
   {
     "id": "OC-18974-21",
@@ -992,11 +1006,16 @@
   },
   {
     "id": "OC-18974-33",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Scan outcomes, including runs with no findings, are kept on the evidence branch with the checked revision and advisory database revision, as the procedures require. No vulnerability has required action or a no-action decision so far.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+      }
+    ]
   },
   {
     "id": "OC-18974-34",
@@ -1008,10 +1027,15 @@
   },
   {
     "id": "OC-18974-35",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The 18974 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+    "evidence": [
+      {
+        "path": "compliance/records/conformance.json",
+        "sha256": "a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+      }
+    ]
   }
 ]
