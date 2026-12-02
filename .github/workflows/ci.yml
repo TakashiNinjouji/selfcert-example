@@ -31,6 +31,10 @@ jobs:
         with:
           go-version: '1.26.11'
           cache: false
+      - name: Identify runner image
+        id: runner_image
+        shell: bash
+        run: echo "id=${ImageOS:?ImageOS is not set}" >> "$GITHUB_OUTPUT"
       - name: Restore Cargo tools
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
@@ -41,7 +45,7 @@ jobs:
             ~/.cargo/bin/rust-audit-info
             ~/.cargo/.crates.toml
             ~/.cargo/.crates2.json
-          key: cargo-tools-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'scripts/bootstrap-ci.sh') }}
+          key: cargo-tools-${{ runner.os }}-${{ runner.arch }}-${{ steps.runner_image.outputs.id }}-${{ hashFiles('rust-toolchain.toml', 'scripts/bootstrap-ci.sh') }}
       - name: Install tools
         shell: bash
         run: |

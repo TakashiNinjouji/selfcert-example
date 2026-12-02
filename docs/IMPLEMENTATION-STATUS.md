@@ -88,13 +88,20 @@ evaluation step took 9 seconds.
 [Run 46899249033](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46899249033)
 
 The workflow now restores the four Cargo tools from the GitHub Actions
-cache. The cache key covers the runner OS, `rust-toolchain.toml` and
-`scripts/bootstrap-ci.sh`, which pins the tool versions. The bootstrap
-still runs `cargo install --locked` for each tool. A local test showed
-that this skips an already installed version, exits 0 and logs the
-version. Push events now run only on `main`, so a pull request runs the
-workflow once per commit instead of twice. The cache step has not yet
-run in GitHub Actions, and the time saved has not been measured.
+cache. The cache key covers the runner OS, architecture and image,
+`rust-toolchain.toml` and `scripts/bootstrap-ci.sh`, which pins the tool
+versions. The bootstrap still runs `cargo install --locked` for each
+tool. A local test showed that this skips an already installed version,
+exits 0 and logs the version. The bootstrap then logs the SHA-256 of
+each tool binary in `output/bootstrap.log`. Push events now run only on
+`main`, so a pull request runs the workflow once per commit instead of
+twice.
+
+In the first PR #29 run on `d86b776`, the cache was not found. Installing
+tools took 277 seconds, the job took 5 minutes 11 seconds, and a
+12.43 MiB cache was saved. That run used the earlier key without the
+architecture and image. A run with a cache hit has not yet been measured.
+[Run 46905837184](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46905837184)
 
 ## M1 development and CI baseline
 
