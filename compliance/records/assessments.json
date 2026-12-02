@@ -1,11 +1,16 @@
 [
   {
     "id": "OC-5230-01",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Adopted POLICY.md version 1.0 as the license compliance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      }
+    ]
   },
   {
     "id": "OC-5230-02",
@@ -211,11 +216,20 @@
   },
   {
     "id": "OC-5230-22",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "docs/BINARY-RELEASE.md",
+        "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+      }
+    ]
   },
   {
     "id": "OC-5230-23",
@@ -232,11 +246,24 @@
   },
   {
     "id": "OC-5230-24",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "docs/BINARY-RELEASE.md",
+        "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+      }
+    ]
   },
   {
     "id": "OC-5230-25",
@@ -269,19 +296,37 @@
   },
   {
     "id": "OC-5230-28",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "docs/BINARY-RELEASE.md",
+        "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+      }
+    ]
   },
   {
     "id": "OC-5230-29",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence.",
+    "evidence": [
+      {
+        "path": "compliance/PROCEDURES.md",
+        "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+      },
+      {
+        "path": "docs/BINARY-RELEASE.md",
+        "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+      }
+    ]
   },
   {
     "id": "OC-5230-30",
@@ -343,11 +388,20 @@
   },
   {
     "id": "OC-18974-01",
-    "answer": "pending",
-    "reviewer": null,
-    "reviewedAt": null,
-    "rationale": null,
-    "evidence": []
+    "answer": "yes",
+    "reviewer": "TakashiNinjouji",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Adopted POLICY.md version 1.0 and SECURITY.md as the security assurance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+      },
+      {
+        "path": "SECURITY.md",
+        "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+      }
+    ]
   },
   {
     "id": "OC-18974-02",

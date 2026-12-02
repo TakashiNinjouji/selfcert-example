@@ -15,16 +15,19 @@ new package version. The local decision remained `BLOCKED` and
 `NOT_DECLARED`. The main push following PR #23 passed on `ec1d2b1`.
 [Main run 46862302826](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46862302826)
 
-## Policy version 1.0 (not adopted)
+## Policy version 1.0
 
 Version 1.0 describes two supply tiers, role-holder participation,
 policy awareness, and pre-supply license and security review. It also
 defines the review, resource and evidence-retention procedures.
-Adoption is pending in OC-5230-01 and OC-18974-01. On 2026-12-03 the
-maintainer answered `yes` for 17 items whose evidence is the policy, the
-procedures, `SECURITY.md` and `CONTRIBUTING.md`, with a rationale and the
-digests of the reviewed files. A local evaluation on that date reported
-those 17 items `Passed`. The other 52 answers remain `pending`.
+On 2026-12-03 the maintainer answered `yes` for 17 items whose evidence is
+the policy, the procedures, `SECURITY.md` and `CONTRIBUTING.md`, with a
+rationale and the digests of the reviewed files. Later that day, with the
+supply records and the merge gate in operation, the maintainer adopted
+version 1.0 in OC-5230-01 and OC-18974-01 and answered `yes` for the four
+binary procedure items. A local evaluation reported these 23 items
+`Passed`. The other 46 answers remain `pending`. Participant awareness of
+version 1.0 is recorded separately.
 
 Before adoption, the maintainer must confirm the pre-supply process,
 choose durable storage for supply records and confirm how failed checks
