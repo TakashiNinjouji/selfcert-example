@@ -1,0 +1,2360 @@
+{
+  "asOf": "2026-12-03",
+  "status": "NOT_DECLARED",
+  "readiness": "NOT_READY",
+  "technicalResult": "Passed",
+  "pending": 6,
+  "coverage": {
+    "5230": {
+      "Passed": 32,
+      "Failed": 0,
+      "Unknown": 2
+    },
+    "18974": {
+      "Passed": 31,
+      "Failed": 0,
+      "Unknown": 4
+    }
+  },
+  "checklist": [
+    {
+      "id": "OC-5230-01",
+      "standard": "5230",
+      "checklistOrdinal": 1,
+      "summary": "License policy",
+      "instruction": "Approve the license policy for the defined program",
+      "candidateEvidence": [
+        "POLICY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-01",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "Adopted POLICY.md version 1.0 as the license compliance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-02",
+      "standard": "5230",
+      "checklistOrdinal": 2,
+      "summary": "Policy communication",
+      "instruction": "Check onboarding and notification records for every participant",
+      "candidateEvidence": [
+        "POLICY.md",
+        "CONTRIBUTING.md",
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-02",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-AWARENESS and CONTRIBUTING.md communicate the policy, and the participant register records the maintainer's acknowledgement of version 1.0 on 2026-12-03.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+          },
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-03",
+      "standard": "5230",
+      "checklistOrdinal": 3,
+      "summary": "Role assignment",
+      "instruction": "Confirm all compliance duties have assigned owners",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "POLICY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-03",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-ROLES assigns all program roles to the maintainer, and the participant register lists those roles.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-04",
+      "standard": "5230",
+      "checklistOrdinal": 4,
+      "summary": "Required competencies",
+      "instruction": "Review role-specific skills and criteria",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "compliance/TRAINING.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-04",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register lists the required competencies, and TRAINING.md maps each to its basis.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "compliance/TRAINING.md",
+            "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-05",
+      "standard": "5230",
+      "checklistOrdinal": 5,
+      "summary": "Competence assessment",
+      "instruction": "Assess each participant against those criteria using actual work and training",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "compliance/TRAINING.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-05",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records the maintainer's dated self-assessment of each competence against TRAINING.md.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "compliance/TRAINING.md",
+            "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-06",
+      "standard": "5230",
+      "checklistOrdinal": 6,
+      "summary": "Policy awareness",
+      "instruction": "Confirm each participant knows the policy and its location",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-06",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the policy and its location for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-07",
+      "standard": "5230",
+      "checklistOrdinal": 7,
+      "summary": "Objective awareness",
+      "instruction": "Confirm each participant acknowledges program objectives",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-07",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of objectives O1 to O3 for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-08",
+      "standard": "5230",
+      "checklistOrdinal": 8,
+      "summary": "Expected contributions",
+      "instruction": "Confirm each participant acknowledges expected duties",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-08",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the expected contributions for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-09",
+      "standard": "5230",
+      "checklistOrdinal": 9,
+      "summary": "Consequences awareness",
+      "instruction": "Confirm each participant understands consequences of noncompliance",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-09",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-10",
+      "standard": "5230",
+      "checklistOrdinal": 10,
+      "summary": "Scope process",
+      "instruction": "Review triggers and decision process for scope changes",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-10",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-11",
+      "standard": "5230",
+      "checklistOrdinal": 11,
+      "summary": "Scope statement",
+      "instruction": "Approve the scope statement, including supplied software boundaries and exclusions",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-11",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-12",
+      "standard": "5230",
+      "checklistOrdinal": 12,
+      "summary": "Rights and obligations review",
+      "instruction": "Review actual dependency license texts, rights and obligations and chosen alternatives",
+      "candidateEvidence": [
+        "POLICY.md",
+        "deny.toml",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "license",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-12",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "deny.toml",
+            "sha256": "80ff0a4347a4c6c7880e1ab4a893126b0f12f52f1cbd073429fb4ab6ba39b9e8"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-13",
+      "standard": "5230",
+      "checklistOrdinal": 13,
+      "summary": "Public inquiry channel",
+      "instruction": "Test public inquiry channel and record outcome",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "channelTests"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-13",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-14",
+      "standard": "5230",
+      "checklistOrdinal": 14,
+      "summary": "Inquiry response",
+      "instruction": "Review inquiry handling and escalation procedure",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-14",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-15",
+      "standard": "5230",
+      "checklistOrdinal": 15,
+      "summary": "Named role holders",
+      "instruction": "Confirm named role holders and current assignments",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-15",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register names the maintainer and the roles held.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-16",
+      "standard": "5230",
+      "checklistOrdinal": 16,
+      "summary": "Staffing and funding",
+      "instruction": "Confirm sufficient time and funding for operation and escalation",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-16",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records the dated assessment that time, tools and funding are sufficient, and the action if they are not.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-17",
+      "standard": "5230",
+      "checklistOrdinal": 17,
+      "summary": "Legal expertise",
+      "instruction": "Confirm bar association consultation route and access to suitable legal expertise",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "legalExpertiseConfirmation"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-17",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The operations record confirms access to the legal consultation service of the bar association serving the maintainer's residence. No consultation has taken place.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-18",
+      "standard": "5230",
+      "checklistOrdinal": 18,
+      "summary": "Internal responsibilities",
+      "instruction": "Confirm responsibility and escalation assignments",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-18",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-19",
+      "standard": "5230",
+      "checklistOrdinal": 19,
+      "summary": "Noncompliance remediation",
+      "instruction": "Review correction, withdrawal and closure procedure",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-19",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-20",
+      "standard": "5230",
+      "checklistOrdinal": 20,
+      "summary": "Component review and archive process",
+      "instruction": "Review component inventory, approval and archive procedure",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-20",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-21",
+      "standard": "5230",
+      "checklistOrdinal": 21,
+      "summary": "Component records",
+      "instruction": "Inspect actual release component records against locked dependencies and archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "sbom",
+        "binary",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-21",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-22",
+      "standard": "5230",
+      "checklistOrdinal": 22,
+      "summary": "Binary distribution procedure",
+      "instruction": "Review binary distribution safeguards even when distribution is not planned. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "docs/BINARY-RELEASE.md"
+      ],
+      "technicalChecks": [
+        "binary"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-22",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "docs/BINARY-RELEASE.md",
+            "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-23",
+      "standard": "5230",
+      "checklistOrdinal": 23,
+      "summary": "Source distribution procedure",
+      "instruction": "Review source distribution obligations and delivery checklist",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-23",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-24",
+      "standard": "5230",
+      "checklistOrdinal": 24,
+      "summary": "Integration obligations",
+      "instruction": "Review integration scenarios and additional obligations. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "POLICY.md",
+        "docs/BINARY-RELEASE.md"
+      ],
+      "technicalChecks": [
+        "binary"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-24",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "docs/BINARY-RELEASE.md",
+            "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-25",
+      "standard": "5230",
+      "checklistOrdinal": 25,
+      "summary": "Modified OSS",
+      "instruction": "Review modification detection and upstream notice preservation",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-25",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-26",
+      "standard": "5230",
+      "checklistOrdinal": 26,
+      "summary": "Incompatible combinations",
+      "instruction": "Review incompatible combinations and actual dependency license selection",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "license",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-26",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-27",
+      "standard": "5230",
+      "checklistOrdinal": 27,
+      "summary": "Attribution",
+      "instruction": "Inspect attribution procedure and actual notices; REUSE alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "reuse",
+        "binary",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-27",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-28",
+      "standard": "5230",
+      "checklistOrdinal": 28,
+      "summary": "Compliance artifact delivery",
+      "instruction": "Review artifact preparation and delivery procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "docs/BINARY-RELEASE.md"
+      ],
+      "technicalChecks": [
+        "binary"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-28",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "docs/BINARY-RELEASE.md",
+            "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-29",
+      "standard": "5230",
+      "checklistOrdinal": 29,
+      "summary": "Artifact retention",
+      "instruction": "Review archive retention and retrieval procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "docs/BINARY-RELEASE.md"
+      ],
+      "technicalChecks": [
+        "binary"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-29",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "docs/BINARY-RELEASE.md",
+            "sha256": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-30",
+      "standard": "5230",
+      "checklistOrdinal": 30,
+      "summary": "Upstream contribution policy",
+      "instruction": "Approve upstream contribution policy",
+      "candidateEvidence": [
+        "POLICY.md",
+        "CONTRIBUTING.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-30",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-CONTRIBUTION governs contributions to other projects made for this project, and CONTRIBUTING.md refers to it.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-31",
+      "standard": "5230",
+      "checklistOrdinal": 31,
+      "summary": "Contribution procedure",
+      "instruction": "Review upstream approval, rights and recordkeeping procedure",
+      "candidateEvidence": [
+        "CONTRIBUTING.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-31",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally.",
+        "evidence": [
+          {
+            "path": "CONTRIBUTING.md",
+            "sha256": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-32",
+      "standard": "5230",
+      "checklistOrdinal": 32,
+      "summary": "Contribution awareness",
+      "instruction": "Confirm participant awareness of contribution policy",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-32",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the upstream contribution policy for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-5230-33",
+      "standard": "5230",
+      "checklistOrdinal": 33,
+      "summary": "Completeness affirmation",
+      "instruction": "Confirm complete program evidence and dated maintainer affirmation",
+      "candidateEvidence": [
+        "compliance/records/conformance.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-33",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "OC-5230-34",
+      "standard": "5230",
+      "checklistOrdinal": 34,
+      "summary": "Periodic conformance review",
+      "instruction": "Verify dated review for this standard and next review no later than 18 months",
+      "candidateEvidence": [
+        "compliance/records/conformance.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [],
+      "review": {
+        "id": "OC-5230-34",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      },
+      "completedReviewDates": {
+        "reference": "OpenChain 5230:2020, section 6, Q34",
+        "asOf": "2026-12-03",
+        "completedDates": [],
+        "status": "UNKNOWN",
+        "checks": {
+          "latestWithin18Months": "UNKNOWN"
+        },
+        "evidenceNeeded": "A dated, completed program conformance review record for ISO/IEC 5230",
+        "issues": [
+          "No completed review date for this standard"
+        ],
+        "humanReview": "Confirm record authenticity and that the review covered this standard."
+      }
+    },
+    {
+      "id": "OC-18974-01",
+      "standard": "18974",
+      "checklistOrdinal": 1,
+      "summary": "Security policy",
+      "instruction": "Approve security assurance policy",
+      "candidateEvidence": [
+        "POLICY.md",
+        "SECURITY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-01",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "Adopted POLICY.md version 1.0 and SECURITY.md as the security assurance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-02",
+      "standard": "18974",
+      "checklistOrdinal": 2,
+      "summary": "Policy communication",
+      "instruction": "Verify policy communication to all participants",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "POLICY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-02",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-AWARENESS communicates the security assurance policy, and the participant register records the acknowledgement of version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-03",
+      "standard": "18974",
+      "checklistOrdinal": 3,
+      "summary": "Role assignment",
+      "instruction": "Confirm security assurance responsibilities",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "POLICY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-03",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the participant register lists them.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-04",
+      "standard": "18974",
+      "checklistOrdinal": 4,
+      "summary": "Competencies",
+      "instruction": "Review required role-specific security skills",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "compliance/TRAINING.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-04",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register lists the required security competencies, and TRAINING.md maps vulnerability triage to LFD121.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "compliance/TRAINING.md",
+            "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-05",
+      "standard": "18974",
+      "checklistOrdinal": 5,
+      "summary": "Participant register",
+      "instruction": "Verify participant roster and role assignment",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-05",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register lists the participant and the assigned roles.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-06",
+      "standard": "18974",
+      "checklistOrdinal": 6,
+      "summary": "Competence assessment",
+      "instruction": "Assess security competence against role criteria",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "compliance/TRAINING.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-06",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records the maintainer's dated self-assessment of security competence against TRAINING.md.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "compliance/TRAINING.md",
+            "sha256": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-07",
+      "standard": "18974",
+      "checklistOrdinal": 7,
+      "summary": "Process review records",
+      "instruction": "Inspect dated process reviews and change records",
+      "candidateEvidence": [
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "reviews"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-07",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The operations record holds the dated process review of 2026-12-03 with its findings and actions.",
+        "evidence": [
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-08",
+      "standard": "18974",
+      "checklistOrdinal": 8,
+      "summary": "Alignment with practices and roles",
+      "instruction": "Review alignment with current project practices and staffing",
+      "candidateEvidence": [
+        "compliance/records/operations.json",
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "reviews"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-08",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The process review of 2026-12-03 compared the procedures with current practice and role assignments.",
+        "evidence": [
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          },
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-09",
+      "standard": "18974",
+      "checklistOrdinal": 9,
+      "summary": "Policy awareness",
+      "instruction": "Confirm security policy awareness",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-09",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the security assurance policy for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-10",
+      "standard": "18974",
+      "checklistOrdinal": 10,
+      "summary": "Objective awareness",
+      "instruction": "Confirm security objectives awareness",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-10",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of objectives O1 to O3, including O2 for security, for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-11",
+      "standard": "18974",
+      "checklistOrdinal": 11,
+      "summary": "Expected contributions",
+      "instruction": "Confirm expected security contributions awareness",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-11",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the expected security contributions for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-12",
+      "standard": "18974",
+      "checklistOrdinal": 12,
+      "summary": "Consequences awareness",
+      "instruction": "Confirm consequences of noncompliance awareness",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-12",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-13",
+      "standard": "18974",
+      "checklistOrdinal": 13,
+      "summary": "Scope",
+      "instruction": "Approve scope and limits",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-13",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-14",
+      "standard": "18974",
+      "checklistOrdinal": 14,
+      "summary": "Performance metrics",
+      "instruction": "Review defined metrics and measurement method",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "metricMeasurements"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-14",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures define four metrics, and the operations record holds their first dated measurement.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-15",
+      "standard": "18974",
+      "checklistOrdinal": 15,
+      "summary": "Continuous improvement evidence",
+      "instruction": "Inspect actual improvement and review records",
+      "candidateEvidence": [
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "improvements"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-15",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The operations record lists five dated improvements with their triggers and references.",
+        "evidence": [
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-16",
+      "standard": "18974",
+      "checklistOrdinal": 16,
+      "summary": "Threat identification",
+      "instruction": "Review threat model and residual risks for supplied source and CI",
+      "candidateEvidence": [
+        "compliance/THREATS.md",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "threatReviews"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-16",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "THREATS.md lists threats, treatments and residual risks for the current supply and CI design, and the operations record holds the dated threat review.",
+        "evidence": [
+          {
+            "path": "compliance/THREATS.md",
+            "sha256": "ab0ce167eea23da0e38b090d6ed6ba9f88dafeadef4f92fa6026449322b11938"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-17",
+      "standard": "18974",
+      "checklistOrdinal": 17,
+      "summary": "Known vulnerability detection",
+      "instruction": "Review vulnerability detection sources, coverage and actual results",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "audit",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-17",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      },
+      "developmentRustSecEvidence": {
+        "reference": "OpenChain ISO/IEC 18974:2023, section 4.1.5, Q17",
+        "scope": "development",
+        "status": "PASS",
+        "humanReview": "Review coverage of supplied software and the sufficiency and operation of the detection method.",
+        "scannerStatus": "NO_FINDINGS",
+        "reason": "Recorded development scan matches the checkout and RustSec output",
+        "target": {
+          "commit": "e6d3695a978f7ba1cc63abe0bc1bcc9c015e9f31",
+          "lockSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5"
+        },
+        "advisoryDatabaseCommit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+        "auditSha256": "186d97b79cf9a2b357207bc3e33122ea06f65a1a673ea3e7dd6702c765d204a2",
+        "evidenceFiles": [
+          "development-audit.json",
+          "audit.log",
+          "technical-results.json"
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-18",
+      "standard": "18974",
+      "checklistOrdinal": 18,
+      "summary": "Vulnerability follow-up",
+      "instruction": "Review tracking, triage and corrective action procedure",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-18",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-19",
+      "standard": "18974",
+      "checklistOrdinal": 19,
+      "summary": "User notification",
+      "instruction": "Review notification triggers and communication procedure",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-19",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-20",
+      "standard": "18974",
+      "checklistOrdinal": 20,
+      "summary": "Post-release monitoring",
+      "instruction": "Verify monitoring of all supported supplied revisions, not just current main",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "audit",
+        "monitor"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [
+        "Technical check not successful: monitor"
+      ],
+      "review": {
+        "id": "OC-18974-20",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "OC-18974-21",
+      "standard": "18974",
+      "checklistOrdinal": 21,
+      "summary": "Repeated pre-release security testing",
+      "instruction": "Review repeated security tests and release checks; build alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "build",
+        "audit",
+        "binary",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-21",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-22",
+      "standard": "18974",
+      "checklistOrdinal": 22,
+      "summary": "Risk treatment gate",
+      "instruction": "Review risk treatment and release approval gate",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "audit",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-22",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-23",
+      "standard": "18974",
+      "checklistOrdinal": 23,
+      "summary": "Risk information export",
+      "instruction": "Review export of risk information with appropriate redaction",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md",
+        "SECURITY.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-23",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          },
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-24",
+      "standard": "18974",
+      "checklistOrdinal": 24,
+      "summary": "Vulnerability inquiry channel",
+      "instruction": "Test monitored vulnerability inquiry channel",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "channelTests"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-24",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "SECURITY.md describes private vulnerability reporting, and a public check on 2026-12-03 confirmed that the channel is enabled. No report was submitted.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-25",
+      "standard": "18974",
+      "checklistOrdinal": 25,
+      "summary": "Inquiry response procedure",
+      "instruction": "Review confidential inquiry response and escalation",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-25",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-26",
+      "standard": "18974",
+      "checklistOrdinal": 26,
+      "summary": "Named roles",
+      "instruction": "Confirm named security roles",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-26",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register names the maintainer as holder of the security roles.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-27",
+      "standard": "18974",
+      "checklistOrdinal": 27,
+      "summary": "Resources",
+      "instruction": "Confirm adequate staffing and resources for security duties",
+      "candidateEvidence": [
+        "compliance/records/participants.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-27",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The participant register records the dated assessment that time, tools and funding are sufficient for the security duties.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-28",
+      "standard": "18974",
+      "checklistOrdinal": 28,
+      "summary": "Security expertise",
+      "instruction": "Confirm access to suitable vulnerability expertise and escalation",
+      "candidateEvidence": [
+        "compliance/records/participants.json",
+        "compliance/records/operations.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "recordRequirements": {
+        "compliance/records/operations.json": [
+          "securityExpertiseConfirmation"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-28",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The operations record lists routine, guidance and escalation routes to security expertise. They have not yet been used.",
+        "evidence": [
+          {
+            "path": "compliance/records/participants.json",
+            "sha256": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+          },
+          {
+            "path": "compliance/records/operations.json",
+            "sha256": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-29",
+      "standard": "18974",
+      "checklistOrdinal": 29,
+      "summary": "Security responsibilities",
+      "instruction": "Review security responsibility assignment procedure",
+      "candidateEvidence": [
+        "POLICY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-29",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments.",
+        "evidence": [
+          {
+            "path": "POLICY.md",
+            "sha256": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-30",
+      "standard": "18974",
+      "checklistOrdinal": 30,
+      "summary": "Lifecycle component inventory process",
+      "instruction": "Review inventory and source archive across supported lifecycle",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-30",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-31",
+      "standard": "18974",
+      "checklistOrdinal": 31,
+      "summary": "Component records",
+      "instruction": "Inspect component records and actual archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "sbom",
+        "binary",
+        "supply"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "conditionalEvidence": {
+        "binaryDistributed": [
+          "compliance/records/binary-review.json"
+        ]
+      },
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-31",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision.",
+        "evidence": [
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-32",
+      "standard": "18974",
+      "checklistOrdinal": 32,
+      "summary": "Vulnerability resolution process",
+      "instruction": "Review vulnerability resolution workflow",
+      "candidateEvidence": [
+        "SECURITY.md",
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "yes",
+      "result": "Passed",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-32",
+        "answer": "yes",
+        "reviewer": "TakashiNinjouji",
+        "reviewedAt": "2026-12-03",
+        "rationale": "The procedures require tracking each finding to closure and checking fixes before closing it.",
+        "evidence": [
+          {
+            "path": "SECURITY.md",
+            "sha256": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+          },
+          {
+            "path": "compliance/PROCEDURES.md",
+            "sha256": "b72d979e57289d905caa9fa26bf7865d6a79d4a6d6867d88e02933c78fefc928"
+          }
+        ]
+      }
+    },
+    {
+      "id": "OC-18974-33",
+      "standard": "18974",
+      "checklistOrdinal": 33,
+      "summary": "Vulnerability action records",
+      "instruction": "Inspect vulnerability register including no-action decisions and no-findings scan records",
+      "candidateEvidence": [
+        "compliance/PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "audit",
+        "supply",
+        "monitor"
+      ],
+      "method": "hybrid",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [
+        "Technical check not successful: monitor"
+      ],
+      "review": {
+        "id": "OC-18974-33",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "OC-18974-34",
+      "standard": "18974",
+      "checklistOrdinal": 34,
+      "summary": "Completeness affirmation",
+      "instruction": "Confirm complete program evidence and dated maintainer affirmation",
+      "candidateEvidence": [
+        "compliance/records/conformance.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-34",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "OC-18974-35",
+      "standard": "18974",
+      "checklistOrdinal": 35,
+      "summary": "Periodic review",
+      "instruction": "Verify dated review for this standard and next review no later than 18 months",
+      "candidateEvidence": [
+        "compliance/records/conformance.json"
+      ],
+      "technicalChecks": [],
+      "method": "manual",
+      "owner": "TakashiNinjouji",
+      "answer": "pending",
+      "result": "Unknown",
+      "issues": [],
+      "review": {
+        "id": "OC-18974-35",
+        "answer": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "evidence": []
+      },
+      "completedReviewDates": {
+        "reference": "OpenChain 18974:2023, section 4.4.2, Q35",
+        "asOf": "2026-12-03",
+        "completedDates": [],
+        "status": "UNKNOWN",
+        "checks": {
+          "latestWithin18Months": "UNKNOWN"
+        },
+        "evidenceNeeded": "A dated, completed program conformance review record for ISO/IEC 18974",
+        "issues": [
+          "No completed review date for this standard"
+        ],
+        "humanReview": "Confirm record authenticity and that the review covered this standard."
+      }
+    }
+  ]
+}
