@@ -160,6 +160,31 @@ def ledger_records(ref=REMOTE_REF):
     return records, invalid
 
 
+def history_issues(ref=REMOTE_REF):
+    """Return (problems, complete) for the history of the fetched evidence branch.
+
+    Every commit may only add files under records/. A commit that modifies,
+    deletes or retypes an existing record, or a merge commit, is a problem.
+    complete is False when the local history is shallow and earlier commits
+    are missing, so that the history cannot be checked.
+    """
+    commits = git('rev-list', ref).split()
+    shallow = Path(git('rev-parse', '--git-path', 'shallow').strip())
+    if shallow.is_file() and set(shallow.read_text().split()) & set(commits):
+        return [], False
+    problems = [f'merge commit {c[:12]}' for c in git('rev-list', '--merges', ref).split()]
+    changed = git('log', '--no-renames', '--diff-filter=MDT', '--name-status', '--format=commit %H', ref, '--', 'records/')
+    commit = None
+    for line in changed.splitlines():
+        if line.startswith('commit '):
+            commit = line.split()[1]
+        elif line.strip():
+            status, name = line.split('\t', 1)
+            verb = {'M': 'modified', 'D': 'deleted', 'T': 'changed type of'}[status[0]]
+            problems.append(f'commit {commit[:12]} {verb} {name}')
+    return problems, True
+
+
 def supplied_head():
     """The main revision that is currently supplied, as seen by this run."""
     event = os.getenv('GITHUB_EVENT_NAME')
@@ -193,11 +218,24 @@ def monitoring_run(record):
         run.get('event') == 'workflow_dispatch' and run.get('ref') == 'refs/heads/main')
 
 
-def check(records, head, at, lock_digest=lockfile_digest, invalid=()):
-    """Return the supply and monitor technical results with explanations."""
+def check(records, head, at, lock_digest=lockfile_digest, invalid=(), history=((), True)):
+    """Return the supply and monitor technical results with explanations.
+
+    history is (problems, complete) from history_issues(). Records on a branch
+    whose history changed an existing record are not trusted.
+    """
     if records is None:
         return [{'id': 'supply', 'exit': 127, 'message': 'Evidence branch not available'},
                 {'id': 'monitor', 'exit': 127, 'message': 'Evidence branch not available'}]
+    problems, complete = history
+    if not complete:
+        message = 'History of the evidence branch is incomplete, so append-only use cannot be checked'
+        return [{'id': 'supply', 'exit': 127, 'message': message},
+                {'id': 'monitor', 'exit': 127, 'message': message}]
+    if problems:
+        message = 'Evidence branch is not append-only: ' + '; '.join(problems)
+        return [{'id': 'supply', 'exit': 1, 'message': message},
+                {'id': 'monitor', 'exit': 1, 'message': message}]
     if invalid:
         message = 'Unreadable or unexpected evidence records: ' + ', '.join(sorted(invalid))
         return [{'id': 'supply', 'exit': 1, 'message': message},
@@ -258,7 +296,8 @@ def main(argv=None):
         if head:
             subprocess.run(['git', 'fetch', '--no-tags', '--quiet', '--depth=1', 'origin', head], capture_output=True)
         records, invalid = ledger_records()
-        results = check(records, head, now(), invalid=invalid)
+        history = history_issues() if records is not None else ((), True)
+        results = check(records, head, now(), invalid=invalid, history=history)
         (OUT / 'supply-check.json').write_text(json.dumps(results, indent=2) + '\n')
         path = OUT / 'technical-results.json'
         technical = [t for t in json.loads(path.read_text()) if t['id'] not in ('supply', 'monitor')]

@@ -4,8 +4,9 @@
   git fetch origin evidence:refs/remotes/origin/evidence
   python scripts/verify_evidence.py --commit <sha>   # full SHA or a prefix of 7 or more hex digits
 
-For the latest record of the commit, the script checks that the copies of
-the signed files match the record's digests, then runs gh attestation
+The script first checks that the history of the evidence branch only adds
+records. For the latest record of the commit, it then checks that the
+copies of the signed files match the record's digests, then runs gh attestation
 verify against the expected repository, workflow and predicate type. It
 shows where and from what a result was produced, not that the reviews
 behind it are adequate.
@@ -19,7 +20,8 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from supply_records import PREDICATE_TYPE, REMOTE_REF, SIGNER_WORKFLOW, ledger_records, sha256  # noqa: E402
+from supply_records import (PREDICATE_TYPE, REMOTE_REF, SIGNER_WORKFLOW, history_issues,  # noqa: E402
+                            ledger_records, sha256)
 
 REPOSITORY = 'TakashiNinjouji/selfcert-example'
 
@@ -111,6 +113,12 @@ def main(argv=None):
         records, invalid = ledger_records(args.ref)
         if records is None:
             raise ValueError('Evidence branch not found: ' + args.ref)
+        problems, complete = history_issues(args.ref)
+        if not complete:
+            raise ValueError('History of the evidence branch is incomplete; fetch it without --depth')
+        if problems:
+            raise ValueError('Evidence branch is not append-only: ' + '; '.join(problems))
+        print('History of the evidence branch only adds records')
         record = select(records, resolve_commit(args.commit, records), args.kind)
         files = check_copies(record, git_reader(args.ref), args.repository)
         print(f'Digests match for {", ".join(files)} in {record["attestation"]["copies"]}')
