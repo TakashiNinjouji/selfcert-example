@@ -114,7 +114,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "channelTests"
+      ]
+    }
   },
   {
     "id": "OC-5230-14",
@@ -148,7 +153,12 @@
     ],
     "technicalChecks": [],
     "owner": "TakashiNinjouji",
-    "instruction": "Confirm bar association consultation route and access to suitable legal expertise"
+    "instruction": "Confirm bar association consultation route and access to suitable legal expertise",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "legalExpertiseConfirmation"
+      ]
+    }
   },
   {
     "id": "OC-5230-18",
@@ -178,27 +188,36 @@
   {
     "id": "OC-5230-21",
     "candidateEvidence": [
-      "compliance/records/releases.json",
-      "compliance/records/binary-review.json"
+      "compliance/records/releases.json"
     ],
     "technicalChecks": [
       "sbom",
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Inspect actual release component records against locked dependencies and archive Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Inspect actual release component records against locked dependencies and archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-22",
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
-      "compliance/records/binary-review.json"
+      "docs/BINARY-RELEASE.md"
     ],
     "technicalChecks": [
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Review binary distribution safeguards even when distribution is not planned Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Review binary distribution safeguards even when distribution is not planned. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-23",
@@ -213,13 +232,18 @@
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
       "POLICY.md",
-      "compliance/records/binary-review.json"
+      "docs/BINARY-RELEASE.md"
     ],
     "technicalChecks": [
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Review integration scenarios and additional obligations Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Review integration scenarios and additional obligations. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-25",
@@ -244,39 +268,53 @@
     "id": "OC-5230-27",
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
-      "compliance/records/releases.json",
-      "compliance/records/binary-review.json"
+      "compliance/records/releases.json"
     ],
     "technicalChecks": [
       "reuse",
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Inspect attribution procedure and actual notices; REUSE alone is insufficient Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Inspect attribution procedure and actual notices; REUSE alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-28",
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
-      "compliance/records/binary-review.json"
+      "docs/BINARY-RELEASE.md"
     ],
     "technicalChecks": [
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Review artifact preparation and delivery procedure Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Review artifact preparation and delivery procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-29",
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
-      "compliance/records/binary-review.json"
+      "docs/BINARY-RELEASE.md"
     ],
     "technicalChecks": [
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Review archive retention and retrieval procedure Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Review archive retention and retrieval procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-5230-30",
@@ -378,7 +416,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "reviews"
+      ]
+    }
   },
   {
     "id": "OC-18974-08",
@@ -387,7 +430,12 @@
       "compliance/records/participants.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "reviews"
+      ]
+    }
   },
   {
     "id": "OC-18974-09",
@@ -437,7 +485,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "metricMeasurements"
+      ]
+    }
   },
   {
     "id": "OC-18974-15",
@@ -445,7 +498,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "improvements"
+      ]
+    }
   },
   {
     "id": "OC-18974-16",
@@ -455,7 +513,12 @@
     ],
     "technicalChecks": [],
     "owner": "TakashiNinjouji",
-    "instruction": "Review threat model and residual risks for supplied source and CI"
+    "instruction": "Review threat model and residual risks for supplied source and CI",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "threatReviews"
+      ]
+    }
   },
   {
     "id": "OC-18974-17",
@@ -503,8 +566,7 @@
     "id": "OC-18974-21",
     "candidateEvidence": [
       "compliance/PROCEDURES.md",
-      "compliance/records/releases.json",
-      "compliance/records/binary-review.json"
+      "compliance/records/releases.json"
     ],
     "technicalChecks": [
       "build",
@@ -512,7 +574,12 @@
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Review repeated security tests and release checks; build alone is insufficient Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Review repeated security tests and release checks; build alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-18974-22",
@@ -541,7 +608,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "channelTests"
+      ]
+    }
   },
   {
     "id": "OC-18974-25",
@@ -575,7 +647,12 @@
       "compliance/records/operations.json"
     ],
     "technicalChecks": [],
-    "owner": "TakashiNinjouji"
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "securityExpertiseConfirmation"
+      ]
+    }
   },
   {
     "id": "OC-18974-29",
@@ -598,15 +675,19 @@
   {
     "id": "OC-18974-31",
     "candidateEvidence": [
-      "compliance/records/releases.json",
-      "compliance/records/binary-review.json"
+      "compliance/records/releases.json"
     ],
     "technicalChecks": [
       "sbom",
       "binary"
     ],
     "owner": "TakashiNinjouji",
-    "instruction": "Inspect component records and actual archive Review target-specific GNU binary inventory and distribution evidence."
+    "instruction": "Inspect component records and actual archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+    "conditionalEvidence": {
+      "binaryDistributed": [
+        "compliance/records/binary-review.json"
+      ]
+    }
   },
   {
     "id": "OC-18974-32",

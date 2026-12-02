@@ -42,8 +42,8 @@ beyond that graph. [Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo
 - A SHACL pass establishes that the data passed the model's constraints. The local checks compare specified claims against build evidence. Telco, CISA and BSI requirements still need separate applicability and content checks.
 - Gemara schema validation checks record structure. Program evidence still requires substantive review.
 - The digest manifest can detect changed bytes relative to its recorded values. Verifying provenance and authorization requires separate trust and replay checks. The currently tested archive examples are synthetic.
-- For an operational record cited by a `yes` answer, the evaluator only rejects a file with every field empty. One filled field in `operations.json` satisfies this check for all 10 items that cite it, and the same holds for the 11 items that cite `releases.json`. Each item's specific evidence still depends on the maintainer's review.
-- The policy applies binary obligations only when a binary is distributed, but the evaluator has no notion of applicability. The 8 items that cite `binary-review.json` stay `Unknown` while no binary is distributed.
+- For an operational record cited by a `yes` answer, the evaluator originally only rejected a file with every field empty, so one filled field satisfied every item that cited the file. The mapping can now name the fields each item requires. Nine of the ten items that cite `operations.json` name a field. The items that cite `releases.json` still use the weaker check until supply records exist.
+- The policy applies binary obligations only when a binary is distributed. The mapping now adds `binary-review.json` as evidence only under the `binaryDistributed` condition. Four procedure items cite the binary release procedure instead, and four items that need actual component records remain blocked by the empty release record.
 - The decision always reports `releaseStatus` as `BLOCKED` and lists the unimplemented trust features as blockers. The packaging step, which requires `READY`, therefore cannot run in the current design.
 
 The OpenChain crosswalk found a unique match by ordinal for every question
@@ -76,6 +76,8 @@ maintainer's resource review is a first-party assessment.
 [Workflow](../.github/workflows/ci.yml) · [Procedures](../compliance/PROCEDURES.md)
 
 ## Open research questions
+
+- Reviews bind to file digests, but supply records grow with every merge. A review that cites a growing record is invalidated by the next merge. Can a machine check of record coverage and freshness, combined with a review of the procedure, replace digest-bound review for continuously updated records?
 
 - The published Telco 1.2 baseline adds SPDX 3.0.1 to the earlier draft's SPDX 2.2 and 2.3 scope. Can one author-signed envelope satisfy the mandatory §3.2 requirement and supply the evidence for the §3.13 recommendation? [Telco verification table](M3-TELCO-1.2-VERIFICATION.md)
 - CISA's hash element refers to executable artifact bytes. BSI's deployable SHA-512 field depends on file and delivery scope. Which observed artifacts can be bound to both expectations, and where must the result record missing evidence or an applicability condition? [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)

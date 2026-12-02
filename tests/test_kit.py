@@ -14,6 +14,7 @@ sys.path.insert(0, str(REPO / 'kit' / 'evaluate'))
 import catalog  # noqa: E402
 sys.path.insert(0, str(REPO / 'kit'))
 import init as kit_init  # noqa: E402
+import review as kit_review  # noqa: E402
 import selfcert  # noqa: E402
 
 TODAY = dt.date(2026, 12, 2)
@@ -158,6 +159,95 @@ class Init(unittest.TestCase):
         mapping = json.loads((REPO / 'kit' / 'templates' / 'compliance' / 'checklist.json').read_text())
         self.assertEqual({x['id'] for x in mapping}, selfcert.EXPECTED)
         self.assertTrue(all(not x['technicalChecks'] for x in mapping))
+
+
+class EvidenceRules(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.config = minimal_project(self.root)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def configure(self, entry, operational=()):
+        mapping = [{'id': i} for i in sorted(selfcert.EXPECTED)]
+        mapping[0] = {'id': mapping[0]['id'], **entry}
+        (self.root / 'mapping.json').write_text(json.dumps(mapping))
+        self.config['records'] = {'operational': list(operational)}
+        return mapping[0]['id']
+
+    def review(self, item, paths):
+        path = self.root / 'records' / 'reviews.json'
+        reviews = json.loads(path.read_text())
+        digest = lambda p: hashlib.sha256((self.root / p).read_bytes()).hexdigest()
+        next(x for x in reviews if x['id'] == item).update(
+            answer='yes', reviewer='maintainer', reviewedAt='2026-12-01', rationale='Reviewed',
+            evidence=[{'path': p, 'sha256': digest(p)} for p in paths])
+        path.write_text(json.dumps(reviews))
+
+    def result(self, item, **kw):
+        return next(x for x in selfcert.run(self.config, TODAY, root=self.root, **kw)['checklist'] if x['id'] == item)
+
+    def test_record_requirement_needs_the_named_field(self):
+        ops = 'records/ops.json'
+        (self.root / ops).write_text(json.dumps({'channelTests': [], 'improvements': ['other']}))
+        item = self.configure({'candidateEvidence': [ops], 'recordRequirements': {ops: ['channelTests']}}, [ops])
+        self.review(item, [ops])
+        first = self.result(item)
+        self.assertEqual(first['result'], 'Unknown')
+        self.assertIn('Required record field is empty: ops.json#channelTests', first['issues'])
+        (self.root / ops).write_text(json.dumps({'channelTests': [{'date': '2026-12-01'}], 'improvements': []}))
+        self.review(item, [ops])
+        self.assertEqual(self.result(item)['result'], 'Passed')
+
+    def test_conditional_evidence_applies_only_when_condition_holds(self):
+        (self.root / 'binary.json').write_text('{}')
+        item = self.configure({'candidateEvidence': ['POLICY.md'],
+                               'conditionalEvidence': {'binaryDistributed': ['binary.json']}})
+        self.review(item, ['POLICY.md'])
+        self.assertEqual(self.result(item)['result'], 'Passed')
+        self.assertEqual(self.result(item, conditions={'binaryDistributed': True})['result'], 'Unknown')
+        self.review(item, ['POLICY.md', 'binary.json'])
+        self.assertEqual(self.result(item, conditions={'binaryDistributed': True})['result'], 'Passed')
+
+    def test_sample_binary_items_need_approval_only_when_distributed(self):
+        rows = {r['id']: r for r in selfcert.load_rows(selfcert.load_config(REPO / 'selfcert.json'), REPO)}
+        binary = 'compliance/records/binary-review.json'
+        for item in ('OC-5230-22', 'OC-5230-24', 'OC-5230-28', 'OC-5230-29'):
+            self.assertNotIn(binary, selfcert.required_evidence(rows[item], {'binaryDistributed': False}))
+            self.assertIn(binary, selfcert.required_evidence(rows[item], {'binaryDistributed': True}))
+            self.assertIn('docs/BINARY-RELEASE.md', rows[item]['candidateEvidence'])
+
+
+class ReviewHelper(unittest.TestCase):
+    def test_record_then_evaluate_and_reset(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            kit_init.init(root, 'demo-project', 'demo-maintainer')
+            config = root / 'selfcert.json'
+            text = kit_review.show('OC-5230-01', config, {})
+            self.assertIn('POLICY.md', text)
+            self.assertIn('Current answer: pending', text)
+            with self.assertRaises(ValueError):
+                kit_review.record('OC-5230-01', config, 'yes', 'someone-else', 'Adopted', TODAY, [], {})
+            with self.assertRaises(ValueError):
+                kit_review.record('OC-5230-01', config, 'yes', 'demo-maintainer', ' ', TODAY, [], {})
+            entry = kit_review.record('OC-5230-01', config, 'yes', 'demo-maintainer', 'Adopted', TODAY, [], {})
+            self.assertEqual([e['path'] for e in entry['evidence']], ['POLICY.md'])
+            result = lambda: next(x for x in selfcert.run(selfcert.load_config(config), TODAY, root=root)['checklist']
+                                  if x['id'] == 'OC-5230-01')
+            self.assertEqual(result()['result'], 'Passed')
+            kit_review.record('OC-5230-01', config, 'pending', None, None, TODAY, [], {})
+            self.assertEqual(result()['result'], 'Unknown')
+
+    def test_rejects_missing_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            kit_init.init(root, 'demo-project', 'demo-maintainer')
+            (root / 'POLICY.md').unlink()
+            with self.assertRaises(ValueError):
+                kit_review.record('OC-5230-01', root / 'selfcert.json', 'yes', 'demo-maintainer', 'Adopted', TODAY, [], {})
 
 
 if __name__ == '__main__':

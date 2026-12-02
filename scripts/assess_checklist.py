@@ -39,6 +39,19 @@ def binary_gate():
     return []
 
 
+def binary_distributed():
+    """True once a published release records a distributed binary archive."""
+    try:
+        archives = read('compliance/records/releases.json').get('artifactArchives', [])
+    except (OSError, ValueError, AttributeError):
+        return False
+    return any(isinstance(x, dict) and x.get('type') == 'binary' for x in archives)
+
+
+def conditions():
+    return {'binaryDistributed': binary_distributed()}
+
+
 def hooks(rustsec_check):
     def q17(row, review):
         issues = [] if (rustsec_check or {}).get('status') == 'PASS' else ['Missing verified development RustSec evidence']
@@ -51,7 +64,7 @@ def evaluate(rows, reviews, technical, today, *, rustsec_check=None):
     item_hooks, evidence_hooks = hooks(rustsec_check)
     return selfcert.evaluate(rows, reviews, technical, today, CONFIG, root=ROOT,
                              reader=lambda path: read(path),
-                             item_hooks=item_hooks, evidence_hooks=evidence_hooks)
+                             item_hooks=item_hooks, evidence_hooks=evidence_hooks, conditions=conditions())
 
 
 def main():
@@ -62,7 +75,8 @@ def main():
     technical = read(CONFIG['technicalResults'])
     item_hooks, evidence_hooks = hooks(review_development_audit(ROOT, OUT, technical))
     report = selfcert.run(CONFIG, args.as_of, root=ROOT, item_hooks=item_hooks,
-                          evidence_hooks=evidence_hooks, reader=lambda path: read(path), technical=technical)
+                          evidence_hooks=evidence_hooks, reader=lambda path: read(path), technical=technical,
+                          conditions=conditions())
     print(json.dumps(report['coverage']), report['readiness'])
 
 
