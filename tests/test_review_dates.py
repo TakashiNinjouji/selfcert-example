@@ -79,7 +79,7 @@ class ReviewDates(unittest.TestCase):
             item = next(entry for entry in results if entry['id'] == SECURITY)
             self.assertEqual(item['completedReviewDates']['status'], 'PASS')
             self.assertEqual(item['answer'], 'pending')
-            self.assertEqual(item['result'], 'Unknown')
+            self.assertEqual(item['result'], 'Needs Review')
             self.assertEqual(sum('completedReviewDates' in x for x in results), 2)
 
             evidence['reviews'][0]['reviewedAt'] = '2025-06-01'
@@ -94,5 +94,5 @@ class ReviewDates(unittest.TestCase):
             results = assess_checklist.evaluate(rows, reviews, technical, AS_OF)
             item = next(entry for entry in results if entry['id'] == SECURITY)
             self.assertEqual(item['completedReviewDates']['status'], 'FAIL')
-            self.assertEqual(item['result'], 'Unknown')
+            self.assertEqual(item['result'], 'Needs Review')
             self.assertIn('Completed conformance review date check: FAIL', item['issues'])

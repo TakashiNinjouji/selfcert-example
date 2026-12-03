@@ -26,7 +26,7 @@ class Q17ExportTest(unittest.TestCase):
             'evidenceFiles': FILES,
         }
         self.row = {
-            'id': 'OC-18974-17', 'answer': 'pending', 'result': 'Unknown',
+            'id': 'OC-18974-17', 'answer': 'pending', 'result': 'Needs Review',
             'review': {'answer': 'pending'}, 'developmentRustSecEvidence': self.scan,
         }
         self.write_readiness()

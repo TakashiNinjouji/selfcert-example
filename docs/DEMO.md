@@ -17,7 +17,7 @@ git fetch origin evidence:refs/remotes/origin/evidence
 Open the [README](../README.md#current-results) and the latest
 [CI run on `main`](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml?query=branch%3Amain).
 The evaluation reports 67 of 69 items `Passed`. The two completeness
-affirmations stay `Unknown` because declaring conformance is left to the
+affirmations stay `Needs Review` because declaring conformance is left to the
 maintainer, and the decision stays `NOT_DECLARED`.
 [Figures and sources](IMPLEMENTATION-STATUS.md#current-figures)
 
@@ -59,7 +59,7 @@ Clean up with `git worktree remove --force ../ledger && git branch -D tampered`.
 ```bash
 mkdir ../my-project && cd ../my-project
 python ../selfcert-example/kit/init.py --target . --project my-project --maintainer my-login
-python ../selfcert-example/kit/evaluate/selfcert.py evaluate        # 0 Passed, 69 Unknown
+python ../selfcert-example/kit/evaluate/selfcert.py evaluate        # 0 Passed, 69 Needs Review
 python ../selfcert-example/kit/review.py record OC-5230-01 --answer yes \
     --reviewer my-login --rationale "Adopted POLICY.md version 1.0"
 python ../selfcert-example/kit/evaluate/selfcert.py evaluate        # 1 Passed
@@ -67,7 +67,7 @@ echo "edit" >> POLICY.md
 python ../selfcert-example/kit/evaluate/selfcert.py evaluate        # back to 0 Passed
 ```
 
-Editing reviewed evidence returns the item to `Unknown` until the
+Editing reviewed evidence returns the item to `Needs Review` until the
 maintainer reviews it again.
 
 ## 6. Gemara documents

@@ -16,11 +16,13 @@ class Automation(unittest.TestCase):
         self.assertIsNone(deadlines({'kind':'actively-exploited','awareAt':'2026-12-01T00:00:00Z'})['finalReport'])
     def test_gate(self):
         rows=[{'id':f'OC-{s}-{i:02}','result':'Passed'} for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)]
-        r=decision({'checklist':rows,'technicalResult':'Passed'},{'qualityGate':'PASS'},{'declarationMode':'automatic','releaseApproval':'required'})
+        log={'metadata':{'type':'EvaluationLog'},'evaluations':[{'control':{'reference-id':'OPENCHAIN-SELFCERT','entry-id':x['id']},'result':x['result']} for x in rows]}
+        r=decision(log,True,{'qualityGate':'PASS'},{'declarationMode':'automatic','releaseApproval':'required'})
         self.assertTrue(r['checklistComplete']);self.assertEqual(r['releaseStatus'],'BLOCKED')
     def test_blockers_follow_the_implementation(self):
         rows=[{'id':f'OC-{s}-{i:02}','result':'Passed'} for s,n in [('5230',34),('18974',35)] for i in range(1,n+1)]
-        r=decision({'checklist':rows,'technicalResult':'Passed'},{'qualityGate':'PASS'},{'declarationMode':'manual','releaseApproval':'required'})
+        log={'metadata':{'type':'EvaluationLog'},'evaluations':[{'control':{'reference-id':'OPENCHAIN-SELFCERT','entry-id':x['id']},'result':x['result']} for x in rows]}
+        r=decision(log,True,{'qualityGate':'PASS'},{'declarationMode':'manual','releaseApproval':'required'})
         self.assertEqual((r['releaseStatus'],r['declarationStatus']),('BLOCKED','NOT_DECLARED'))
         self.assertEqual(r['blockers'],['AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED','INDEPENDENT_VERIFICATION_NOT_COMPLETE'])
     def test_source(self):

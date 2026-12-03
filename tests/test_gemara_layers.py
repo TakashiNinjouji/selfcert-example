@@ -32,9 +32,16 @@ def sample_evaluation(technical_exit=0):
 
 
 class GuidanceCatalog(unittest.TestCase):
-    def test_committed_catalogs_are_current(self):
-        for path, text in catalog.render_all().items():
-            self.assertEqual(path.read_text(), text, path)
+    def test_control_catalog_is_generated_from_the_guidance_catalog(self):
+        self.assertEqual(catalog.CATALOG.read_text(), catalog.render())
+        self.assertEqual(catalog.guidance_issues(catalog.read_guidance()), [])
+
+    def test_evaluator_reads_the_control_catalog(self):
+        items = catalog.read_checklist()
+        self.assertEqual({x['id'] for x in items}, selfcert.EXPECTED)
+        self.assertEqual(sum(x['standard'] == '5230' for x in items), 34)
+        controls = {c['id']: c for c in json.loads(catalog.CATALOG.read_text())['controls']}
+        self.assertTrue(all(x['summary'] == controls[x['id']]['title'] for x in items))
 
     def test_one_guideline_per_question_in_two_groups(self):
         doc = json.loads(catalog.GUIDANCE_CATALOG.read_text())
@@ -102,7 +109,7 @@ class EnforcementExport(unittest.TestCase):
     def build(self, technical_exit=0, decision=None):
         rows, reviews, readiness, computed, log = sample_evaluation(technical_exit)
         policy = gemara.build_policy(CONFIG, rows, reviews, gemara.generic_instructions(), REPO)
-        return policy, log, gemara.build_enforcement(CONFIG, readiness, decision or computed, log)
+        return policy, log, gemara.build_enforcement(CONFIG, decision or computed, log)
 
     def test_references_resolve(self):
         policy, log, doc = self.build()
@@ -131,7 +138,8 @@ class EnforcementExport(unittest.TestCase):
         rows, reviews, readiness, _, log = sample_evaluation()
         passed = {**readiness, 'checklist': [{**x, 'result': 'Passed'} for x in readiness['checklist']]}
         synthetic = {'releaseStatus': 'READY', 'declarationStatus': 'DECLARED', 'blockers': []}
-        doc = gemara.build_enforcement(CONFIG, passed, synthetic, log)
+        passed_log = {**log, 'evaluations': [{**e, 'result': 'Passed'} for e in log['evaluations']]}
+        doc = gemara.build_enforcement(CONFIG, synthetic, passed_log)
         self.assertEqual(doc['disposition'], 'Clear')
         for action in doc['actions']:
             self.assertEqual(action['disposition'], 'Clear')
@@ -143,7 +151,8 @@ class EnforcementExport(unittest.TestCase):
         passed = {**readiness, 'checklist': [{**x, 'result': 'Passed'} for x in readiness['checklist']]}
         blocked = {'releaseStatus': 'BLOCKED', 'declarationStatus': 'NOT_DECLARED',
                    'blockers': ['AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED']}
-        doc = gemara.build_enforcement(CONFIG, passed, blocked, log)
+        passed_log = {**log, 'evaluations': [{**e, 'result': 'Passed'} for e in log['evaluations']]}
+        doc = gemara.build_enforcement(CONFIG, blocked, passed_log)
         release = doc['actions'][0]
         self.assertEqual(release['disposition'], 'Enforced')
         self.assertIn('AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED', release['message'])

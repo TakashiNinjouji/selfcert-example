@@ -29,7 +29,7 @@ def project(directory):
     if len(matching) != 1:
         raise ValueError('Expected exactly one Q17 source row')
     row = matching[0]
-    if row['answer'] != 'pending' or row['review']['answer'] != 'pending' or row['result'] not in ('Unknown', 'Failed'):
+    if row['answer'] != 'pending' or row['review']['answer'] != 'pending' or row['result'] not in ('Needs Review', 'Unknown', 'Failed'):
         raise ValueError('The trial requires a pending human assessment')
     scan = row['developmentRustSecEvidence']
     if scan['scope'] != 'development' or scan['status'] != 'PASS':

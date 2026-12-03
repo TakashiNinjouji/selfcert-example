@@ -11,7 +11,7 @@ To try the approach in your own project, use the language-independent [kit](kit/
 
 ## Current results
 
-On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Unknown` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](docs/IMPLEMENTATION-STATUS.md#current-figures)
+On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Needs Review` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](docs/IMPLEMENTATION-STATUS.md#current-figures)
 
 ## Architecture
 
@@ -125,7 +125,7 @@ flowchart LR
     end
     subgraph result["Result"]
         direction TB
-        R["Evaluation result<br/>Passed, Failed or Unknown"]
+        R["Evaluation result<br/>Passed, Failed, Needs Review or Unknown"]
         LOG["Gemara L5 entry<br/>and readiness.json issues"]
         R --> LOG
     end
@@ -133,7 +133,7 @@ flowchart LR
     TC & RV & EV --> R
 ```
 
-An entry is `Failed` when the review answer is `no` or a linked technical check fails. It is `Passed` only when the answer is `yes`, the review is at most one year old, and every required evidence file was reviewed with a matching digest. Every other case is `Unknown`.
+An entry is `Failed` when the review answer is `no` or a linked technical check fails. It is `Passed` only when the answer is `yes`, the review is at most one year old, and every required evidence file was reviewed with a matching digest. A missing technical result gives `Unknown`. Every other case, such as a pending, stale or outdated review, gives `Needs Review`. The values and their order of severity are those of the Gemara Evaluation Log.
 
 ### Potential benefits
 
@@ -145,7 +145,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 ### Current challenges
 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
-- The evaluation reads only the Control Catalogs (L2) and writes the Evaluation Logs (L5), whose schemas are stable in v1.6.0. Guidance, policy and enforcement stay in local formats and are exported to the experimental Gemara schemas for reference. The export found gaps between those schemas and this use. [Feedback drafts](docs/GEMARA-FEEDBACK.md) Audit (L7) covers signing the evaluation of `main` and an Audit Log of each verification, and an audit by someone other than the maintainer and the project CI has not taken place.
+- The checklist questions come from the Gemara Guidance Catalog (L1), the evaluator reads the Control Catalogs (L2) generated from it, and the decision reads the Evaluation Log (L5). The guidance schema is experimental in v1.6.0. Policy and enforcement stay in local formats and are exported to the experimental Gemara schemas for reference. The export found gaps between those schemas and this use. [Feedback drafts](docs/GEMARA-FEEDBACK.md) Audit (L7) covers signing the evaluation of `main` and an Audit Log of each verification, and an audit by someone other than the maintainer and the project CI has not taken place.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
 - 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
