@@ -64,7 +64,21 @@ the latest record of the commit. It accepts the full SHA or a prefix of at
 least 7 hex digits, rejects a prefix that matches more than one recorded
 commit, and compares the signatures with the full SHA. It fails if a copy differs from its
 recorded digest, if the record names another signer or predicate type,
-or if no verified signature names the commit and run.
+or if no verified signature names the commit and run. Use `--latest`
+instead of `--commit` for the most recent signed record.
+
+To keep the result as a Gemara v1.6.0 Audit Log, add `--audit-log` and
+your name:
+
+```bash
+python scripts/verify_evidence.py --latest --audit-log audit.json --auditor "Your Name"
+```
+
+The log records each step as a strength, an observation or a finding and
+cites the stored copies with their SHA-256 digests. It is written also
+when the verification fails. The Audit Log schema is experimental in
+Gemara v1.6.0. CI writes such a log with `--digests-only` on each run, but
+an audit by the project's own CI is not independent.
 
 ## Limits
 

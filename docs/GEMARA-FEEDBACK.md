@@ -69,6 +69,29 @@ real reason only in `message`:
 Should a justification be able to name a policy constraint or another
 reason instead of an evaluation result?
 
+## 5. A threat must name capabilities
+
+`#Threat.capabilities` requires at least one mapping to a capability.
+A threat review that lists threats with treatments and residual risks but
+no capability model cannot be exported without inventing one. Here a
+six-entry Capability Catalog was added for the export. Could
+`capabilities` be optional, or could a threat map to controls or
+guidelines instead?
+
+## 6. No way to state the auditor's independence
+
+`#AuditLog` names an author and optional RACI owners, but nothing says
+how the auditor relates to the audited resource. The same verification
+run by the project's own CI and by an outside reviewer produces logs
+that differ only in the author:
+
+```json
+"author": {"id": "ci", "name": "selfcert CI", "type": "Software"}
+```
+
+Would an independence or relationship field, or a convention for it, be
+in scope?
+
 ## Context
 
 - The evaluation reads only the Control Catalog (L2) and writes the

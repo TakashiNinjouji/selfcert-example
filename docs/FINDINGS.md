@@ -90,6 +90,19 @@ held by a reason outside the evaluation, such as unimplemented
 authorization checks, can only cite unrelated entries.
 [Feedback drafts](GEMARA-FEEDBACK.md)
 
+The stable Control Catalog and Evaluation Log also fit the selected SBOM
+quality rules. Reading the rule list from the checks themselves kept the
+catalog in step with them. A profile could not be marked `Passed` from
+selected rules, so it stays `Unknown`, and that state has to be explained
+in the message. The stable Threat Catalog requires every threat to name
+affected capabilities. The threat review has no capability model, so the
+export added one, a modelling choice outside the reviewed text. Four of
+the six technical checks could be linked to threats that the review
+names. The experimental Audit Log fit the verification steps and cites
+the stored copies by digest, but it has no field that says whether the
+auditor is independent of the audited project, so the description has to
+say it.
+
 ## Two-tier supply policy
 
 The draft treats each merge to `main` as a supply event, which depends
