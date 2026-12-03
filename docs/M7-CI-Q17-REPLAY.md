@@ -20,7 +20,7 @@ independent inputs to the verifier.
 | Saved local Q17 evidence | The earlier `a311cd3` bundle replayed in a separate Git checkout. Its **inner** manifest SHA-256 is `9ce55d4da966b40df2b6f68193e6f38e68854604049cc18a7a37f0eb7a6aa93f`. Both the manifest and the Q17 check returned `PASS`, the scanner status was `NO_FINDINGS`, and the human answer was `pending`. |
 | Trust and retrieval boundary | Both replays used saved scan inputs and performed no new RustSec scan. Signature, workflow identity and delegation were reported as `NOT_VERIFIED`. |
 
-[Artifact 15578370041](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46825489228/artifacts/15578370041) · [Local replay baseline](M7-Q17-REPLAY.md) · [CDXA schema pins](M6-CDXA-Q17.md)
+[Artifact 15578370041](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46825489228/artifacts/15578370041) · [Local replay baseline](M7-Q17-REPLAY.md) · [CDXA schema pins](https://github.com/self-assessment-automation/lab/blob/main/milestones/M6-CDXA-Q17.md)
 
 ## Replay from a verifier environment with artifact access
 
