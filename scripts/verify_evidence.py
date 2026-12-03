@@ -119,6 +119,17 @@ STEPS = {
 }
 
 
+def evidence_type(name):
+    """Gemara artifact type of a signed file, or Record for other files."""
+    if name == 'gemara-policy.json':
+        return 'Policy'
+    if name == 'gemara-technical-checks.json':
+        return 'ControlCatalog'
+    if name.endswith('.json') and (name.startswith('gemara-') or name == 'pvtr-checklist-evaluation.json'):
+        return 'EvaluationLog'
+    return 'Record'
+
+
 def audit_log(outcomes, record, repository, auditor, at):
     """Gemara v1.6.0 Audit Log (experimental schema) for one verification run.
 
@@ -129,7 +140,7 @@ def audit_log(outcomes, record, repository, auditor, at):
     commit = (record or {}).get('commit', 'unknown')
     files = record['attestation']['subjects'] if record and 'attestation' in record else []
     evidence = [{
-        'id': f'EV-{n:02}', 'type': 'EvaluationLog' if name == 'gemara-checklist-evaluation.json' else 'Record',
+        'id': f'EV-{n:02}', 'type': evidence_type(name),
         'collected-at': at, 'description': f'Stored copy of {name}',
         'source': {'reference-id': EVIDENCE_BRANCH, 'coordinate': record['attestation']['copies'] + name,
                    'digest': 'sha256:' + record['digests'][name]},

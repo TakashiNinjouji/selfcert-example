@@ -3,12 +3,17 @@
 Each push to `main`, each scheduled run and each manual monitoring run on
 `main` evaluates the checklist, and the `ledger` job appends a record to
 the `evidence` branch. After a passed
-evaluation, the `attest` job signs three files with a GitHub artifact
+evaluation, the `attest` job signs these files with a GitHub artifact
 attestation (Sigstore):
 
-- `gemara-checklist-evaluation.json`
-- `readiness.json`
-- `selfcert.cdxa.json`
+- `gemara-checklist-evaluation.json`, `readiness.json` and `selfcert.cdxa.json`, always;
+- from records written after 2026-12-03, also the Gemara documents that the
+  evaluators read or write: the Policy, the review, technical-check and
+  project-check Evaluation Logs, the selfcert-pvtr plugin's Evaluation Log
+  and the comparison reports.
+
+Each record lists its signed files in `attestation.subjects`, so the steps
+below work for older and newer records alike.
 
 The predicate type is
 `https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1`.

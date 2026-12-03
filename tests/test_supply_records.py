@@ -230,3 +230,28 @@ class AppendOnlyHistory(unittest.TestCase):
         self.assertEqual(s.history_issues('HEAD'), ([], False))
         r = results([supply()], history=([], False))
         self.assertEqual((r['supply']['exit'], r['monitor']['exit']), (127, 127))
+
+
+class SignedFiles(unittest.TestCase):
+    def test_gemara_inputs_and_review_logs_are_signed_when_present(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for name in s.ATTESTED + ('gemara-policy.json', 'pvtr-checklist-evaluation.json',
+                                      'gemara-reviews-b.json', 'gemara-reviews-a.json', 'unrelated.json'):
+                (out / name).write_text('{}')
+            self.assertEqual(s.signed_files(out), list(s.ATTESTED) + [
+                'gemara-policy.json', 'pvtr-checklist-evaluation.json',
+                'gemara-reviews-a.json', 'gemara-reviews-b.json'])
+
+    def test_record_signs_and_digests_the_same_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for name in s.ATTESTED + ('gemara-project-checks.json', 'gemara-reviews-m.json'):
+                (out / name).write_text('{"name": "%s"}' % name)
+            (out / 'readiness.json').write_text('{}')
+            record = s.build_record('supply', out=out, commit='c' * 40, result='success',
+                                    lock_digest=lambda commit: 'l' * 64)
+            subjects = record['attestation']['subjects']
+            self.assertIn('gemara-reviews-m.json', subjects)
+            self.assertTrue(set(subjects) <= set(record['digests']))
+
