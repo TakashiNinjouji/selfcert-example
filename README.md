@@ -16,6 +16,8 @@ This repository is one of three:
 | selfcert-example | This Rust sample project, which uses the kit and keeps its own records and technical checks. |
 | [lab](https://github.com/self-assessment-automation/lab) | Research records of the experiment: design, roadmap, status, findings and feedback drafts. |
 
+How the four repositories and the Gemara documents fit together is shown in [self-assessment-automation/lab](https://github.com/self-assessment-automation/lab#how-the-repositories-fit-together).
+
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
 ## Current results

@@ -112,7 +112,7 @@ jobs:
       - name: Evaluate with the Privateer plugin and compare
         shell: bash
         env:
-          PVTR_REF: 6ea6e1ed2da0df10f2bcff91c57126415fc294c3
+          PVTR_REF: 1bc59f1cb268eed86644183bbb21426f29a7e10d
         run: |
           GOBIN="$PWD/.cache/bin" go install "github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@$PVTR_REF"
           .cache/bin/selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
@@ -173,14 +173,14 @@ jobs:
   kit-example:
     # Evaluate the kit's minimal example with selfcert-kit's reusable workflow
     # at the commit the kit/ submodule pins. Not a required check for merges.
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@d3076faebe14a0f5af2c091900d7dbf7e311d647
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@423d4e563f791f2bcdf16cfa136cdec88c3f8b86
     permissions:
       contents: read
     with:
-      pvtr-ref: 6ea6e1ed2da0df10f2bcff91c57126415fc294c3
+      pvtr-ref: 1bc59f1cb268eed86644183bbb21426f29a7e10d
       working-directory: .selfcert-kit/examples/minimal
       kit-repository: TakashiNinjouji/selfcert-kit
-      kit-ref: d3076faebe14a0f5af2c091900d7dbf7e311d647
+      kit-ref: 423d4e563f791f2bcdf16cfa136cdec88c3f8b86
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,
