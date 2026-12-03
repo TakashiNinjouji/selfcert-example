@@ -31,8 +31,23 @@ DIGESTED = ('Cargo.lock', 'cargo-metadata.json', 'sbom-source.spdx.json', 'sbom-
             'development-audit.json', 'audit.log', 'distribution-inventory.json', 'release-monitor.json',
             'gemara-evaluation.json', 'gemara-checklist-evaluation.json', 'readiness.json', 'decision.json',
             'selfcert.cdxa.json')
-# Files the attest job signs. Their digests are in the record's digests.
+# Files the attest job always signs. Their digests are in the record's digests.
 ATTESTED = ('gemara-checklist-evaluation.json', 'readiness.json', 'selfcert.cdxa.json')
+# Gemara documents that the evaluators read or write, signed when present: the
+# Policy (L3), the review, technical-check and project-check Evaluation Logs
+# (L5), the plugin's Evaluation Log and the comparison of the two evaluators.
+GEMARA_INPUTS = ('gemara-policy.json', 'gemara-technical-checks.json', 'gemara-technical-evaluation.json',
+                 'gemara-project-checks.json', 'pvtr-checklist-evaluation.json', 'pvtr-parity.json',
+                 'pvtr-parity-scenarios.json')
+REVIEW_LOGS = 'gemara-reviews-*.json'
+
+
+def signed_files(out=OUT):
+    """The files the attest job signs for this run, in a fixed order."""
+    out = Path(out)
+    present = [n for n in GEMARA_INPUTS if (out / n).is_file()]
+    reviews = sorted(p.name for p in out.glob(REVIEW_LOGS))
+    return list(ATTESTED) + present + reviews
 PREDICATE_TYPE = 'https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1'
 SIGNER_WORKFLOW = '.github/workflows/ci.yml'
 
@@ -60,7 +75,8 @@ def build_record(kind, out=OUT, commit=None, when=None, result=None, lock_digest
     result = result or os.getenv('SELFCERT_EVALUATION_RESULT')
     lock_digest = lock_digest or lockfile_digest
     when = when or now()
-    digests = {name: sha256((out / name).read_bytes()) for name in DIGESTED if (out / name).is_file()}
+    names = list(DIGESTED) + [n for n in signed_files(out) if n not in DIGESTED]
+    digests = {name: sha256((out / name).read_bytes()) for name in names if (out / name).is_file()}
     technical = json.loads((out / 'technical-results.json').read_text()) if (out / 'technical-results.json').is_file() else []
     readiness = json.loads((out / 'readiness.json').read_text()) if (out / 'readiness.json').is_file() else {}
     audit = json.loads((out / 'development-audit.json').read_text()) if (out / 'development-audit.json').is_file() else {}
@@ -84,7 +100,7 @@ def build_record(kind, out=OUT, commit=None, when=None, result=None, lock_digest
         record['attestation'] = {
             'signerWorkflow': f'{repo}/{SIGNER_WORKFLOW}' if repo else SIGNER_WORKFLOW,
             'predicateType': PREDICATE_TYPE,
-            'subjects': list(ATTESTED),
+            'subjects': signed_files(out),
             'copies': copies_path(record),
         }
     return record
@@ -283,8 +299,11 @@ def main(argv=None):
         p.add_argument('--kind', choices=('supply', 'monitor'), required=True)
         p.add_argument('--workdir', help='Worktree for the evidence branch (default: a new temporary directory)')
     sub.add_parser('check')
+    sub.add_parser('subjects', help='Print the files the attest job signs, one path per line')
     args = parser.parse_args(argv)
-    if args.command == 'record':
+    if args.command == 'subjects':
+        print('\n'.join('output/' + n for n in signed_files()))
+    elif args.command == 'record':
         print(json.dumps(build_record(args.kind), indent=2))
     elif args.command == 'append':
         workdir = args.workdir or Path(tempfile.mkdtemp(prefix='evidence-')) / 'ledger'
