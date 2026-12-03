@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "id": "SELFCERT-CAPABILITIES",
+    "type": "CapabilityCatalog",
+    "gemara-version": "1.6.0",
+    "description": "Capabilities of the sample project that the threat review covers",
+    "author": {
+      "id": "selfcert-example",
+      "name": "selfcert-example contributors",
+      "type": "Human"
+    }
+  },
+  "title": "selfcert-example capabilities",
+  "groups": [
+    {
+      "id": "project",
+      "title": "Project",
+      "description": "The supplied source, its CI and its records"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-APP",
+      "title": "Application",
+      "description": "The Rust command-line program and its fixed JSON output",
+      "group": "project"
+    },
+    {
+      "id": "CAP-DEPS",
+      "title": "Dependency resolution",
+      "description": "Locked Cargo dependencies and the toolchain that builds them",
+      "group": "project"
+    },
+    {
+      "id": "CAP-CI",
+      "title": "CI workflows",
+      "description": "GitHub Actions jobs, their tokens and the repository rulesets",
+      "group": "project"
+    },
+    {
+      "id": "CAP-RECORDS",
+      "title": "Evidence records",
+      "description": "The main branch, the review records and the append-only evidence branch",
+      "group": "project"
+    },
+    {
+      "id": "CAP-RELEASE",
+      "title": "Release distribution",
+      "description": "Published releases, their assets and the license material they carry",
+      "group": "project"
+    },
+    {
+      "id": "CAP-MONITOR",
+      "title": "Monitoring",
+      "description": "Scheduled and manual monitoring runs and their records",
+      "group": "project"
+    }
+  ]
+}

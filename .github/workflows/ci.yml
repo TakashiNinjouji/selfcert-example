@@ -68,6 +68,12 @@ jobs:
           python kit/evaluate/catalog.py --check
           python scripts/assess_checklist.py
           python scripts/sbom_quality.py
+          python scripts/gemara_sbom.py catalog --check
+          python scripts/gemara_sbom.py log
+          python scripts/gemara_threats.py --check
+          # A digests-only audit of the latest signed record; CI is not an independent auditor.
+          python scripts/verify_evidence.py --latest --digests-only --audit-log output/gemara-audit.json \
+            || echo 'Verification of the latest signed record failed; see output/gemara-audit.json'
           python scripts/decision.py > output/decision.json
           python kit/export/gemara.py policy
           python kit/export/gemara.py enforcement
@@ -87,6 +93,12 @@ jobs:
             ../bin/cue vet -c -d '#GuidanceCatalog' . ../../kit/guidance/openchain-guidance-catalog.json
             ../bin/cue vet -c -d '#Policy' . ../../output/gemara-policy.json
             ../bin/cue vet -c -d '#EnforcementLog' . ../../output/gemara-enforcement.json
+            ../bin/cue vet -c -d '#AuditLog' . ../../output/gemara-audit.json
+            # Stable schemas: SBOM quality, capabilities and threats
+            ../bin/cue vet -c -d '#ControlCatalog' . ../../compliance/gemara-sbom-quality-controls.json
+            ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-sbom-quality-evaluation.json
+            ../bin/cue vet -c -d '#CapabilityCatalog' . ../../compliance/gemara-capabilities.json
+            ../bin/cue vet -c -d '#ThreatCatalog' . ../../compliance/gemara-threats.json
           ) 2>&1 | tee output/gemara.log
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
