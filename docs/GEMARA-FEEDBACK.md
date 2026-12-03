@@ -114,12 +114,27 @@ to know which files a review must cover, with which record fields, keeps
 that list in its own mapping file. Is a structured list of required
 evidence in scope?
 
+## 9. An evaluation entry has no assessor
+
+`#ControlEvaluation` and `#AssessmentLog` have no actor. Maintainer reviews
+recorded by different people therefore need one Evaluation Log per
+reviewer, with the reviewer as the log author:
+
+```json
+"metadata": {"id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI", "type": "EvaluationLog",
+             "author": {"id": "TakashiNinjouji", "name": "TakashiNinjouji", "type": "Human"}}
+```
+
+Could an assessment log name its executor, as an `#AcceptedMethod` does?
+
 ## Context
 
 - The checklist comes from the Guidance Catalog (L1). The evaluation
   reads the Control Catalog (L2) generated from it and writes the
-  Evaluation Log (L5), and the decision reads that log. The Policy and
-  Enforcement Log are reference exports and are not used for decisions.
+  Evaluation Log (L5), and the decision reads that log. The selfcert-pvtr
+  Privateer plugin also reads the Policy (L3) and the reviewers'
+  Evaluation Logs, and its results are compared with the Python
+  evaluator's. The Enforcement Log is a reference export.
 - Human review and technical checks are both modelled as evaluation
   methods, `Intent` and `Manual` for the review and `Behavioral` and
   `Automated` for each check.

@@ -17,7 +17,8 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
-| Python tests | 131 passed | [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278) |
+| Python tests | 136 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
+| Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and on the kit example | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
@@ -214,6 +215,26 @@ Evaluation Log (L5) and the technical results instead of
 33 `Passed` and 1 `Needs Review` for ISO/IEC 5230 and 34 and 1 for
 ISO/IEC 18974, the four blockers were unchanged, and the kit example
 reported 69 `Needs Review`. [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278)
+
+## Policy and review logs as plugin inputs (M4)
+
+`kit/export/gemara.py reviews` writes one Gemara Evaluation Log per
+reviewer from the review records, which are unchanged. Each `yes` or `no`
+is an entry with the reviewed files and their recorded SHA-256 as
+evidence. The Policy now states the review age as a parameter of each
+assessment plan and references the evidence mapping and `selfcert.json`
+as local supplements. The kit run writes `project-checks.json` with the
+outcomes of the sample's Q17 and binary review hooks. The
+[selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) plugin
+reads these documents, runs nine rules per requirement through the
+Privateer SDK v1.35.0, and writes one Gemara v1.6.0 Evaluation Log. CI
+installs the plugin at a pinned commit and compares its results with the
+Python evaluator's. On the branch, the review log and the plugin's log
+passed the pinned CUE validation, 136 Python tests passed, and all 69
+results matched: 67 `Passed` and 2 `Needs Review` for the sample, 69
+`Needs Review` for the kit example. Parity on these two projects covers
+few `Failed` or `Unknown` cases; the plugin's unit tests cover them.
+[Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514)
 
 ## Signed evaluation of main (M7)
 
