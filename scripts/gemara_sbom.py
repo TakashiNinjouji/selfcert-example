@@ -29,7 +29,7 @@ GEMARA_VERSION = '1.6.0'
 LABELS = {'source': 'Source SBOM', 'binary': 'Build SBOM for the GNU executable'}
 GROUP = {'id': 'sbom', 'title': 'SBOM quality', 'description': 'Source and build SPDX 3.0.1 SBOMs'}
 CONSISTENCY = 'SBOM-CONSISTENCY'
-# Pinned guideline sources, as recorded in docs/M3-PROFILE-BASELINES.md.
+# Pinned guideline sources, as recorded in selfassess-lab milestones/M3-PROFILE-BASELINES.md.
 REFERENCES = {
     'Telco-1.2': {'id': 'OPENCHAIN-TELCO-SBOM-1.2', 'title': 'OpenChain Telco SBOM Guide', 'version': '1.2',
                   'description': 'Published 1.2 at 681dbf694bb00eaa8c14984df06771bd637d51dc, SHA-256 '
