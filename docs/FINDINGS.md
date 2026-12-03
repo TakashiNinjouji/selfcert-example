@@ -137,8 +137,8 @@ step result stopping at `Failed`, reproduced the Python status rule without
 a special case. Synthetic scenarios with stale reviews, an expired
 conformance review and failed or missing technical results also matched,
 including `Failed` and `Unknown` items. Run from the Privateer CLI, the
-SDK logs a warning for every step that does not apply, 41 per run on the
-minimal example, which hides the result line among them.
+SDK logs a warning for every step that does not apply, which buries the
+result line among many warnings.
 
 ## Two-tier supply policy
 
