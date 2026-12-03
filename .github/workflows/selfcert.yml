@@ -72,6 +72,7 @@ jobs:
           python "$KIT/kit/evaluate/selfcert.py" decide --config "$CONFIG" > "$out/decision.json"
           python "$KIT/kit/export/gemara.py" policy --config "$CONFIG"
           python "$KIT/kit/export/gemara.py" enforcement --config "$CONFIG"
+          python "$KIT/kit/export/gemara.py" reviews --config "$CONFIG"
           jq -r '"Readiness: " + .readiness + " / Pending: " + (.pending|tostring) + " / Status: " + .status' "$out/readiness.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate Gemara documents against pinned schema
         working-directory: ${{ runner.temp }}/gemara
@@ -80,6 +81,9 @@ jobs:
         run: |
           "$RUNNER_TEMP/bin/cue" vet -c -d '#ControlCatalog' . "$KIT/kit/controls/openchain-checklist-controls.json"
           "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$OUT/gemara-checklist-evaluation.json"
+          for f in "$OUT"/gemara-reviews-*.json; do
+            if [ -e "$f" ]; then "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$f"; fi
+          done
           # Experimental schemas in Gemara v1.6.0; reference exports only
           "$RUNNER_TEMP/bin/cue" vet -c -d '#GuidanceCatalog' . "$KIT/kit/guidance/openchain-guidance-catalog.json"
           "$RUNNER_TEMP/bin/cue" vet -c -d '#Policy' . "$OUT/gemara-policy.json"
@@ -102,6 +106,8 @@ jobs:
             ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/selfcert.cdxa.json
             ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/gemara-policy.json
             ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/gemara-enforcement.json
+            ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/gemara-reviews-*.json
+            ${{ inputs.working-directory }}/${{ steps.evaluate.outputs.output }}/project-checks.json
           if-no-files-found: warn
 
   attest:

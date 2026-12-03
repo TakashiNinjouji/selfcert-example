@@ -99,10 +99,51 @@ class PolicyExport(unittest.TestCase):
         self.assertEqual(self.policy['metadata']['version'], '1.0')
         self.assertEqual(self.policy['implementation-plan']['evaluation-timeline']['start'], '2026-12-03T00:00:00+09:00')
 
+    def test_plans_state_the_review_age_and_the_supplements(self):
+        for plan in self.policy['adherence']['assessment-plans']:
+            self.assertEqual(plan['parameters'], [{
+                'id': gemara.MAX_AGE_PARAMETER, 'label': 'Maximum review age in days',
+                'description': 'A maintainer review older than this many days does not count',
+                'accepted-values': ['365']}])
+        refs = {r['id']: r for r in self.policy['metadata']['mapping-references']}
+        self.assertEqual(refs[gemara.EVIDENCE_MAPPING_ID]['url'], 'file:compliance/checklist.json')
+        self.assertIn(gemara.CONFIG_ID, refs)
+
     def test_pending_project_has_no_implementation_plan(self):
         reviews = [{'id': r['id'], 'answer': 'pending'} for r in self.rows]
         policy = gemara.build_policy(CONFIG, self.rows, reviews, gemara.generic_instructions(), REPO)
         self.assertNotIn('implementation-plan', policy)
+
+
+class ReviewLogs(unittest.TestCase):
+    def setUp(self):
+        self.rows, self.reviews, *_ = sample_evaluation()
+
+    def test_one_log_per_reviewer_with_each_recorded_answer(self):
+        logs = gemara.build_review_logs(CONFIG, self.rows, self.reviews, 'abc')
+        self.assertEqual(set(logs), {'TakashiNinjouji'})
+        log = logs['TakashiNinjouji']
+        self.assertEqual(log['metadata']['author'], {'id': 'TakashiNinjouji', 'name': 'TakashiNinjouji', 'type': 'Human'})
+        answered = {r['id']: r for r in self.reviews if r['answer'] in ('yes', 'no')}
+        self.assertEqual({e['control']['entry-id'] for e in log['evaluations']}, set(answered))
+        for entry in log['evaluations']:
+            review = answered[entry['control']['entry-id']]
+            [assessment] = entry['assessment-logs']
+            self.assertEqual(assessment['result'], 'Passed' if review['answer'] == 'yes' else 'Failed')
+            self.assertTrue(assessment['start'].startswith(review['reviewedAt'] + 'T00:00:00'))
+            self.assertEqual([(e['source']['coordinate'], e['source']['digest']) for e in assessment.get('evidence', [])],
+                             [(r['path'], 'sha256:' + r['sha256']) for r in review['evidence']])
+
+    def test_pending_answers_are_not_reviews(self):
+        reviews = [{**r, 'answer': 'pending'} for r in self.reviews]
+        self.assertEqual(gemara.build_review_logs(CONFIG, self.rows, reviews), {})
+
+    def test_a_no_answer_is_a_failed_review(self):
+        reviews = [dict(r) for r in self.reviews]
+        reviews[0].update(answer='no', reviewer='other', reviewedAt='2026-12-01')
+        logs = gemara.build_review_logs(CONFIG, self.rows, reviews)
+        self.assertEqual(logs['other']['result'], 'Failed')
+        self.assertNotIn(reviews[0]['id'], {e['control']['entry-id'] for e in logs['TakashiNinjouji']['evaluations']})
 
 
 class EnforcementExport(unittest.TestCase):
@@ -172,8 +213,11 @@ class EnforcementExport(unittest.TestCase):
             before = {p.name: p.read_bytes() for p in (root / 'output').iterdir()}
             run(str(kit / 'export/gemara.py'), 'policy')
             run(str(kit / 'export/gemara.py'), 'enforcement')
+            self.assertIn('no recorded reviews', run(str(kit / 'export/gemara.py'), 'reviews').stdout)
             after = {p.name: p.read_bytes() for p in (root / 'output').iterdir()}
             self.assertEqual({k: after[k] for k in before}, before)
             self.assertEqual(set(after) - set(before), {'gemara-policy.json', 'gemara-enforcement.json'})
+            checks = json.loads(after['project-checks.json'])
+            self.assertEqual((checks['conditions'], checks['items'], checks['evidence']), ({}, {}, {}))
             doc = json.loads(after['gemara-enforcement.json'])
             self.assertEqual(len(doc['actions'][0]['justification']['assessments']), 69)
