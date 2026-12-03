@@ -130,7 +130,7 @@ It could name the technical checks of each question as evaluation methods.
 It could not list the evidence files, conditional evidence or record fields,
 so the plugin reads them from the evidence mapping, referenced from the
 Policy as a local supplement. Sample-specific Python hooks could not run in
-the plugin; their outcomes are passed as `project-checks.json`. With these
+the plugin; their outcomes are passed as a Gemara Evaluation Log. With these
 inputs the plugin matched the Python evaluator on all 69 items for the
 sample and the kit example. The Privateer SDK's aggregation, the most severe
 step result stopping at `Failed`, reproduced the Python status rule without
@@ -139,6 +139,18 @@ conformance review and failed or missing technical results also matched,
 including `Failed` and `Unknown` items. Run from the Privateer CLI, the
 SDK logs a warning for every step that does not apply, which buries the
 result line among many warnings.
+
+## Check results as Gemara logs
+
+The technical results and the outcomes of project-specific checks are now
+Evaluation Logs, so every evaluator input except the evidence mapping and
+`selfcert.json` is a Gemara document. Technical checks needed their own
+Control Catalog, one control per configured check, because an Evaluation
+Log can only evaluate controls of a catalog. A project condition, such as
+whether a binary is distributed, decides which evidence a review must
+cover; it has no place in a Policy and is recorded as `Condition`
+evidence of the project check entries. An evidence hook applies to every
+item that requires the hooked file, so it is recorded per item.
 
 ## Two-tier supply policy
 
