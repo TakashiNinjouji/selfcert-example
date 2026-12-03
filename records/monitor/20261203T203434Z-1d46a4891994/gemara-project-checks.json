@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "id": "OPENCHAIN-SELFCERT-PROJECT-CHECKS",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "description": "Outcomes of project-specific checks; apply to yes answers",
+    "author": {
+      "id": "selfcert-ci",
+      "name": "selfcert CI",
+      "type": "Software"
+    },
+    "mapping-references": [
+      {
+        "id": "OPENCHAIN-SELFCERT",
+        "title": "OpenChain self-certification checklist controls",
+        "version": "1.6.0"
+      }
+    ]
+  },
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example",
+    "type": "Software",
+    "version": "1d46a4891994d115368df6f6bf46af8b2b98d0a2"
+  },
+  "result": "Passed",
+  "evaluations": [
+    {
+      "name": "Known vulnerability detection",
+      "result": "Passed",
+      "message": "Project-specific checks reported no issue",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-17"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-17-01"
+          },
+          "description": "Project-specific checks for this question",
+          "result": "Passed",
+          "message": "Project-specific checks reported no issue",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "item-check"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T20:32:59.122134+00:00",
+          "end": "2026-12-03T20:32:59.122134+00:00",
+          "evidence": [
+            {
+              "id": "condition-binaryDistributed",
+              "type": "Condition",
+              "collected-at": "2026-12-03T20:32:59.122134+00:00",
+              "payload": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
