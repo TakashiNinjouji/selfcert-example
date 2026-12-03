@@ -1,0 +1,92 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "supply",
+  "commit": "389572a37585c081649c2a5f13d27fce64e7e03b",
+  "recordedAt": "2026-12-03T01:33:54Z",
+  "run": {
+    "id": "47012383073",
+    "event": "push",
+    "ref": "refs/heads/main",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073"
+  },
+  "evaluation": {
+    "result": "success"
+  },
+  "lockfileSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+  "digests": {
+    "Cargo.lock": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+    "cargo-metadata.json": "ddc146137c16653bc1a9b0806ad5133a48f97be09dcc3bae4e2af0275fdd9bad",
+    "sbom-source.spdx.json": "6bfeca2026e8717a91866e490e365768c6d4a001bef182441c390d26f137a852",
+    "sbom-binary.spdx.json": "424e608adaab637614b5f12c48d911bc67133e239356b9d598654af6e2074559",
+    "development-audit.json": "ef071f588d74f7d49eefb3f98a5721fe652db0b7dabb85e77df5e1d9cfed4b61",
+    "audit.log": "38a8ff692ea4108e9f73605c81ba45715c4d6a2f7940559381a37bdcafc9f72c",
+    "distribution-inventory.json": "d37ea43535e609d5e335e43abe74c891ceb281d2b1e53cd20fdb2456b0253c60",
+    "gemara-evaluation.json": "83ec24f75428194e0df70bc5ac553d63f1981cb0f2580de3744c7d7532ab6390",
+    "gemara-checklist-evaluation.json": "409c704844df86fb266e5eef09edb78cfbaf8195bdff59daa7d7803563cf14e4",
+    "readiness.json": "a4e5d1a57167539907b5f7badf1c19b3b4dc56e5e51223f57fd1589cb372dbee",
+    "decision.json": "2520ba24b8438c1dac6fffb06eb85857fa194f6564e3f41c7284ddd85d1d0388",
+    "selfcert.cdxa.json": "6e6800f263bd80887f347c4cbed6b14429e4f1a919e98ef4e010c8f8b14f30de"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 0
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 0
+    }
+  ],
+  "advisoryDatabaseCommit": "95ffa3a6ea9f8b8b614bc6c85eff2937f9cc758b",
+  "checklist": {
+    "technicalResult": "Passed",
+    "coverage": {
+      "5230": {
+        "Passed": 33,
+        "Failed": 0,
+        "Unknown": 1
+      },
+      "18974": {
+        "Passed": 34,
+        "Failed": 0,
+        "Unknown": 1
+      }
+    },
+    "pending": 2,
+    "status": "NOT_DECLARED"
+  },
+  "attestation": {
+    "signerWorkflow": "TakashiNinjouji/selfcert-example/.github/workflows/ci.yml",
+    "predicateType": "https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1",
+    "subjects": [
+      "gemara-checklist-evaluation.json",
+      "readiness.json",
+      "selfcert.cdxa.json"
+    ],
+    "copies": "records/supply/20261203T013354Z-389572a37585/"
+  }
+}
