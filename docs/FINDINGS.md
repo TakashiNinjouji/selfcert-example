@@ -134,8 +134,11 @@ the plugin; their outcomes are passed as `project-checks.json`. With these
 inputs the plugin matched the Python evaluator on all 69 items for the
 sample and the kit example. The Privateer SDK's aggregation, the most severe
 step result stopping at `Failed`, reproduced the Python status rule without
-a special case. Parity on these two projects covers few `Failed` or
-`Unknown` items; unit tests in the plugin cover those cases.
+a special case. Synthetic scenarios with stale reviews, an expired
+conformance review and failed or missing technical results also matched,
+including `Failed` and `Unknown` items. Run from the Privateer CLI, the
+SDK logs a warning for every step that does not apply, 41 per run on the
+minimal example, which hides the result line among them.
 
 ## Two-tier supply policy
 

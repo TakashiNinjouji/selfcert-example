@@ -18,7 +18,7 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
 | Python tests | 136 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
-| Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and on the kit example | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
+| Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and the kit example, and in three synthetic scenarios with `Failed` and `Unknown` items | [Branch run 47061155962](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47061155962) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
@@ -215,6 +215,21 @@ Evaluation Log (L5) and the technical results instead of
 33 `Passed` and 1 `Needs Review` for ISO/IEC 5230 and 34 and 1 for
 ISO/IEC 18974, the four blockers were unchanged, and the kit example
 reported 69 `Needs Review`. [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278)
+
+## Kit repository and wider plugin parity (M4)
+
+The kit moved with its history to
+[selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit), and
+`kit/` is now that repository as a submodule pinned to a commit. The
+`kit-example` job calls selfcert-kit's reusable workflow at the same
+commit, and the copy of the workflow here was removed. CI also compares
+the kit's evaluator and the selfcert-pvtr plugin in three synthetic
+scenarios on a copy of the repository: reviews 400 days old, a
+conformance review older than 18 months, and failed or missing technical
+results. All results matched, including 7 `Failed` and 4 `Unknown` items
+in the third scenario. In selfcert-pvtr's CI, the plugin also ran from
+the Privateer CLI, pvtr v0.24.3, on the kit's minimal example.
+[Branch run 47061155962](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47061155962)
 
 ## Policy and review logs as plugin inputs (M4)
 
