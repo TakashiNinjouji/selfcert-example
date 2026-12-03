@@ -73,7 +73,7 @@ native form. The Evaluation Log is not digested because its assessment
 times change on every run. In the same CI run, the sample's `asOf` was
 2026-12-03 in `Asia/Tokyo` and the minimal example's was 2026-12-02,
 because the template sets no time zone.
-[Kit export mapping](../kit/export/CDXA.md)
+[Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
 ## Gemara reference exports
 
@@ -134,8 +134,11 @@ the plugin; their outcomes are passed as `project-checks.json`. With these
 inputs the plugin matched the Python evaluator on all 69 items for the
 sample and the kit example. The Privateer SDK's aggregation, the most severe
 step result stopping at `Failed`, reproduced the Python status rule without
-a special case. Parity on these two projects covers few `Failed` or
-`Unknown` items; unit tests in the plugin cover those cases.
+a special case. Synthetic scenarios with stale reviews, an expired
+conformance review and failed or missing technical results also matched,
+including `Failed` and `Unknown` items. Run from the Privateer CLI, the
+SDK logs a warning for every step that does not apply, which buries the
+result line among many warnings.
 
 ## Two-tier supply policy
 

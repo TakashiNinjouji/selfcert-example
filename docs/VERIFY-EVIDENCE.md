@@ -27,7 +27,7 @@ Use a recent GitHub CLI whose `gh attestation verify` supports
 1. Fetch the evidence branch and find the record for the commit.
 
    ```bash
-   git clone https://github.com/TakashiNinjouji/selfcert-example
+   git clone --recurse-submodules https://github.com/TakashiNinjouji/selfcert-example
    cd selfcert-example
    git fetch origin evidence:refs/remotes/origin/evidence
    commit=$(git rev-parse <commit on main>)   # a short hash is enough here

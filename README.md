@@ -5,7 +5,15 @@ This proof of concept explores how activities supporting self-certification agai
 
 The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. 
 
-To try the approach in your own project, use the language-independent [kit](kit/README.md). It adds a policy, procedures and records to a project without changing its code or build, and evaluates all 69 checklist items into a Gemara Evaluation Log in three steps.
+To try the approach in your own project, use the language-independent [kit](https://github.com/TakashiNinjouji/selfcert-kit). It adds a policy, procedures and records to a project without changing its code or build, and evaluates all 69 checklist items into a Gemara Evaluation Log in three steps.
+
+This repository is one of three:
+
+| Repository | Role |
+| --- | --- |
+| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Checklist catalogs, evaluator, templates and the reusable workflow. Included here as the `kit/` submodule; clone with `--recurse-submodules`. |
+| [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | Privateer plugin that evaluates from the Gemara Policy and review logs. CI here compares its results with the kit's. |
+| selfcert-example | This Rust sample project, which uses the kit and keeps its own records and technical checks. |
 
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
@@ -65,10 +73,10 @@ flowchart LR
 | --- | --- | --- |
 | Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src/), [Cargo.lock](Cargo.lock) |
 | Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
-| Reusable kit | Checklist index, Gemara checklist catalog, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](kit/), [selfcert.yml](.github/workflows/selfcert.yml) |
+| Reusable kit | Gemara guidance and control catalogs, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](https://github.com/TakashiNinjouji/selfcert-kit), [selfcert.yml](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/.github/workflows/selfcert.yml) |
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
-| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
-| Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](kit/guidance/), [kit/export/gemara.py](kit/export/gemara.py) |
+| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](https://github.com/TakashiNinjouji/selfcert-kit/tree/main/controls) |
+| Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](https://github.com/TakashiNinjouji/selfcert-kit/tree/main/guidance), [kit/export/gemara.py](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/gemara.py) |
 | Gemara SBOM quality and threats | SBOM quality controls and log, capabilities and threats from the threat review | [scripts/gemara_sbom.py](scripts/gemara_sbom.py), [scripts/gemara_threats.py](scripts/gemara_threats.py) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
 | Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
@@ -77,7 +85,7 @@ flowchart LR
 | Checklist evaluation | Evaluation of review records and technical results per entry | [scripts/assess_checklist.py](scripts/assess_checklist.py) |
 | Decision | Fail-closed readiness, declaration and release status | [scripts/decision.py](scripts/decision.py) |
 | Supply and monitoring records | Append-only record of each supply event and monitoring run, read by the `supply` and `monitor` checks | [scripts/supply_records.py](scripts/supply_records.py), [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence) |
-| CDXA export | CycloneDX 1.7 attestations for all 69 items, validated against the pinned schema | [kit/export/cdxa.py](kit/export/cdxa.py) |
+| CDXA export | CycloneDX 1.7 attestations for all 69 items, validated against the pinned schema | [kit/export/cdxa.py](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/cdxa.py) |
 | Signing and verification | GitHub artifact attestation of each evaluation of `main`, and a verifier for third parties | [scripts/verify_evidence.py](scripts/verify_evidence.py), [docs/VERIFY-EVIDENCE.md](docs/VERIFY-EVIDENCE.md) |
 | Pipeline | Triggers, gates, evidence upload and draft release jobs | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
@@ -103,7 +111,7 @@ Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/
 
 ### How Gemara is used
 
-Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](kit/README.md#gemara-exports) The sample project adds three uses of stable schemas: a Control Catalog and Evaluation Log for the selected SBOM quality rules, and Capability and Threat Catalogs generated from the [threat review](compliance/THREATS.md), linked from the technical controls. The verifier can write its result as an Audit Log (L7), an experimental schema. [Verification](docs/VERIFY-EVIDENCE.md) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
+Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/README.md#gemara-exports) The sample project adds three uses of stable schemas: a Control Catalog and Evaluation Log for the selected SBOM quality rules, and Capability and Threat Catalogs generated from the [threat review](compliance/THREATS.md), linked from the technical controls. The verifier can write its result as an Audit Log (L7), an experimental schema. [Verification](docs/VERIFY-EVIDENCE.md) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
 The diagram traces one entry that combines technical checks with a human review.
 
@@ -156,7 +164,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - A locked x86-64 GNU build and a CI job that keeps failure diagnostics. [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
 - SPDX 3.0.1 source and build SBOMs that pass official-model SHACL validation and consistency checks against Cargo and ELF evidence. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
 - Gemara catalogs and evaluation logs that pass CUE validation, plus review-record checks for age and digests
-- A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](kit/README.md)
+- A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](https://github.com/TakashiNinjouji/selfcert-kit)
 - Maintainer reviews for 67 of the 69 items, each bound to the digests of the reviewed files, with the merge gate and the supply records in operation
 - Append-only supply and monitoring records on the `evidence` branch, and a signed evaluation of every push to `main`. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980)
 - A CycloneDX 1.7 attestation export of all 69 items, validated against the pinned schema
@@ -249,4 +257,4 @@ A recipient could then verify integrity and provenance within the disclosed scop
 
 Feedback is welcome on the information models, assessment methods, automation boundaries, interoperability and the limitations identified so far. For public issues, include the commit or CI run and the steps to reproduce. Follow the DCO and REUSE requirements when contributing, and use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Licensed under [Apache-2.0](LICENSE). The kit templates in [kit/templates/](kit/templates/) are dedicated to the public domain under [CC0-1.0](LICENSES/CC0-1.0.txt). Copyright 2026 selfcert-example contributors.
+Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors. The kit in `kit/` is the [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) submodule, licensed under Apache-2.0 with its templates and examples dedicated to the public domain under CC0-1.0; see its README.

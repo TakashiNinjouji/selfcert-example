@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          # kit/ is the selfcert-kit submodule, pinned to a commit
+          submodules: true
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12.14'
@@ -114,6 +116,9 @@ jobs:
           (cd .cache/gemara && ../bin/cue vet -c -d '#EvaluationLog' . ../../output/pvtr-checklist-evaluation.json)
           python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json \
             --report output/pvtr-parity.json
+          # Also compare in synthetic scenarios with stale reviews, an expired
+          # conformance review, and failed or missing technical results.
+          python scripts/parity_scenarios.py .cache/bin/selfcert-pvtr --report output/pvtr-parity-scenarios.json
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
       - name: Summarize CI link evidence
@@ -163,16 +168,16 @@ jobs:
           if-no-files-found: ignore
 
   kit-example:
-    # Evaluate the minimal kit example with the reusable workflow at this
-    # commit. Not a required check for merges.
-    uses: ./.github/workflows/selfcert.yml
+    # Evaluate the kit's minimal example with selfcert-kit's reusable workflow
+    # at the commit the kit/ submodule pins. Not a required check for merges.
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@74bc8b101c94b4462b536ee074f435e76b50c7ce
     permissions:
       contents: read
     with:
       pvtr-ref: 671b7c639c5a99f2ab92ae1921d378ea7196d726
-      working-directory: kit/examples/minimal
-      kit-repository: ${{ github.repository }}
-      kit-ref: ${{ github.sha }}
+      working-directory: .selfcert-kit/examples/minimal
+      kit-repository: TakashiNinjouji/selfcert-kit
+      kit-ref: 74bc8b101c94b4462b536ee074f435e76b50c7ce
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,
