@@ -12,6 +12,7 @@ shows where and from what a result was produced, not that the reviews
 behind it are adequate.
 """
 import argparse
+import datetime as dt
 import json
 import re
 import subprocess
@@ -67,6 +68,14 @@ def select(records, commit, kind=None):
     return max(signed, key=lambda r: r['recordedAt'])
 
 
+def latest_signed(records, kind=None):
+    """The most recent record that names an attestation."""
+    signed = [r for r in records or [] if 'attestation' in r and (kind is None or r.get('kind') == kind)]
+    if not signed:
+        raise ValueError('No signed record on the evidence branch')
+    return max(signed, key=lambda r: r['recordedAt'])
+
+
 def check_copies(record, read, repository=REPOSITORY):
     """Return {name: bytes} after checking the copies against the record's digests."""
     attestation = record['attestation']
@@ -100,15 +109,72 @@ def verify_signatures(record, files, repository=REPOSITORY, run=subprocess.run):
                 raise ValueError(f'No signature for {name} names commit {record["commit"][:12]} and its run')
 
 
+AUDIT_CRITERIA = 'VERIFY-EVIDENCE'
+EVIDENCE_BRANCH = 'EVIDENCE-BRANCH'
+STEPS = {
+    'history': ('Append-only history', 'The evidence branch history only adds records'),
+    'digests': ('Copies match the record', 'The stored copies of the signed files match the recorded SHA-256 digests'),
+    'signatures': ('Signatures verified', 'GitHub artifact attestations sign the files for the expected '
+                   'repository, workflow, predicate type, commit and run'),
+}
+
+
+def audit_log(outcomes, record, repository, auditor, at):
+    """Gemara v1.6.0 Audit Log (experimental schema) for one verification run.
+
+    outcomes is a list of (step, result type, description). The log records
+    what this run checked. It is an independent audit only when someone
+    other than the maintainer and the project's CI runs it.
+    """
+    commit = (record or {}).get('commit', 'unknown')
+    files = record['attestation']['subjects'] if record and 'attestation' in record else []
+    evidence = [{
+        'id': f'EV-{n:02}', 'type': 'EvaluationLog' if name == 'gemara-checklist-evaluation.json' else 'Record',
+        'collected-at': at, 'description': f'Stored copy of {name}',
+        'source': {'reference-id': EVIDENCE_BRANCH, 'coordinate': record['attestation']['copies'] + name,
+                   'digest': 'sha256:' + record['digests'][name]},
+    } for n, name in enumerate(files, 1)]
+    software = auditor in (None, '', 'ci')
+    return {
+        'metadata': {
+            'id': f'SELFCERT-AUDIT-{commit[:12]}', 'type': 'AuditLog', 'gemara-version': '1.6.0',
+            'description': ('Verification of a signed evaluation of main with scripts/verify_evidence.py. '
+                            'Independent only when run by someone other than the maintainer and the project CI.'),
+            'author': ({'id': 'ci', 'name': 'selfcert CI', 'type': 'Software'} if software
+                       else {'id': auditor, 'name': auditor, 'type': 'Human'}),
+            'mapping-references': [
+                {'id': AUDIT_CRITERIA, 'title': 'Verify a signed evaluation of main', 'version': '1',
+                 'url': f'https://github.com/{repository}/blob/main/docs/VERIFY-EVIDENCE.md'},
+                {'id': EVIDENCE_BRANCH, 'title': 'Evidence branch', 'version': (record or {}).get('recordedAt', 'unknown'),
+                 'url': f'https://github.com/{repository}/tree/evidence'},
+            ],
+        },
+        'target': {'id': repository, 'name': repository, 'type': 'Software', 'version': commit},
+        'summary': ('All checked steps passed' if outcomes and all(o[1] in ('Strength', 'Observation') for o in outcomes)
+                    else 'Verification failed: ' + '; '.join(o[2] for o in outcomes if o[1] in ('Finding', 'Gap'))),
+        'criteria': [{'reference-id': AUDIT_CRITERIA, 'remarks': 'Steps of docs/VERIFY-EVIDENCE.md'}],
+        'results': [{
+            'id': 'R-' + step.upper(), 'title': STEPS[step][0], 'type': kind, 'description': text,
+            'criteria-reference': {'reference-id': AUDIT_CRITERIA, 'entries': [{'reference-id': step}]},
+            **({'evidence': evidence} if evidence and step != 'history' else {}),
+        } for step, kind, text in outcomes],
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--commit', required=True,
-                        help='Commit on main: the full SHA or a unique prefix of at least 7 hex digits')
+    which = parser.add_mutually_exclusive_group(required=True)
+    which.add_argument('--commit', help='Commit on main: the full SHA or a unique prefix of at least 7 hex digits')
+    which.add_argument('--latest', action='store_true', help='The latest signed record on the evidence branch')
     parser.add_argument('--kind', choices=('supply', 'monitor'))
     parser.add_argument('--ref', default=REMOTE_REF, help='Fetched evidence branch (default: %(default)s)')
     parser.add_argument('--repository', default=REPOSITORY)
     parser.add_argument('--digests-only', action='store_true', help='Skip gh attestation verify')
+    parser.add_argument('--audit-log', type=Path, help='Also write the result as a Gemara Audit Log to this file')
+    parser.add_argument('--auditor', default='ci', help='Name of the person running the audit (default: ci)')
     args = parser.parse_args(argv)
+    outcomes, record, failure = [], None, None
+    step = 'history'
     try:
         records, invalid = ledger_records(args.ref)
         if records is None:
@@ -119,14 +185,32 @@ def main(argv=None):
         if problems:
             raise ValueError('Evidence branch is not append-only: ' + '; '.join(problems))
         print('History of the evidence branch only adds records')
-        record = select(records, resolve_commit(args.commit, records), args.kind)
+        outcomes.append(('history', 'Strength', STEPS['history'][1]))
+        step = 'digests'
+        if args.latest:
+            record = latest_signed(records, args.kind)
+        else:
+            record = select(records, resolve_commit(args.commit, records), args.kind)
         files = check_copies(record, git_reader(args.ref), args.repository)
         print(f'Digests match for {", ".join(files)} in {record["attestation"]["copies"]}')
-        if not args.digests_only:
+        outcomes.append(('digests', 'Strength', STEPS['digests'][1] + ' in ' + record['attestation']['copies']))
+        step = 'signatures'
+        if args.digests_only:
+            outcomes.append(('signatures', 'Observation', 'Signatures were not checked (--digests-only)'))
+        else:
             verify_signatures(record, files, args.repository)
             print(f'Signatures verified: {args.repository}, {SIGNER_WORKFLOW}, run {record["run"]["id"]}')
+            outcomes.append(('signatures', 'Strength', f"{STEPS['signatures'][1]}: run {record['run']['id']}"))
     except (ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
-        parser.exit(1, f'Evidence verification failed: {exc}\n')
+        failure = exc
+        outcomes.append((step, 'Finding', str(exc)))
+    if args.audit_log:
+        at = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        args.audit_log.write_text(json.dumps(audit_log(outcomes, record, args.repository, args.auditor, at),
+                                             indent=2) + '\n')
+        print('Audit log written to', args.audit_log)
+    if failure is not None:
+        parser.exit(1, f'Evidence verification failed: {failure}\n')
 
 
 if __name__ == '__main__':
