@@ -19,12 +19,16 @@ NOT_IMPLEMENTED = [
 ]
 
 
-def decision(readiness, quality, authorization):
+def decision(log, technical_ok, quality, authorization):
+    """Decide from the checklist Evaluation Log (L5), the technical result and the SBOM quality gate."""
     extra = [] if quality.get('qualityGate') == 'PASS' else ['SBOM_QUALITY_NOT_PASSED']
-    return selfcert.decision(readiness, authorization, extra + NOT_IMPLEMENTED)
+    return selfcert.decide(log, technical_ok, authorization, extra + NOT_IMPLEMENTED)
 
 
 if __name__ == '__main__':
     load = lambda p: json.loads(Path(p).read_text())
-    print(json.dumps(decision(load('output/readiness.json'), load('output/sbom-quality.json'),
-                              load('policies/automation.json')), indent=2))
+    config = selfcert.load_config('selfcert.json')
+    technical = load(config['technicalResults'])
+    print(json.dumps(decision(load('output/gemara-checklist-evaluation.json'),
+                              selfcert.technical_passed(technical, config),
+                              load('output/sbom-quality.json'), load('policies/automation.json')), indent=2))

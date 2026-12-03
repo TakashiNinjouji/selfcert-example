@@ -9,7 +9,7 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Figure | Value | Source |
 | --- | --- | --- |
 | Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 47012383073](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) |
-| Items `Unknown` | OC-5230-33 and OC-18974-34, the completeness affirmations | Same run |
+| Items `Needs Review` | OC-5230-33 and OC-18974-34, the completeness affirmations; reported as `Unknown` before the Gemara inputs change | [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278) |
 | Items `Failed` | 0 | Same run |
 | Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](../compliance/checklist.json) |
 | Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
@@ -17,7 +17,7 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
-| Python tests | 130 passed | Same run |
+| Python tests | 131 passed | [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
@@ -175,8 +175,9 @@ technical-check methods, the release and declaration gates, and 11
 assessment requirement modifications for project-specific instructions.
 The Enforcement Log records both gates as `Enforced`, each citing the two
 open completeness items. The Guidance Catalog, Policy and Enforcement Log
-schemas are experimental in Gemara v1.6.0, so the evaluation and the
-decision do not read these documents. In CI on the branch and on `main`
+schemas are experimental in Gemara v1.6.0. The Guidance Catalog has since
+become the checklist source; the Policy and Enforcement Log are still not
+read. [Gemara inputs](#gemara-catalogs-and-log-as-inputs-m4) In CI on the branch and on `main`
 after PR #47, all three passed the pinned CUE validation in this
 repository and in the kit example, 118 Python tests passed and the result
 stayed at 67 of 69. [Main run 46992956569](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46992956569) · [Feedback drafts](GEMARA-FEEDBACK.md)
@@ -197,6 +198,22 @@ failure. CI writes one with `--digests-only` for the latest signed record.
 All five documents passed the pinned CUE validation on the branch and on
 `main` after PR #49, 130 Python tests passed and the result stayed at 67
 of 69. [Branch run 47010585757](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47010585757) · [Main run 47012383073](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073)
+
+## Gemara catalogs and log as inputs (M4)
+
+The kit's own checklist index was removed. The Guidance Catalog (L1) is
+now the source of the 69 questions, with the pinned OpenChain sources and
+their digests in `kit/guidance/sources.json`. `kit/evaluate/catalog.py`
+generates the Control Catalog (L2) from it, byte for byte as before, and
+the evaluator reads item text from L2 and the standard from the linked L1
+guideline. Results follow Gemara's terms: an item that needs maintainer
+action is `Needs Review`, and only missing technical evidence is
+`Unknown`. The decision and the Enforcement Log are built from the
+Evaluation Log (L5) and the technical results instead of
+`readiness.json`. On the branch, 131 Python tests passed, the result was
+33 `Passed` and 1 `Needs Review` for ISO/IEC 5230 and 34 and 1 for
+ISO/IEC 18974, the four blockers were unchanged, and the kit example
+reported 69 `Needs Review`. [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278)
 
 ## Signed evaluation of main (M7)
 

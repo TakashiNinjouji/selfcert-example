@@ -62,10 +62,10 @@ class Kit(unittest.TestCase):
             config = minimal_project(root)
             report = selfcert.run(config, TODAY, root=root)
             self.assertEqual(len(report['checklist']), 69)
-            self.assertTrue(all(x['result'] == 'Unknown' and x['method'] == 'manual' for x in report['checklist']))
+            self.assertTrue(all(x['result'] == 'Needs Review' and x['method'] == 'manual' for x in report['checklist']))
             log = json.loads((root / 'output' / 'gemara-checklist-evaluation.json').read_text())
             self.assertEqual(log['metadata']['type'], 'EvaluationLog')
-            self.assertEqual(log['result'], 'Unknown')
+            self.assertEqual(log['result'], 'Needs Review')
             self.assertEqual({e['control']['reference-id'] for e in log['evaluations']}, {selfcert.CATALOG_ID})
 
     def test_one_review_passes_and_changed_evidence_reverts(self):
@@ -76,7 +76,7 @@ class Kit(unittest.TestCase):
             result = lambda: next(x for x in selfcert.run(config, TODAY, root=root)['checklist'] if x['id'] == item)
             self.assertEqual(result()['result'], 'Passed')
             (root / 'POLICY.md').write_text('# Policy, edited after review\n')
-            self.assertEqual(result()['result'], 'Unknown')
+            self.assertEqual(result()['result'], 'Needs Review')
             self.assertIn('Invalid evidence: Digest mismatch', result()['issues'])
 
     def test_cli_and_fail_closed_decision(self):
@@ -130,7 +130,7 @@ class Init(unittest.TestCase):
         config = selfcert.load_config(self.root / 'selfcert.json')
         report = selfcert.run(config, TODAY, root=self.root)
         self.assertEqual(len(report['checklist']), 69)
-        self.assertTrue(all(x['result'] == 'Unknown' for x in report['checklist']))
+        self.assertTrue(all(x['result'] == 'Needs Review' for x in report['checklist']))
         self.assertTrue(all(x['method'] == 'manual' for x in report['checklist']))
         evidence = {p for x in report['checklist'] for p in x['candidateEvidence']}
         self.assertTrue(all((self.root / p).is_file() for p in evidence), evidence)
@@ -195,7 +195,7 @@ class EvidenceRules(unittest.TestCase):
         item = self.configure({'candidateEvidence': [ops], 'recordRequirements': {ops: ['channelTests']}}, [ops])
         self.review(item, [ops])
         first = self.result(item)
-        self.assertEqual(first['result'], 'Unknown')
+        self.assertEqual(first['result'], 'Needs Review')
         self.assertIn('Required record field is empty: ops.json#channelTests', first['issues'])
         (self.root / ops).write_text(json.dumps({'channelTests': [{'date': '2026-12-01'}], 'improvements': []}))
         self.review(item, [ops])
@@ -207,7 +207,7 @@ class EvidenceRules(unittest.TestCase):
                                'conditionalEvidence': {'binaryDistributed': ['binary.json']}})
         self.review(item, ['POLICY.md'])
         self.assertEqual(self.result(item)['result'], 'Passed')
-        self.assertEqual(self.result(item, conditions={'binaryDistributed': True})['result'], 'Unknown')
+        self.assertEqual(self.result(item, conditions={'binaryDistributed': True})['result'], 'Needs Review')
         self.review(item, ['POLICY.md', 'binary.json'])
         self.assertEqual(self.result(item, conditions={'binaryDistributed': True})['result'], 'Passed')
 
@@ -239,7 +239,7 @@ class ReviewHelper(unittest.TestCase):
                                   if x['id'] == 'OC-5230-01')
             self.assertEqual(result()['result'], 'Passed')
             kit_review.record('OC-5230-01', config, 'pending', None, None, TODAY, [], {})
-            self.assertEqual(result()['result'], 'Unknown')
+            self.assertEqual(result()['result'], 'Needs Review')
 
     def test_rejects_missing_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -272,7 +272,7 @@ class MinimalExample(unittest.TestCase):
             config = selfcert.load_config(root / 'selfcert.json')
             report = selfcert.run(config, TODAY, root=root)
             self.assertEqual(len(report['checklist']), 69)
-            self.assertEqual({x['result'] for x in report['checklist']}, {'Unknown'})
+            self.assertEqual({x['result'] for x in report['checklist']}, {'Needs Review'})
             self.assertEqual(report['readiness'], 'NOT_READY')
             log = json.loads((root / 'output' / 'gemara-checklist-evaluation.json').read_text())
             self.assertEqual(len(log['evaluations']), 69)

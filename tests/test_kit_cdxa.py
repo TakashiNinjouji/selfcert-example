@@ -61,7 +61,7 @@ class CdxaExport(unittest.TestCase):
         self.assertEqual(sorted(requirements), sorted(selfcert.EXPECTED))
         for item in selfcert.EXPECTED:
             values = props(doc, f'selfcert:item:{item}:')
-            self.assertEqual((values['answer'], values['result']), ('pending', 'Unknown'))
+            self.assertEqual((values['answer'], values['result']), ('pending', 'Needs Review'))
         self.assertEqual(declarations['attestations'][0]['map'], [])
         self.assertNotIn('affirmation', declarations)
         for attestation in declarations['attestations']:
