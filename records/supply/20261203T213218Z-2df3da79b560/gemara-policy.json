@@ -1,0 +1,2754 @@
+{
+  "title": "selfcert-example self-certification policy",
+  "metadata": {
+    "id": "SELFCERT-EXAMPLE-POLICY",
+    "type": "Policy",
+    "gemara-version": "1.6.0",
+    "description": "Structure of the self-certification policy: scope, imported checklist guidance and controls, assessment plans and gates. The policy text is POLICY.md.",
+    "author": {
+      "id": "maintainer",
+      "name": "TakashiNinjouji",
+      "type": "Human"
+    },
+    "mapping-references": [
+      {
+        "id": "OPENCHAIN-SELFCERT-GUIDANCE",
+        "title": "OpenChain self-certification checklist guidance",
+        "version": "1.6.0",
+        "description": "Gemara Guidance Catalog in kit/guidance/openchain-guidance-catalog.json"
+      },
+      {
+        "id": "OPENCHAIN-SELFCERT",
+        "title": "OpenChain self-certification checklist controls",
+        "version": "1.6.0",
+        "description": "Gemara Control Catalog in kit/controls/openchain-checklist-controls.json"
+      },
+      {
+        "id": "POLICY-TEXT",
+        "title": "Policy text",
+        "version": "1.0",
+        "url": "file:POLICY.md"
+      },
+      {
+        "id": "SELFCERT-EVIDENCE-MAPPING",
+        "title": "Evidence mapping (local supplement)",
+        "version": "1.6.0",
+        "description": "Evidence files, conditional evidence and record fields that each review must cover; evidence-requirements in an assessment plan is prose",
+        "url": "file:compliance/checklist.json"
+      },
+      {
+        "id": "SELFCERT-CONFIG",
+        "title": "Kit configuration (local supplement)",
+        "version": "1.6.0",
+        "description": "Locations of the review records, operational records and technical results",
+        "url": "file:selfcert.json"
+      }
+    ],
+    "version": "1.0"
+  },
+  "contacts": {
+    "responsible": [
+      {
+        "name": "TakashiNinjouji",
+        "social": "https://github.com/TakashiNinjouji"
+      }
+    ],
+    "accountable": [
+      {
+        "name": "TakashiNinjouji",
+        "social": "https://github.com/TakashiNinjouji"
+      }
+    ]
+  },
+  "scope": {
+    "in": {
+      "groups": [
+        "project"
+      ]
+    }
+  },
+  "imports": {
+    "guidance": [
+      {
+        "reference-id": "OPENCHAIN-SELFCERT-GUIDANCE"
+      }
+    ],
+    "catalogs": [
+      {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "assessment-requirement-modifications": [
+          {
+            "id": "MOD-OC-5230-17",
+            "target-id": "OC-5230-17-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Confirm bar association consultation route and access to suitable legal expertise"
+          },
+          {
+            "id": "MOD-OC-5230-21",
+            "target-id": "OC-5230-21-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Inspect actual release component records against locked dependencies and archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-5230-22",
+            "target-id": "OC-5230-22-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review binary distribution safeguards even when distribution is not planned. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-5230-24",
+            "target-id": "OC-5230-24-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review integration scenarios and additional obligations. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-5230-27",
+            "target-id": "OC-5230-27-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Inspect attribution procedure and actual notices; REUSE alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-5230-28",
+            "target-id": "OC-5230-28-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review artifact preparation and delivery procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-5230-29",
+            "target-id": "OC-5230-29-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review archive retention and retrieval procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-18974-16",
+            "target-id": "OC-18974-16-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review threat model and residual risks for supplied source and CI"
+          },
+          {
+            "id": "MOD-OC-18974-20",
+            "target-id": "OC-18974-20-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Verify monitoring of all supported supplied revisions, not just current main"
+          },
+          {
+            "id": "MOD-OC-18974-21",
+            "target-id": "OC-18974-21-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Review repeated security tests and release checks; build alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          },
+          {
+            "id": "MOD-OC-18974-31",
+            "target-id": "OC-18974-31-01",
+            "modification-type": "Modify",
+            "modification-rationale": "Project-specific instruction in the evidence mapping",
+            "text": "Inspect component records and actual archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence."
+          }
+        ]
+      }
+    ]
+  },
+  "adherence": {
+    "evaluation-methods": [
+      {
+        "id": "EV-REVIEW",
+        "type": "Intent",
+        "mode": "Manual",
+        "required": true,
+        "executor": {
+          "id": "maintainer",
+          "name": "TakashiNinjouji",
+          "type": "Human"
+        },
+        "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+      },
+      {
+        "id": "EV-CHECK-REUSE",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check reuse; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-BUILD",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check build; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-SBOM",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check sbom; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-LICENSE",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check license; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-AUDIT",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check audit; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-BINARY",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check binary; decides the technical result"
+      },
+      {
+        "id": "EV-CHECK-SUPPLY",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": false,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check supply; informs the items it is assigned to"
+      },
+      {
+        "id": "EV-CHECK-MONITOR",
+        "type": "Behavioral",
+        "mode": "Automated",
+        "required": false,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Technical check monitor; informs the items it is assigned to"
+      }
+    ],
+    "assessment-plans": [
+      {
+        "id": "AP-OC-5230-01",
+        "requirement-id": "OC-5230-01-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-02",
+        "requirement-id": "OC-5230-02-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, CONTRIBUTING.md, compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-03",
+        "requirement-id": "OC-5230-03-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, POLICY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-04",
+        "requirement-id": "OC-5230-04-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, compliance/TRAINING.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-05",
+        "requirement-id": "OC-5230-05-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, compliance/TRAINING.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-06",
+        "requirement-id": "OC-5230-06-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-07",
+        "requirement-id": "OC-5230-07-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-08",
+        "requirement-id": "OC-5230-08-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-09",
+        "requirement-id": "OC-5230-09-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-10",
+        "requirement-id": "OC-5230-10-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-11",
+        "requirement-id": "OC-5230-11-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-12",
+        "requirement-id": "OC-5230-12-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-LICENSE",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check license; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, deny.toml, compliance/PROCEDURES.md; technical checks license, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-13",
+        "requirement-id": "OC-5230-13-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, compliance/records/operations.json; non-empty channelTests in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-14",
+        "requirement-id": "OC-5230-14-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-15",
+        "requirement-id": "OC-5230-15-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-16",
+        "requirement-id": "OC-5230-16-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-17",
+        "requirement-id": "OC-5230-17-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/records/operations.json; non-empty legalExpertiseConfirmation in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-18",
+        "requirement-id": "OC-5230-18-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-19",
+        "requirement-id": "OC-5230-19-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-20",
+        "requirement-id": "OC-5230-20-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-21",
+        "requirement-id": "OC-5230-21-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-SBOM",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check sbom; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks sbom, binary, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-22",
+        "requirement-id": "OC-5230-22-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, docs/BINARY-RELEASE.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks binary. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-23",
+        "requirement-id": "OC-5230-23-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-24",
+        "requirement-id": "OC-5230-24-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, POLICY.md, docs/BINARY-RELEASE.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks binary. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-25",
+        "requirement-id": "OC-5230-25-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-26",
+        "requirement-id": "OC-5230-26-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-LICENSE",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check license; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; technical checks license, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-27",
+        "requirement-id": "OC-5230-27-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-REUSE",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check reuse; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks reuse, binary, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-28",
+        "requirement-id": "OC-5230-28-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, docs/BINARY-RELEASE.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks binary. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-29",
+        "requirement-id": "OC-5230-29-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, docs/BINARY-RELEASE.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks binary. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-30",
+        "requirement-id": "OC-5230-30-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, CONTRIBUTING.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-31",
+        "requirement-id": "OC-5230-31-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of CONTRIBUTING.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-32",
+        "requirement-id": "OC-5230-32-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-33",
+        "requirement-id": "OC-5230-33-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/conformance.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-5230-34",
+        "requirement-id": "OC-5230-34-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/conformance.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-01",
+        "requirement-id": "OC-18974-01-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, SECURITY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-02",
+        "requirement-id": "OC-18974-02-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, POLICY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-03",
+        "requirement-id": "OC-18974-03-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, POLICY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-04",
+        "requirement-id": "OC-18974-04-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, compliance/TRAINING.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-05",
+        "requirement-id": "OC-18974-05-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-06",
+        "requirement-id": "OC-18974-06-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, compliance/TRAINING.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-07",
+        "requirement-id": "OC-18974-07-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/operations.json; non-empty reviews in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-08",
+        "requirement-id": "OC-18974-08-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/operations.json, compliance/records/participants.json; non-empty reviews in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-09",
+        "requirement-id": "OC-18974-09-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-10",
+        "requirement-id": "OC-18974-10-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-11",
+        "requirement-id": "OC-18974-11-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-12",
+        "requirement-id": "OC-18974-12-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-13",
+        "requirement-id": "OC-18974-13-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-14",
+        "requirement-id": "OC-18974-14-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, compliance/records/operations.json; non-empty metricMeasurements in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-15",
+        "requirement-id": "OC-18974-15-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/operations.json; non-empty improvements in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-16",
+        "requirement-id": "OC-18974-16-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/THREATS.md, compliance/records/operations.json; non-empty threatReviews in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-17",
+        "requirement-id": "OC-18974-17-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-AUDIT",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check audit; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md; technical checks audit, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-18",
+        "requirement-id": "OC-18974-18-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-19",
+        "requirement-id": "OC-18974-19-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-20",
+        "requirement-id": "OC-18974-20-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-AUDIT",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check audit; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-MONITOR",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check monitor; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md; technical checks audit, monitor. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-21",
+        "requirement-id": "OC-18974-21-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-BUILD",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check build; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-AUDIT",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check audit; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks build, audit, binary, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-22",
+        "requirement-id": "OC-18974-22-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-AUDIT",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check audit; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; technical checks audit, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-23",
+        "requirement-id": "OC-18974-23-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md, SECURITY.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-24",
+        "requirement-id": "OC-18974-24-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/records/operations.json; non-empty channelTests in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-25",
+        "requirement-id": "OC-18974-25-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-26",
+        "requirement-id": "OC-18974-26-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-27",
+        "requirement-id": "OC-18974-27-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-28",
+        "requirement-id": "OC-18974-28-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/participants.json, compliance/records/operations.json; non-empty securityExpertiseConfirmation in compliance/records/operations.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-29",
+        "requirement-id": "OC-18974-29-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of POLICY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-30",
+        "requirement-id": "OC-18974-30-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; technical checks supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-31",
+        "requirement-id": "OC-18974-31-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-SBOM",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check sbom; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-BINARY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check binary; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; when binaryDistributed, also compliance/records/binary-review.json; technical checks sbom, binary, supply. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-32",
+        "requirement-id": "OC-18974-32-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of SECURITY.md, compliance/PROCEDURES.md. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-33",
+        "requirement-id": "OC-18974-33-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          },
+          {
+            "id": "EV-CHECK-AUDIT",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": true,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check audit; decides the technical result"
+          },
+          {
+            "id": "EV-CHECK-SUPPLY",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check supply; informs the items it is assigned to"
+          },
+          {
+            "id": "EV-CHECK-MONITOR",
+            "type": "Behavioral",
+            "mode": "Automated",
+            "required": false,
+            "executor": {
+              "id": "selfcert-ci",
+              "name": "selfcert CI",
+              "type": "Software"
+            },
+            "description": "Technical check monitor; informs the items it is assigned to"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/PROCEDURES.md; technical checks audit, supply, monitor. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-34",
+        "requirement-id": "OC-18974-34-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/conformance.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "AP-OC-18974-35",
+        "requirement-id": "OC-18974-35-01",
+        "frequency": "Every evaluation",
+        "evaluation-methods": [
+          {
+            "id": "EV-REVIEW",
+            "type": "Intent",
+            "mode": "Manual",
+            "required": true,
+            "executor": {
+              "id": "maintainer",
+              "name": "TakashiNinjouji",
+              "type": "Human"
+            },
+            "description": "Authorized maintainer answers yes with a rationale and the SHA-256 of each reviewed evidence file; editing reviewed evidence voids the review"
+          }
+        ],
+        "evidence-requirements": "Maintainer review recording the SHA-256 of compliance/records/conformance.json. A review older than 365 days does not count.",
+        "parameters": [
+          {
+            "id": "max-review-age-days",
+            "label": "Maximum review age in days",
+            "description": "A maintainer review older than this many days does not count",
+            "accepted-values": [
+              "365"
+            ]
+          }
+        ]
+      }
+    ],
+    "enforcement-methods": [
+      {
+        "id": "EM-RELEASE-GATE",
+        "type": "Gate",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "Release stays BLOCKED unless every item is Passed, the technical result is Passed and no other blocker remains"
+      },
+      {
+        "id": "EM-DECLARATION-GATE",
+        "type": "Gate",
+        "mode": "Automated",
+        "required": true,
+        "executor": {
+          "id": "selfcert-ci",
+          "name": "selfcert CI",
+          "type": "Software"
+        },
+        "description": "The kit never issues a declaration; the status stays NOT_DECLARED"
+      }
+    ],
+    "non-compliance": "An item that is not Passed keeps the release blocked and the declaration withheld until a maintainer review and the linked checks support it."
+  },
+  "implementation-plan": {
+    "evaluation-timeline": {
+      "start": "2026-12-03T00:00:00+09:00",
+      "notes": "Evaluated on each run of the configured workflow"
+    },
+    "enforcement-timeline": {
+      "start": "2026-12-03T00:00:00+09:00",
+      "notes": "Gates apply from the recorded adoption"
+    }
+  }
+}
