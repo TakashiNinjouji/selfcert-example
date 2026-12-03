@@ -7,4 +7,4 @@
 - SPDX: https://spdx.github.io/spdx-spec/v3.0.1/
 - REUSE: https://reuse.software/spec/
 Local checklist summaries are original paraphrases, not normative text or an official mapping. Review against the original standard and checklist.
-- Kit checklist: the Gemara Guidance Catalog [kit/guidance/openchain-guidance-catalog.json](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/guidance/openchain-guidance-catalog.json) holds the paraphrased questions, and [kit/guidance/sources.json](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/guidance/sources.json) records the pinned commit and SHA-256 of both checklists. The OpenChain Reference-Material repository is licensed under CC0-1.0.
+- Kit checklist: the Gemara Guidance Catalog [kit/guidance/openchain-guidance-catalog.json](https://github.com/self-assessment-automation/kit/blob/main/guidance/openchain-guidance-catalog.json) holds the paraphrased questions, and [kit/guidance/sources.json](https://github.com/self-assessment-automation/kit/blob/main/guidance/sources.json) records the pinned commit and SHA-256 of both checklists. The OpenChain Reference-Material repository is licensed under CC0-1.0.

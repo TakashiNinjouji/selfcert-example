@@ -9,7 +9,7 @@ attestation (Sigstore):
 - `gemara-checklist-evaluation.json`, `readiness.json` and `selfcert.cdxa.json`, always;
 - from records written after 2026-12-03, also the Gemara documents that the
   evaluators read or write: the Policy, the review, technical-check and
-  project-check Evaluation Logs, the selfcert-pvtr plugin's Evaluation Log
+  project-check Evaluation Logs, the pvtr-selfassess plugin's Evaluation Log
   and the comparison reports.
 
 Each record lists its signed files in `attestation.subjects`, so the steps

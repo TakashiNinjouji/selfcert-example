@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Compare the kit's Python evaluator with the selfcert-pvtr plugin in synthetic scenarios.
+"""Compare the kit's Python evaluator with the pvtr-selfassess plugin in synthetic scenarios.
 
-  python scripts/parity_scenarios.py .cache/bin/selfcert-pvtr
+  python scripts/parity_scenarios.py .cache/bin/pvtr-selfassess
 
 Each scenario runs in a copy of the repository with this run's outputs, so
 the real records and outputs are not changed. A scenario moves the
