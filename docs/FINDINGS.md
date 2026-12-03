@@ -119,6 +119,24 @@ technical evidence gives `Unknown`. The two completeness affirmations are
 longer depends on the local `readiness.json`, which remains as the
 detailed record of review issues.
 
+## Policy and review logs as plugin inputs
+
+Writing each maintainer review as a Gemara Evaluation Log entry needed one
+log per reviewer, because an entry has no assessor of its own and the log
+author is the only actor. The reviewed files fit the assessment evidence,
+with the recorded SHA-256 as the digest of a source mapping. The Policy
+could carry the review age only by repeating a parameter in all 69 plans.
+It could name the technical checks of each question as evaluation methods.
+It could not list the evidence files, conditional evidence or record fields,
+so the plugin reads them from the evidence mapping, referenced from the
+Policy as a local supplement. Sample-specific Python hooks could not run in
+the plugin; their outcomes are passed as `project-checks.json`. With these
+inputs the plugin matched the Python evaluator on all 69 items for the
+sample and the kit example. The Privateer SDK's aggregation, the most severe
+step result stopping at `Failed`, reproduced the Python status rule without
+a special case. Parity on these two projects covers few `Failed` or
+`Unknown` items; unit tests in the plugin cover those cases.
+
 ## Two-tier supply policy
 
 The draft treats each merge to `main` as a supply event, which depends
