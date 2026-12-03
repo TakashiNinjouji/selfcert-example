@@ -95,6 +95,9 @@ jobs:
             for f in ../../output/gemara-reviews-*.json; do
               if [ -e "$f" ]; then ../bin/cue vet -c -d '#EvaluationLog' . "$f"; fi
             done
+            ../bin/cue vet -c -d '#ControlCatalog' . ../../output/gemara-technical-checks.json
+            ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-technical-evaluation.json
+            ../bin/cue vet -c -d '#EvaluationLog' . ../../output/gemara-project-checks.json
             # Experimental schemas in Gemara v1.6.0; reference exports only
             ../bin/cue vet -c -d '#GuidanceCatalog' . ../../kit/guidance/openchain-guidance-catalog.json
             ../bin/cue vet -c -d '#Policy' . ../../output/gemara-policy.json
@@ -109,7 +112,7 @@ jobs:
       - name: Evaluate with the Privateer plugin and compare
         shell: bash
         env:
-          PVTR_REF: 671b7c639c5a99f2ab92ae1921d378ea7196d726
+          PVTR_REF: c6a46184c1101182762831f5b4ed5c5e1c474f1a
         run: |
           GOBIN="$PWD/.cache/bin" go install "github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@$PVTR_REF"
           .cache/bin/selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
@@ -170,14 +173,14 @@ jobs:
   kit-example:
     # Evaluate the kit's minimal example with selfcert-kit's reusable workflow
     # at the commit the kit/ submodule pins. Not a required check for merges.
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@74bc8b101c94b4462b536ee074f435e76b50c7ce
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@c129206e0254b19d5f9f13d45b5957b4c02980b5
     permissions:
       contents: read
     with:
-      pvtr-ref: 671b7c639c5a99f2ab92ae1921d378ea7196d726
+      pvtr-ref: c6a46184c1101182762831f5b4ed5c5e1c474f1a
       working-directory: .selfcert-kit/examples/minimal
       kit-repository: TakashiNinjouji/selfcert-kit
-      kit-ref: 74bc8b101c94b4462b536ee074f435e76b50c7ce
+      kit-ref: c129206e0254b19d5f9f13d45b5957b4c02980b5
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,

@@ -17,7 +17,7 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
-| Python tests | 136 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
+| Python tests | 137 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
 | Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and the kit example, and in three synthetic scenarios with `Failed` and `Unknown` items | [Branch run 47061155962](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47061155962) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
@@ -215,6 +215,18 @@ Evaluation Log (L5) and the technical results instead of
 33 `Passed` and 1 `Needs Review` for ISO/IEC 5230 and 34 and 1 for
 ISO/IEC 18974, the four blockers were unchanged, and the kit example
 reported 69 `Needs Review`. [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278)
+
+## Check results as Gemara logs (M4)
+
+The kit now writes the technical results as an Evaluation Log of a
+generated Control Catalog with one control per configured check, and the
+outcomes of project-specific hooks as an Evaluation Log of the checklist
+catalog, with the project conditions as evidence. The selfcert-pvtr plugin
+reads both instead of `technical-results.json` and `project-checks.json`.
+On the branch, the three documents passed the pinned CUE validation, 137
+Python tests passed, and the plugin matched all 69 results on the sample,
+on the kit example and in the three synthetic scenarios.
+[Branch run 47065845036](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47065845036)
 
 ## Kit repository and wider plugin parity (M4)
 

@@ -217,8 +217,9 @@ class EnforcementExport(unittest.TestCase):
             after = {p.name: p.read_bytes() for p in (root / 'output').iterdir()}
             self.assertEqual({k: after[k] for k in before}, before)
             self.assertEqual(set(after) - set(before), {'gemara-policy.json', 'gemara-enforcement.json'})
-            checks = json.loads(after['project-checks.json'])
-            self.assertEqual((checks['conditions'], checks['items'], checks['evidence']), ({}, {}, {}))
+            # Without technical checks or hooks, the kit writes no check documents.
+            self.assertFalse({'gemara-technical-checks.json', 'gemara-technical-evaluation.json',
+                              'gemara-project-checks.json'} & set(after))
             doc = json.loads(after['gemara-enforcement.json'])
             self.assertEqual(len(doc['actions'][0]['justification']['assessments']), 69)
 
@@ -236,3 +237,26 @@ class Parity(unittest.TestCase):
         self.assertEqual(differences, [{'id': other['evaluations'][0]['control']['entry-id'],
                                         'reference': log['evaluations'][0]['result'], 'other': 'Failed'}])
         self.assertEqual(sum(counts.values()), 68)
+
+
+class CheckLogs(unittest.TestCase):
+    def test_sample_writes_technical_and_project_check_logs(self):
+        sys.path.insert(0, str(REPO / 'kit' / 'evaluate'))
+        import checklogs
+        catalog_doc = checklogs.technical_catalog(CONFIG)
+        self.assertEqual([c['id'] for c in catalog_doc['controls']],
+                         ['CHECK-' + c.upper() for c in CONFIG['technicalChecks']])
+        technical = [{'id': c, 'exit': 0} for c in CONFIG['technicalChecks']]
+        technical[0]['exit'] = 1
+        log = checklogs.technical_log(CONFIG, technical[:-1], 'T')
+        results = [e['result'] for e in log['evaluations']]
+        self.assertEqual((results[0], results[-1], log['result']), ('Failed', 'Unknown', 'Failed'))
+        rows = selfcert.load_rows(CONFIG, REPO)
+        checks = {'conditions': {'binaryDistributed': False}, 'items': {'OC-18974-17': ['no scan']},
+                  'evidence': {'compliance/records/binary-review.json': ['not approved']}}
+        doc = checklogs.project_checks_log(rows, checks, 'T', CONFIG)
+        self.assertEqual([(e['control']['entry-id'], e['result']) for e in doc['evaluations']],
+                         [('OC-18974-17', 'Unknown')])
+        self.assertEqual(doc['evaluations'][0]['assessment-logs'][0]['evidence'][0]['payload'], False)
+        hooked = checklogs.project_checks_log(rows, {**checks, 'conditions': {'binaryDistributed': True}}, 'T', CONFIG)
+        self.assertIn('Needs Review', {e['result'] for e in hooked['evaluations']})
