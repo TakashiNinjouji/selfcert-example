@@ -1,14 +1,14 @@
 # PoC implementation status
 
-Status through PR #47 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through PR #49 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## Current figures
 
-Figures from the main run after PR #47 on `c5c7927`, unless stated otherwise.
+Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 46992956569](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46992956569) |
+| Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 47012383073](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) |
 | Items `Unknown` | OC-5230-33 and OC-18974-34, the completeness affirmations | Same run |
 | Items `Failed` | 0 | Same run |
 | Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](../compliance/checklist.json) |
@@ -16,8 +16,8 @@ Figures from the main run after PR #47 on `c5c7927`, unless stated otherwise.
 | Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](../scripts/decision.py) |
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
-| Gemara documents | L2 and L5 used by the evaluation; L1, L3 and L6 exported for reference and validated against the pinned experimental schemas | Same run |
-| Python tests | 118 passed | Same run |
+| Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
+| Python tests | 130 passed | Same run |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
 
@@ -180,6 +180,23 @@ decision do not read these documents. In CI on the branch and on `main`
 after PR #47, all three passed the pinned CUE validation in this
 repository and in the kit example, 118 Python tests passed and the result
 stayed at 67 of 69. [Main run 46992956569](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46992956569) · [Feedback drafts](GEMARA-FEEDBACK.md)
+
+## Gemara SBOM quality, threats and audit log (M3, M5, M7)
+
+`scripts/gemara_sbom.py` writes a Control Catalog with one control for
+local consistency and one for each of Telco 1.2, CISA 2026 and BSI
+2.1.0, with 15 requirements read from the selected rules, and an
+Evaluation Log from `sbom-quality.json`. Each profile stays `Unknown`
+because only selected rules are checked, and the quality gate is
+unchanged. `scripts/gemara_threats.py` turns the six rows of
+`compliance/THREATS.md` into a Threat Catalog with a six-entry Capability
+Catalog, and four technical controls now link the threats that their
+treatment names. `scripts/verify_evidence.py` gained `--latest`,
+`--audit-log` and `--auditor` and writes a Gemara Audit Log, including on
+failure. CI writes one with `--digests-only` for the latest signed record.
+All five documents passed the pinned CUE validation on the branch and on
+`main` after PR #49, 130 Python tests passed and the result stayed at 67
+of 69. [Branch run 47010585757](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47010585757) · [Main run 47012383073](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073)
 
 ## Signed evaluation of main (M7)
 

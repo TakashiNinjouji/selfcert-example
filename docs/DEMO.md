@@ -35,7 +35,9 @@ python scripts/verify_evidence.py --commit "$(git rev-parse --short origin/main)
 
 The script checks that the branch history only adds records, that the
 stored copies match the recorded digests, and that GitHub artifact
-attestations sign them for this repository, workflow and commit.
+attestations sign them for this repository, workflow and commit. Add
+`--audit-log audit.json --auditor "Your Name"` to keep the result as a
+Gemara Audit Log.
 
 ## 4. Detect a changed record
 

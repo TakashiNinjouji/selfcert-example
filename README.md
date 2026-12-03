@@ -11,14 +11,14 @@ To try the approach in your own project, use the language-independent [kit](kit/
 
 ## Current results
 
-On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Unknown` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](docs/IMPLEMENTATION-STATUS.md#current-figures)
+On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Unknown` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](docs/IMPLEMENTATION-STATUS.md#current-figures)
 
 ## Architecture
 
 
 ### Overview
 
-The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents that the evaluation uses, and "local" marks project-specific formats. L1, L3 and L6 are also exported to Gemara documents for reference.
+The application is deliberately trivial. The subject of the experiment is the compliance pipeline around it. The diagram maps the pipeline to the Gemara layer model. Solid boxes and arrows show what is implemented, and dashed ones show planned work. Thick borders mark native Gemara documents that the evaluation uses, and "local" marks project-specific formats. L1, L3, L6 and L7 are also exported to experimental Gemara documents for reference.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
         direction TB
         OC["OpenChain 5230 + 18974<br/>34 + 35 checklist questions"]
         L1["L1 Guidance · local<br/>+ Gemara export, experimental"]
-        L2["L2 Control Catalogs · Gemara<br/>6 technical + 69 checklist"]
+        L2["L2 Catalogs · Gemara<br/>controls, threats, SBOM quality"]
         L3["L3 Policy · local<br/>+ Gemara export, experimental"]
         OC --> L1 --> L2 --> L3
     end
@@ -39,14 +39,14 @@ flowchart LR
     end
     subgraph evaluate["Evaluate"]
         direction TB
-        L5["L5 Evaluation Log · Gemara<br/>Passed, Failed or Unknown"]
+        L5["L5 Evaluation Logs · Gemara<br/>checklist, technical, SBOM quality"]
         L6["L6 Enforcement · local<br/>+ Gemara export, experimental"]
         L5 --> L6
     end
     subgraph attest["Attest"]
         direction TB
         X["CDXA export<br/>CycloneDX 1.7"]
-        L7["L7 Audit<br/>signed evaluation of main"]
+        L7["L7 Audit · signed evaluation<br/>+ Gemara Audit Log, experimental"]
         D["Authorized declaration"]
         X --> L7 -.-> D
     end
@@ -69,6 +69,7 @@ flowchart LR
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
 | Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](kit/controls/) |
 | Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](kit/guidance/), [kit/export/gemara.py](kit/export/gemara.py) |
+| Gemara SBOM quality and threats | SBOM quality controls and log, capabilities and threats from the threat review | [scripts/gemara_sbom.py](scripts/gemara_sbom.py), [scripts/gemara_threats.py](scripts/gemara_threats.py) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records/) |
 | Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
 | SBOM generation | SPDX 3.0.1 source and build SBOMs, SHACL validation | [scripts/export.py](scripts/export.py), [scripts/binary.py](scripts/binary.py), [scripts/validate.py](scripts/validate.py) |
@@ -102,7 +103,7 @@ Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/
 
 ### How Gemara is used
 
-Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](kit/README.md#gemara-exports) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
+Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](kit/README.md#gemara-exports) The sample project adds three uses of stable schemas: a Control Catalog and Evaluation Log for the selected SBOM quality rules, and Capability and Threat Catalogs generated from the [threat review](compliance/THREATS.md), linked from the technical controls. The verifier can write its result as an Audit Log (L7), an experimental schema. [Verification](docs/VERIFY-EVIDENCE.md) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](compliance/SOURCES.md) · [Review procedure](compliance/PROCEDURES.md)
 
 The diagram traces one entry that combines technical checks with a human review.
 
@@ -144,7 +145,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 ### Current challenges
 
 - The 69 entries paraphrase the official questions and still need an item-by-item audit against the authoritative text.
-- The evaluation reads only the Control Catalogs (L2) and writes the Evaluation Logs (L5), whose schemas are stable in v1.6.0. Guidance, policy and enforcement stay in local formats and are exported to the experimental Gemara schemas for reference. The export found gaps between those schemas and this use. [Feedback drafts](docs/GEMARA-FEEDBACK.md) Audit (L7) is limited to signing the evaluation of `main`, and independent replay is not implemented.
+- The evaluation reads only the Control Catalogs (L2) and writes the Evaluation Logs (L5), whose schemas are stable in v1.6.0. Guidance, policy and enforcement stay in local formats and are exported to the experimental Gemara schemas for reference. The export found gaps between those schemas and this use. [Feedback drafts](docs/GEMARA-FEEDBACK.md) Audit (L7) covers signing the evaluation of `main` and an Audit Log of each verification, and an audit by someone other than the maintainer and the project CI has not taken place.
 - Schema validation checks structure, not substance. The checklist evaluator checks the presence, age and digests of review records, not whether the underlying activity is adequate. Substantive rules, applicability conditions and freshness rules are still pending.
 - 54 of the 69 entries currently rely on manual review alone, and the remaining 15 combine review with technical checks. Where the boundary of automation should lie remains an open question.
 
@@ -160,6 +161,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - Append-only supply and monitoring records on the `evidence` branch, and a signed evaluation of every push to `main`. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980)
 - A CycloneDX 1.7 attestation export of all 69 items, validated against the pinned schema
 - Reference exports of the guidance (L1), the policy (L3) and the gates (L6) to Gemara v1.6.0, validated against the pinned experimental schemas
+- SBOM quality results, the threat review and each verification as Gemara documents, validated in CI. [Main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073)
 - A fail-closed decision report, a local digest manifest and an archive verifier tested with synthetic fixtures
 - A CRA-inspired deadline calculation that runs on synthetic events only
 
