@@ -112,7 +112,7 @@ jobs:
       - name: Evaluate with the Privateer plugin and compare
         shell: bash
         env:
-          PVTR_REF: e8b373c65059681cc369b01af33a3b9379757459 # v0.1.0-alpha.1
+          PVTR_REF: 4a02bb4d5b6d16a0b825bc8bfdf9c7bddad10937 # v0.1.0-alpha.2
         run: |
           GOBIN="$PWD/.cache/bin" go install "github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@$PVTR_REF"
           .cache/bin/pvtr-selfassess evaluate --root . --out output/pvtr-checklist-evaluation.json
@@ -173,14 +173,14 @@ jobs:
   kit-example:
     # Evaluate the kit's minimal example with kit's reusable workflow
     # at the commit the kit/ submodule pins. Not a required check for merges.
-    uses: self-assessment-automation/kit/.github/workflows/selfcert.yml@10cbeffd39780ca54e08743afa1de7858d31591f # v0.1.0-alpha.1
+    uses: self-assessment-automation/kit/.github/workflows/selfcert.yml@dd148efda6742dd8b432686363f841101b1013f7 # v0.1.0-alpha.2
     permissions:
       contents: read
     with:
-      pvtr-ref: e8b373c65059681cc369b01af33a3b9379757459 # v0.1.0-alpha.1
+      pvtr-ref: 4a02bb4d5b6d16a0b825bc8bfdf9c7bddad10937 # v0.1.0-alpha.2
       working-directory: .selfcert-kit/examples/minimal
       kit-repository: self-assessment-automation/kit
-      kit-ref: 10cbeffd39780ca54e08743afa1de7858d31591f
+      kit-ref: dd148efda6742dd8b432686363f841101b1013f7
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,
