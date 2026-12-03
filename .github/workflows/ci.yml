@@ -116,6 +116,9 @@ jobs:
           (cd .cache/gemara && ../bin/cue vet -c -d '#EvaluationLog' . ../../output/pvtr-checklist-evaluation.json)
           python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json \
             --report output/pvtr-parity.json
+          # Also compare in synthetic scenarios with stale reviews, an expired
+          # conformance review, and failed or missing technical results.
+          python scripts/parity_scenarios.py .cache/bin/selfcert-pvtr --report output/pvtr-parity-scenarios.json
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
       - name: Summarize CI link evidence
