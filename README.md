@@ -14,13 +14,13 @@ This repository is one of three:
 | [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Checklist catalogs, evaluator, templates and the reusable workflow. Included here as the `kit/` submodule; clone with `--recurse-submodules`. |
 | [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | Privateer plugin that evaluates from the Gemara Policy and review logs. CI here compares its results with the kit's. |
 | selfcert-example | This Rust sample project, which uses the kit and keeps its own records and technical checks. |
-| [selfassess-lab](https://github.com/TakashiNinjouji/selfassess-lab) | Research records of the experiment: design, roadmap, status, findings and feedback drafts. |
+| [lab](https://github.com/self-assessment-automation/lab) | Research records of the experiment: design, roadmap, status, findings and feedback drafts. |
 
 [![CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml)
 
 ## Current results
 
-On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Needs Review` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](https://github.com/TakashiNinjouji/selfassess-lab/blob/main/IMPLEMENTATION-STATUS.md#current-figures)
+On 2026-12-03 the evaluation of `main` reported 67 of the 69 checklist items `Passed`: 33 of 34 for ISO/IEC 5230 and 34 of 35 for ISO/IEC 18974. The two remaining items are the completeness affirmations. They stay `Needs Review` because the maintainer has not affirmed conformance, and the decision remains `NOT_DECLARED`. Each evaluation of `main` is signed, and its records are kept on the [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence). A `Passed` item means that the recorded review and the linked checks meet the evaluator's rules. It does not establish conformance. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) · [Verify the evidence](docs/VERIFY-EVIDENCE.md) · [Figures and sources](https://github.com/self-assessment-automation/lab/blob/main/IMPLEMENTATION-STATUS.md#current-figures)
 
 ## Architecture
 
@@ -107,7 +107,7 @@ python scripts/sbom_quality.py
 python scripts/decision.py > output/decision.json
 ```
 
-Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. When the schedule does not run, the maintainer can start the same monitoring by hand on `main`. [Verified implementation status](https://github.com/TakashiNinjouji/selfassess-lab/blob/main/IMPLEMENTATION-STATUS.md)
+Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/readiness.json`. GitHub Actions also validates the Gemara catalogs and evaluation logs and uploads `compliance-evidence` on success. It can upload `ci-diagnostics` when a failure produces diagnostic files. RustSec advisory data is refreshed at evaluation time. The schedule evaluates the checked-out revision. When the schedule does not run, the maintainer can start the same monitoring by hand on `main`. [Verified implementation status](https://github.com/self-assessment-automation/lab/blob/main/IMPLEMENTATION-STATUS.md)
 ## Start here
 
 | Read | For |
@@ -119,7 +119,7 @@ Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/
 
 The design, plans, verified progress, findings and Gemara feedback drafts
 of the experiment are kept in
-[selfassess-lab](https://github.com/TakashiNinjouji/selfassess-lab), where
+[self-assessment-automation/lab](https://github.com/self-assessment-automation/lab), where
 they were moved from `docs/` with their history on 2026-12-03.
 
 ## Feedback and contributions

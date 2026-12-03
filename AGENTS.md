@@ -1,8 +1,8 @@
 # Agent instructions
 Keep the Rust example minimal. Preserve Apache-2.0 and REUSE metadata. Never fabricate checklist evidence or affirm conformance on the maintainer's behalf. Keep technical evaluation distinct from human review. Update tests, documentation and evidence mapping when controls change. Never expose private vulnerability reports or credentials.
 
-Read [the engineering handoff](https://github.com/TakashiNinjouji/selfassess-lab/blob/main/DESIGN.md) for the design and
-[implementation status](https://github.com/TakashiNinjouji/selfassess-lab/blob/main/IMPLEMENTATION-STATUS.md) for verified progress.
+Read [the engineering handoff](https://github.com/self-assessment-automation/lab/blob/main/DESIGN.md) for the design and
+[implementation status](https://github.com/self-assessment-automation/lab/blob/main/IMPLEMENTATION-STATUS.md) for verified progress.
 Work in milestone order toward `v0.1.0-poc.1`. Follow the DCO requirements in
 [CONTRIBUTING.md](CONTRIBUTING.md). Use only genuine contributor sign-offs.
 
