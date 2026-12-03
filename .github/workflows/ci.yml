@@ -173,14 +173,14 @@ jobs:
   kit-example:
     # Evaluate the kit's minimal example with selfcert-kit's reusable workflow
     # at the commit the kit/ submodule pins. Not a required check for merges.
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@7c17cf7b513d4bd418209812554c3dbeb81c46a0
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@d3076faebe14a0f5af2c091900d7dbf7e311d647
     permissions:
       contents: read
     with:
       pvtr-ref: 6ea6e1ed2da0df10f2bcff91c57126415fc294c3
       working-directory: .selfcert-kit/examples/minimal
       kit-repository: TakashiNinjouji/selfcert-kit
-      kit-ref: 7c17cf7b513d4bd418209812554c3dbeb81c46a0
+      kit-ref: d3076faebe14a0f5af2c091900d7dbf7e311d647
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,

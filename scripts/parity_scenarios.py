@@ -51,9 +51,11 @@ def scenario(plugin, base, days, exits):
         run([str(plugin), 'evaluate', '--root', '.', '--as-of', as_of,
              '--out', 'output/pvtr-checklist-evaluation.json'], work)
         read = lambda name: json.loads((work / 'output' / name).read_text())
-        counts, differences = parity.compare(read('gemara-checklist-evaluation.json'),
-                                             read('pvtr-checklist-evaluation.json'))
-        return {'asOf': as_of, 'technical': exits, 'matchingResults': counts, 'differences': differences}
+        reference, other = read('gemara-checklist-evaluation.json'), read('pvtr-checklist-evaluation.json')
+        counts, differences = parity.compare(reference, other)
+        steps = parity.step_differences(reference, other)
+        return {'asOf': as_of, 'technical': exits, 'matchingResults': counts, 'differences': differences,
+                'stepDifferences': steps}
 
 
 def main(argv=None):
@@ -66,8 +68,9 @@ def main(argv=None):
     for name, days, exits in SCENARIOS:
         result = scenario(args.plugin.resolve(), args.as_of, days, exits)
         report[name] = result
-        ok = ok and not result['differences']
+        ok = ok and not result['differences'] and not result['stepDifferences']
         print(name, result['asOf'], 'differences:', len(result['differences']),
+              'rule differences:', len(result['stepDifferences']),
               json.dumps(result['matchingResults'], sort_keys=True))
         for d in result['differences']:
             print(f"  {d['id']}: kit {d['reference']}, plugin {d['other']}")
