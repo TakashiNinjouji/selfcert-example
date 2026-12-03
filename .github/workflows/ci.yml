@@ -104,6 +104,16 @@ jobs:
             ../bin/cue vet -c -d '#CapabilityCatalog' . ../../compliance/gemara-capabilities.json
             ../bin/cue vet -c -d '#ThreatCatalog' . ../../compliance/gemara-threats.json
           ) 2>&1 | tee output/gemara.log
+      - name: Evaluate with the Privateer plugin and compare
+        shell: bash
+        env:
+          PVTR_REF: 671b7c639c5a99f2ab92ae1921d378ea7196d726
+        run: |
+          GOBIN="$PWD/.cache/bin" go install "github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@$PVTR_REF"
+          .cache/bin/selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
+          (cd .cache/gemara && ../bin/cue vet -c -d '#EvaluationLog' . ../../output/pvtr-checklist-evaluation.json)
+          python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json \
+            --report output/pvtr-parity.json
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
       - name: Summarize CI link evidence
@@ -159,6 +169,7 @@ jobs:
     permissions:
       contents: read
     with:
+      pvtr-ref: 671b7c639c5a99f2ab92ae1921d378ea7196d726
       working-directory: kit/examples/minimal
       kit-repository: ${{ github.repository }}
       kit-ref: ${{ github.sha }}

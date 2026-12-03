@@ -221,3 +221,18 @@ class EnforcementExport(unittest.TestCase):
             self.assertEqual((checks['conditions'], checks['items'], checks['evidence']), ({}, {}, {}))
             doc = json.loads(after['gemara-enforcement.json'])
             self.assertEqual(len(doc['actions'][0]['justification']['assessments']), 69)
+
+
+class Parity(unittest.TestCase):
+    def test_reports_each_differing_item(self):
+        sys.path.insert(0, str(REPO / 'kit' / 'evaluate'))
+        import parity
+        *_, log = sample_evaluation()
+        counts, differences = parity.compare(log, log)
+        self.assertEqual((sum(counts.values()), differences), (69, []))
+        other = json.loads(json.dumps(log))
+        other['evaluations'][0]['result'] = 'Failed'
+        counts, differences = parity.compare(log, other)
+        self.assertEqual(differences, [{'id': other['evaluations'][0]['control']['entry-id'],
+                                        'reference': log['evaluations'][0]['result'], 'other': 'Failed'}])
+        self.assertEqual(sum(counts.values()), 68)
