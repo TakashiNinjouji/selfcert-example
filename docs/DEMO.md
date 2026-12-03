@@ -7,7 +7,7 @@ are those of the evaluator, not a claim of conformance.
 Prepare once: Python 3, Git and an authenticated `gh` CLI.
 
 ```bash
-git clone https://github.com/TakashiNinjouji/selfcert-example
+git clone --recurse-submodules https://github.com/TakashiNinjouji/selfcert-example
 cd selfcert-example
 git fetch origin evidence:refs/remotes/origin/evidence
 ```

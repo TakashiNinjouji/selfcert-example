@@ -22,7 +22,7 @@ The upstream 1.7 attestation fixture illustrates these objects.
 
 The schema pins and validator are shared with the kit export in
 `kit/export/cdxa.py`, which covers all 69 items.
-[Kit export mapping](../kit/export/CDXA.md)
+[Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
 ## Field mapping and limits
 

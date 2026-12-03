@@ -146,7 +146,7 @@ against the pinned official schema. The Q17 experiment now uses its schema
 pins and validator. Maintainer reviews and CI checks are separate
 assessors, and gating and item-only checks are separate CI attestations.
 Results, answers and exit codes are properties. Conformance, affirmation
-and signatures stay empty. [Mapping](../kit/export/CDXA.md)
+and signatures stay empty. [Mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
 In a manually dispatched run on `9ae4114`, the pinned schemas matched
 their digests, and both `evaluate` and `kit-example` exported a
@@ -311,7 +311,7 @@ failed supply record and a passed monitoring record. `supply` then
 failed with the recorded evaluation result, and `monitor` passed. After
 an unreadable file was added to the branch, both checks failed and named
 it.
-[Kit](../kit/README.md)
+[Kit](https://github.com/TakashiNinjouji/selfcert-kit)
 
 ## Periodic review date rule (M4)
 

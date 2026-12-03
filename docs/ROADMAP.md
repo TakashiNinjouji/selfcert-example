@@ -44,7 +44,7 @@ Both results are `UNKNOWN` on the empty real history.
 
 The language-independent core of this milestone is extracted into a
 reusable kit. Other projects can apply the 69-control catalog, the
-evaluator and the templates without the Rust sample. [Kit](../kit/README.md)
+evaluator and the templates without the Rust sample. [Kit](https://github.com/TakashiNinjouji/selfcert-kit)
 
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
 - **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. The Gemara Guidance Catalog is the source of the checklist, the evaluator reads the Control Catalog generated from it, and the decision reads the Evaluation Log. The policy and gates are exported to the experimental Gemara Policy and Enforcement Log schemas, which covers part of A15. Maintainer reviews are also written as Gemara Evaluation Logs, one per reviewer, and the selfcert-pvtr plugin evaluates from these logs and the Policy. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
@@ -67,7 +67,7 @@ The maintainer still reviews detection coverage and the method used.
 ## M6 Interoperable Assurance
 
 - **Objective.** Export canonical assessment results and evidence references to CDXA and experimental SPDX 3.1, with explicit semantic gaps.
-- **Implementation.** Partially implemented. The kit exports all 69 items to CDXA, and an unsigned experiment covers development RustSec evidence for Q17. On `main`, the exported file is signed from outside with a GitHub artifact attestation. The CDXA signature fields stay empty. The SPDX 3.1 exporter and the synthetic private-policy scenario remain open. [Kit export mapping](../kit/export/CDXA.md)
+- **Implementation.** Partially implemented. The kit exports all 69 items to CDXA, and an unsigned experiment covers development RustSec evidence for Q17. On `main`, the exported file is signed from outside with a GitHub artifact attestation. The CDXA signature fields stay empty. The SPDX 3.1 exporter and the synthetic private-policy scenario remain open. [Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 - **Verification.** The local Q17 export passed the pinned CycloneDX 1.7 JSON schema and a source projection check. In CI on `9ae4114`, the sample and minimal-example exports passed the pinned schema and a rebuild check, with answers and results preserved as properties. Schema validity does not establish that the mapping preserves meaning. [Mapping and measurements](M6-CDXA-Q17.md) [Assurance design](HANDOFF.md#8-assurance-declarations-and-signing) · [Experimental findings](FINDINGS.md)
 - **Acceptance.** A08, A11.
 - **Open questions.** Which claims retain the same meaning in both models? Which references can an external verifier resolve when policy inputs are restricted?

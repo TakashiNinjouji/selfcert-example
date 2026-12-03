@@ -96,8 +96,12 @@ class Kit(unittest.TestCase):
         self.assertEqual({c['id'] for c in controls}, selfcert.EXPECTED)
 
     def test_kit_contains_no_sample_project_paths(self):
-        for path in (REPO / 'kit').rglob('*'):
-            if path.is_file() and path.suffix in ('.json', '.md', '.py') and path != REPO / 'kit' / 'README.md':
+        # The kit's code, catalogs and templates; its repository documents may name the maintainer.
+        kit = REPO / 'kit'
+        files = [kit / 'init.py', kit / 'review.py'] + [
+            p for d in ('evaluate', 'export', 'controls', 'guidance', 'templates', 'examples') for p in (kit / d).rglob('*')]
+        for path in files:
+            if path.is_file() and path.suffix in ('.json', '.md', '.py'):
                 self.assertNotIn('TakashiNinjouji', path.read_text(), path)
         for folder in ('guidance', 'controls'):
             for path in (REPO / 'kit' / folder).rglob('*.json'):

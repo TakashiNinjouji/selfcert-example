@@ -73,7 +73,7 @@ native form. The Evaluation Log is not digested because its assessment
 times change on every run. In the same CI run, the sample's `asOf` was
 2026-12-03 in `Asia/Tokyo` and the minimal example's was 2026-12-02,
 because the template sets no time zone.
-[Kit export mapping](../kit/export/CDXA.md)
+[Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
 ## Gemara reference exports
 
