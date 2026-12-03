@@ -1,0 +1,110 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "supply",
+  "commit": "62fe1aae298b2f2ec01dfec9402342b8f4a03d9b",
+  "recordedAt": "2026-12-03T17:53:04Z",
+  "run": {
+    "id": "47167006783",
+    "event": "push",
+    "ref": "refs/heads/main",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47167006783"
+  },
+  "evaluation": {
+    "result": "success"
+  },
+  "lockfileSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+  "digests": {
+    "Cargo.lock": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+    "cargo-metadata.json": "ddc146137c16653bc1a9b0806ad5133a48f97be09dcc3bae4e2af0275fdd9bad",
+    "sbom-source.spdx.json": "648cb98d8133399b7a6bf5bd05c09c73eae5c9e44de2e32c701c75edfda31cce",
+    "sbom-binary.spdx.json": "74670bff6a302152e344bcdd24e925947a55f366442b62714e5c4bbcd93d5f6f",
+    "development-audit.json": "1aa0cc1b1d793ab58171c1fcbf5da6100beaa82277be39e895fd03451a0c84e8",
+    "audit.log": "74f093d010793215d5a02c4b3bef55698e88a2a568c84966de23504158018e35",
+    "distribution-inventory.json": "d37ea43535e609d5e335e43abe74c891ceb281d2b1e53cd20fdb2456b0253c60",
+    "gemara-evaluation.json": "3d2f8f0c53e0fbd83fcd198773886cb67126d9ed4add0a2b057afa48c94f77a6",
+    "gemara-checklist-evaluation.json": "b7ab6c4562b00f95d7c6216acbfb234b9e6705ee74bfbf7993b30bc073e0e144",
+    "readiness.json": "5010a3ca9f4949721133fa4f7dc8b26b160df6081d0e871f3bc6178ac5b17adf",
+    "decision.json": "2520ba24b8438c1dac6fffb06eb85857fa194f6564e3f41c7284ddd85d1d0388",
+    "selfcert.cdxa.json": "f9f9e5d9680a6cae660a3427d43a21fee1d6ef0dc549dda19779c88bd98a6130",
+    "gemara-policy.json": "eaf4e7b839695a98627eb945e67c39536b7a22407b0ffe2266a4a1b6635e984c",
+    "gemara-technical-checks.json": "35269f49b6febee3fddcefea94e758efac990f998d44d4a3bf5cc8c7b53f789d",
+    "gemara-technical-evaluation.json": "2687b631b73f7441a8c4e45a8cdec692ec9586946b0feabdaa44771445437818",
+    "gemara-project-checks.json": "61c7de38d69c3aba5f6b72f09f405ad6a824a26a42a6cbb6bba54b3f524a24a2",
+    "pvtr-checklist-evaluation.json": "935663ddf4a434a38042a6e6af000e24dc2fc435e7582172fd5c2f00e99c1fec",
+    "pvtr-parity.json": "41e66845ffd59fc91f4a4681cce8d230909988764f9fa6792f6db72d4606b377",
+    "pvtr-parity-scenarios.json": "d2cc86dc154af98ce4a26de17324cc806a5e8bb880b6432fb8b91af148c21fca",
+    "gemara-reviews-TakashiNinjouji.json": "8709727804d6750dc6ad2b20c8d10893b3db3fda0e24e5ed8fdf20a0eee12fec"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 0
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 0
+    }
+  ],
+  "advisoryDatabaseCommit": "7a3b44c6877a878e00632e8177af5636e07403ee",
+  "checklist": {
+    "technicalResult": "Passed",
+    "coverage": {
+      "5230": {
+        "Failed": 0,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 33
+      },
+      "18974": {
+        "Failed": 0,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 34
+      }
+    },
+    "pending": 2,
+    "status": "NOT_DECLARED"
+  },
+  "attestation": {
+    "signerWorkflow": "TakashiNinjouji/selfcert-example/.github/workflows/ci.yml",
+    "predicateType": "https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1",
+    "subjects": [
+      "gemara-checklist-evaluation.json",
+      "readiness.json",
+      "selfcert.cdxa.json",
+      "gemara-policy.json",
+      "gemara-technical-checks.json",
+      "gemara-technical-evaluation.json",
+      "gemara-project-checks.json",
+      "pvtr-checklist-evaluation.json",
+      "pvtr-parity.json",
+      "pvtr-parity-scenarios.json",
+      "gemara-reviews-TakashiNinjouji.json"
+    ],
+    "copies": "records/supply/20261203T175304Z-62fe1aae298b/"
+  }
+}
