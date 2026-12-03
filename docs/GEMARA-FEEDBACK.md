@@ -92,11 +92,34 @@ that differ only in the author:
 Would an independence or relationship field, or a convention for it, be
 in scope?
 
+## 7. A mapping reference has no structured digest
+
+`#MappingReference` has `id`, `title`, `version`, `description` and
+`url`. A Guidance Catalog that paraphrases pinned source documents can
+state their SHA-256 only in `description`:
+
+```json
+{"id": "OPENCHAIN-5230-CHECKLIST", "version": "53c2d2122f3cede7668917e65ff194db77c26a0c",
+ "description": "Official checklist, CC0-1.0, SHA-256 01b6d746...0152",
+ "url": "https://github.com/OpenChain-Project/Reference-Material/blob/53c2d21.../iso-5230-2020-Self-Certification-Checklist.md"}
+```
+
+Evidence mappings in the Audit Log already have a `digest`. Could mapping
+references have one too, so that a catalog can bind its sources?
+
+## 8. Required evidence files cannot be listed in a Policy
+
+`#AssessmentPlan.evidence-requirements` is prose. An evaluator that has
+to know which files a review must cover, with which record fields, keeps
+that list in its own mapping file. Is a structured list of required
+evidence in scope?
+
 ## Context
 
-- The evaluation reads only the Control Catalog (L2) and writes the
-  Evaluation Log (L5), both stable in v1.6.0. The three documents above
-  are reference exports and are not used for decisions.
+- The checklist comes from the Guidance Catalog (L1). The evaluation
+  reads the Control Catalog (L2) generated from it and writes the
+  Evaluation Log (L5), and the decision reads that log. The Policy and
+  Enforcement Log are reference exports and are not used for decisions.
 - Human review and technical checks are both modelled as evaluation
   methods, `Intent` and `Manual` for the review and `Behavioral` and
   `Automated` for each check.

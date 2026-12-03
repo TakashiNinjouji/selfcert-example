@@ -103,6 +103,22 @@ the stored copies by digest, but it has no field that says whether the
 auditor is independent of the audited project, so the description has to
 say it.
 
+## Gemara documents as inputs
+
+Making the Guidance Catalog the source of the checklist, and the Control
+Catalog the evaluator's input, needed one local file. A Gemara mapping
+reference has an identifier, title, version, description and URL, but no
+structured digest, so the pinned SHA-256 of each official checklist
+appears there only as text and stays structured in `sources.json`. The
+Control Catalog carries no standard, so the evaluator finds it through
+the guideline that each control links to. Adopting the Gemara result
+values separated two causes that the earlier single `Unknown` hid: an
+item waiting for a maintainer is now `Needs Review`, and only missing
+technical evidence gives `Unknown`. The two completeness affirmations are
+`Needs Review`. Because the decision reads the Evaluation Log, it no
+longer depends on the local `readiness.json`, which remains as the
+detailed record of review issues.
+
 ## Two-tier supply policy
 
 The draft treats each merge to `main` as a supply event, which depends
