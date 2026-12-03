@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          # kit/ is the selfcert-kit submodule, pinned to a commit
+          # kit/ is the kit submodule, pinned to a commit
           submodules: true
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -112,16 +112,16 @@ jobs:
       - name: Evaluate with the Privateer plugin and compare
         shell: bash
         env:
-          PVTR_REF: 1bc59f1cb268eed86644183bbb21426f29a7e10d
+          PVTR_REF: e8b373c65059681cc369b01af33a3b9379757459 # v0.1.0-alpha.1
         run: |
-          GOBIN="$PWD/.cache/bin" go install "github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@$PVTR_REF"
-          .cache/bin/selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
+          GOBIN="$PWD/.cache/bin" go install "github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@$PVTR_REF"
+          .cache/bin/pvtr-selfassess evaluate --root . --out output/pvtr-checklist-evaluation.json
           (cd .cache/gemara && ../bin/cue vet -c -d '#EvaluationLog' . ../../output/pvtr-checklist-evaluation.json)
           python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json \
             --report output/pvtr-parity.json
           # Also compare in synthetic scenarios with stale reviews, an expired
           # conformance review, and failed or missing technical results.
-          python scripts/parity_scenarios.py .cache/bin/selfcert-pvtr --report output/pvtr-parity-scenarios.json
+          python scripts/parity_scenarios.py .cache/bin/pvtr-selfassess --report output/pvtr-parity-scenarios.json
       - name: Enforce technical checks
         run: test "$(jq -er .technicalResult output/readiness.json)" = Passed
       - name: Summarize CI link evidence
@@ -171,16 +171,16 @@ jobs:
           if-no-files-found: ignore
 
   kit-example:
-    # Evaluate the kit's minimal example with selfcert-kit's reusable workflow
+    # Evaluate the kit's minimal example with kit's reusable workflow
     # at the commit the kit/ submodule pins. Not a required check for merges.
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@423d4e563f791f2bcdf16cfa136cdec88c3f8b86
+    uses: self-assessment-automation/kit/.github/workflows/selfcert.yml@10cbeffd39780ca54e08743afa1de7858d31591f # v0.1.0-alpha.1
     permissions:
       contents: read
     with:
-      pvtr-ref: 1bc59f1cb268eed86644183bbb21426f29a7e10d
+      pvtr-ref: e8b373c65059681cc369b01af33a3b9379757459 # v0.1.0-alpha.1
       working-directory: .selfcert-kit/examples/minimal
-      kit-repository: TakashiNinjouji/selfcert-kit
-      kit-ref: 423d4e563f791f2bcdf16cfa136cdec88c3f8b86
+      kit-repository: self-assessment-automation/kit
+      kit-ref: 10cbeffd39780ca54e08743afa1de7858d31591f
 
   ledger:
     # Append-only supply and monitoring records on the evidence branch,

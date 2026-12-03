@@ -5,14 +5,14 @@ This proof of concept explores how activities supporting self-certification agai
 
 The policies and artifacts are intended solely to explore workflow feasibility, not to demonstrate operational suitability or quality. This project makes no claim of conformance or regulatory compliance. CRA-inspired workflows illustrate possible implementation approaches. 
 
-To try the approach in your own project, use the language-independent [kit](https://github.com/TakashiNinjouji/selfcert-kit). It adds a policy, procedures and records to a project without changing its code or build, and evaluates all 69 checklist items into a Gemara Evaluation Log in three steps.
+To try the approach in your own project, use the language-independent [kit](https://github.com/self-assessment-automation/kit). It adds a policy, procedures and records to a project without changing its code or build, and evaluates all 69 checklist items into a Gemara Evaluation Log in three steps.
 
 This repository is one of three:
 
 | Repository | Role |
 | --- | --- |
-| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Checklist catalogs, evaluator, templates and the reusable workflow. Included here as the `kit/` submodule; clone with `--recurse-submodules`. |
-| [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | Privateer plugin that evaluates from the Gemara Policy and review logs. CI here compares its results with the kit's. |
+| [kit](https://github.com/self-assessment-automation/kit) | Checklist catalogs, evaluator, templates and the reusable workflow. Included here as the `kit/` submodule; clone with `--recurse-submodules`. |
+| [pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess) | Privateer plugin that evaluates from the Gemara Policy and review logs. CI here compares its results with the kit's. |
 | selfcert-example | This Rust sample project, which uses the kit and keeps its own records and technical checks. |
 | [lab](https://github.com/self-assessment-automation/lab) | Research records of the experiment: design, roadmap, status, findings and feedback drafts. |
 
@@ -76,10 +76,10 @@ flowchart LR
 | --- | --- | --- |
 | Sample application | Rust CLI that serves as the subject of evidence collection | [src/](src), [Cargo.lock](Cargo.lock) |
 | Policy (hypothetical) | Policy text and machine-readable parameters for the experiment | [POLICY.md](POLICY.md), [policies/automation.json](policies/automation.json) |
-| Reusable kit | Gemara guidance and control catalogs, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](https://github.com/TakashiNinjouji/selfcert-kit), [selfcert.yml](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/.github/workflows/selfcert.yml) |
+| Reusable kit | Gemara guidance and control catalogs, evaluator, templates, `init` and a reusable workflow that other projects can reuse | [kit/](https://github.com/self-assessment-automation/kit), [selfcert.yml](https://github.com/self-assessment-automation/kit/blob/main/.github/workflows/selfcert.yml) |
 | Checklist mapping | Project evidence and technical checks for each of the 69 kit entries | [compliance/checklist.json](compliance/checklist.json), [selfcert.json](selfcert.json) |
-| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](https://github.com/TakashiNinjouji/selfcert-kit/tree/main/controls) |
-| Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](https://github.com/TakashiNinjouji/selfcert-kit/tree/main/guidance), [kit/export/gemara.py](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/gemara.py) |
+| Gemara Control Catalogs | Six technical controls and 69 checklist controls | [compliance/gemara-controls.json](compliance/gemara-controls.json), [kit/controls/](https://github.com/self-assessment-automation/kit/tree/main/controls) |
+| Gemara reference exports | Guidance Catalog, Policy and Enforcement Log | [kit/guidance/](https://github.com/self-assessment-automation/kit/tree/main/guidance), [kit/export/gemara.py](https://github.com/self-assessment-automation/kit/blob/main/export/gemara.py) |
 | Gemara SBOM quality and threats | SBOM quality controls and log, capabilities and threats from the threat review | [scripts/gemara_sbom.py](scripts/gemara_sbom.py), [scripts/gemara_threats.py](scripts/gemara_threats.py) |
 | Review records | Maintainer answers, rationale and digests of reviewed evidence | [compliance/records/](compliance/records) |
 | Technical checks | Build, REUSE, license, advisory, SBOM and binary checks | [scripts/run_checks.py](scripts/run_checks.py) |
@@ -88,7 +88,7 @@ flowchart LR
 | Checklist evaluation | Evaluation of review records and technical results per entry | [scripts/assess_checklist.py](scripts/assess_checklist.py) |
 | Decision | Fail-closed readiness, declaration and release status | [scripts/decision.py](scripts/decision.py) |
 | Supply and monitoring records | Append-only record of each supply event and monitoring run, read by the `supply` and `monitor` checks | [scripts/supply_records.py](scripts/supply_records.py), [`evidence` branch](https://github.com/TakashiNinjouji/selfcert-example/tree/evidence) |
-| CDXA export | CycloneDX 1.7 attestations for all 69 items, validated against the pinned schema | [kit/export/cdxa.py](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/cdxa.py) |
+| CDXA export | CycloneDX 1.7 attestations for all 69 items, validated against the pinned schema | [kit/export/cdxa.py](https://github.com/self-assessment-automation/kit/blob/main/export/cdxa.py) |
 | Signing and verification | GitHub artifact attestation of each evaluation of `main`, and a verifier for third parties | [scripts/verify_evidence.py](scripts/verify_evidence.py), [docs/VERIFY-EVIDENCE.md](docs/VERIFY-EVIDENCE.md) |
 | Pipeline | Triggers, gates, evidence upload and draft release jobs | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
@@ -117,7 +117,7 @@ Inspect `output/technical-results.json`, `output/sbom-quality.json` and `output/
 | [Current results](#current-results) and the [CI runs](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml) | What the evaluation of `main` reports |
 | [VERIFY-EVIDENCE.md](docs/VERIFY-EVIDENCE.md) | Verifying a signed evaluation from the evidence branch |
 | [POLICY.md](POLICY.md) and [compliance/](compliance) | The adopted policy, procedures and review records |
-| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Applying the same approach to another project |
+| [kit](https://github.com/self-assessment-automation/kit) | Applying the same approach to another project |
 
 The design, plans, verified progress, findings and Gemara feedback drafts
 of the experiment are kept in
@@ -128,7 +128,7 @@ they were moved from `docs/` with their history on 2026-12-03.
 
 Feedback is welcome on the information models, assessment methods, automation boundaries, interoperability and the limitations identified so far. For public issues, include the commit or CI run and the steps to reproduce. Follow the DCO and REUSE requirements when contributing, and use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors. The kit in `kit/` is the [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) submodule, licensed under Apache-2.0 with its templates and examples dedicated to the public domain under CC0-1.0; see its README.
+Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors. The kit in `kit/` is the [kit](https://github.com/self-assessment-automation/kit) submodule, licensed under Apache-2.0 with its templates and examples dedicated to the public domain under CC0-1.0; see its README.
 
 OpenChain is a trademark of the Linux Foundation. This project is not
 affiliated with or endorsed by the OpenChain Project, the Gemara project
