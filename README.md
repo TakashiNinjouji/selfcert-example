@@ -127,3 +127,7 @@ they were moved from `docs/` with their history on 2026-12-03.
 Feedback is welcome on the information models, assessment methods, automation boundaries, interoperability and the limitations identified so far. For public issues, include the commit or CI run and the steps to reproduce. Follow the DCO and REUSE requirements when contributing, and use the private reporting process for vulnerabilities. [Issues](https://github.com/TakashiNinjouji/selfcert-example/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfcert-example contributors. The kit in `kit/` is the [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) submodule, licensed under Apache-2.0 with its templates and examples dedicated to the public domain under CC0-1.0; see its README.
+
+OpenChain is a trademark of the Linux Foundation. This project is not
+affiliated with or endorsed by the OpenChain Project, the Gemara project
+or the Privateer project.
