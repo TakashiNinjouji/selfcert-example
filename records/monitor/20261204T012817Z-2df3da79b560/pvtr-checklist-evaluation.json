@@ -1,0 +1,3811 @@
+{
+  "evaluations": [
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Approve the license policy for the defined program",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-01-review",
+              "source": {
+                "entry-id": "OC-5230-01",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-01",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-01-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-01",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "License policy",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Check onboarding and notification records for every participant",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-02-review",
+              "source": {
+                "entry-id": "OC-5230-02",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-02",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-02-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-02",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Policy communication",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm all compliance duties have assigned owners",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-03-review",
+              "source": {
+                "entry-id": "OC-5230-03",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-03",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-03-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-03",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Role assignment",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review role-specific skills and criteria",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-04-review",
+              "source": {
+                "entry-id": "OC-5230-04",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-04",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-04-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-04",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Required competencies",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Assess each participant against those criteria using actual work and training",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-05-review",
+              "source": {
+                "entry-id": "OC-5230-05",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-05",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-05-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-05",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Competence assessment",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm each participant knows the policy and its location",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-06-review",
+              "source": {
+                "entry-id": "OC-5230-06",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-06",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-06-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-06",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Policy awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm each participant acknowledges program objectives",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-07-review",
+              "source": {
+                "entry-id": "OC-5230-07",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-07",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-07-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-07",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Objective awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm each participant acknowledges expected duties",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-08-review",
+              "source": {
+                "entry-id": "OC-5230-08",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-08",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-08-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-08",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Expected contributions",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm each participant understands consequences of noncompliance",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-09-review",
+              "source": {
+                "entry-id": "OC-5230-09",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-09",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-09-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-09",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Consequences awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review triggers and decision process for scope changes",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-10-review",
+              "source": {
+                "entry-id": "OC-5230-10",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-10",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-10-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-10",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Scope process",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Approve the scope statement, including supplied software boundaries and exclusions",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-11-review",
+              "source": {
+                "entry-id": "OC-5230-11",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-11",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-11-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-11",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Scope statement",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review actual dependency license texts, rights and obligations and chosen alternatives",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-12-review",
+              "source": {
+                "entry-id": "OC-5230-12",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check license",
+              "id": "OC-5230-12-check-license",
+              "source": {
+                "entry-id": "CHECK-LICENSE",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-5230-12-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-12",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-12-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-12",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Rights and obligations review",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Test public inquiry channel and record outcome",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-13-review",
+              "source": {
+                "entry-id": "OC-5230-13",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-13",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-13-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-13",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Public inquiry channel",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review inquiry handling and escalation procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-14-review",
+              "source": {
+                "entry-id": "OC-5230-14",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-14",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-14-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-14",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Inquiry response",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm named role holders and current assignments",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-15-review",
+              "source": {
+                "entry-id": "OC-5230-15",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-15",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-15-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-15",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Named role holders",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm sufficient time and funding for operation and escalation",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-16-review",
+              "source": {
+                "entry-id": "OC-5230-16",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-16",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-16-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-16",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Staffing and funding",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm access to suitable legal expertise and the escalation route",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-17-review",
+              "source": {
+                "entry-id": "OC-5230-17",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-17",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-17-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-17",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Legal expertise",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm responsibility and escalation assignments",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-18-review",
+              "source": {
+                "entry-id": "OC-5230-18",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-18",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-18-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-18",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Internal responsibilities",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review correction, withdrawal and closure procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-19-review",
+              "source": {
+                "entry-id": "OC-5230-19",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-19",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-19-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-19",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Noncompliance remediation",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review component inventory, approval and archive procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-20-review",
+              "source": {
+                "entry-id": "OC-5230-20",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-20",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-20-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-20",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Component review and archive process",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect actual release component records against locked dependencies and archive",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-21-review",
+              "source": {
+                "entry-id": "OC-5230-21",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check sbom",
+              "id": "OC-5230-21-check-sbom",
+              "source": {
+                "entry-id": "CHECK-SBOM",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-21-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-5230-21-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-21",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-21-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-21",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Component records",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review binary distribution safeguards even when distribution is not planned",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-22-review",
+              "source": {
+                "entry-id": "OC-5230-22",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-22-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-22",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-22-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-22",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Binary distribution procedure",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review source distribution obligations and delivery checklist",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-23-review",
+              "source": {
+                "entry-id": "OC-5230-23",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-23",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-23-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-23",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Source distribution procedure",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review integration scenarios and additional obligations",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-24-review",
+              "source": {
+                "entry-id": "OC-5230-24",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-24-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-24",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-24-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-24",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Integration obligations",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review modification detection and upstream notice preservation",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-25-review",
+              "source": {
+                "entry-id": "OC-5230-25",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-25",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-25-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-25",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Modified OSS",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review incompatible combinations and actual dependency license selection",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-26-review",
+              "source": {
+                "entry-id": "OC-5230-26",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check license",
+              "id": "OC-5230-26-check-license",
+              "source": {
+                "entry-id": "CHECK-LICENSE",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-5230-26-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-26",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-26-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-26",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Incompatible combinations",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect attribution procedure and actual notices; REUSE alone is insufficient",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-27-review",
+              "source": {
+                "entry-id": "OC-5230-27",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check reuse",
+              "id": "OC-5230-27-check-reuse",
+              "source": {
+                "entry-id": "CHECK-REUSE",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-27-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-5230-27-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-27",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-27-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-27",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Attribution",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review artifact preparation and delivery procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-28-review",
+              "source": {
+                "entry-id": "OC-5230-28",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-28-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-28",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-28-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-28",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Compliance artifact delivery",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review archive retention and retrieval procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-29-review",
+              "source": {
+                "entry-id": "OC-5230-29",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-5230-29-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-29",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-29-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-29",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Artifact retention",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Approve upstream contribution policy",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-30-review",
+              "source": {
+                "entry-id": "OC-5230-30",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-30",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-30-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-30",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Upstream contribution policy",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review upstream approval, rights and recordkeeping procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-31-review",
+              "source": {
+                "entry-id": "OC-5230-31",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-31",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-31-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-31",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Contribution procedure",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm participant awareness of contribution policy",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-32-review",
+              "source": {
+                "entry-id": "OC-5230-32",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-32",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-32-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-32",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Contribution awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm complete program evidence and dated maintainer affirmation",
+          "end": "2026-12-04T01:13:16Z",
+          "message": "Maintainer review pending",
+          "plan": {
+            "entry-id": "AP-OC-5230-33",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-33-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Needs Review",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer"
+          ],
+          "steps-executed": 1
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-33",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer review pending",
+      "name": "Completeness affirmation",
+      "result": "Needs Review"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Verify dated review for this standard and next review no later than 18 months",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-5230-34-review",
+              "source": {
+                "entry-id": "OC-5230-34",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-5230-34",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-5230-34-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete",
+            "conformance-review-date"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-5230-34",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Periodic conformance review",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Approve security assurance policy",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-01-review",
+              "source": {
+                "entry-id": "OC-18974-01",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-01",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-01-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-01",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Security policy",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Verify policy communication to all participants",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-02-review",
+              "source": {
+                "entry-id": "OC-18974-02",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-02",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-02-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-02",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Policy communication",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm security assurance responsibilities",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-03-review",
+              "source": {
+                "entry-id": "OC-18974-03",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-03",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-03-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-03",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Role assignment",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review required role-specific security skills",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-04-review",
+              "source": {
+                "entry-id": "OC-18974-04",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-04",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-04-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-04",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Competencies",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Verify participant roster and role assignment",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-05-review",
+              "source": {
+                "entry-id": "OC-18974-05",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-05",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-05-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-05",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Participant register",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Assess security competence against role criteria",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-06-review",
+              "source": {
+                "entry-id": "OC-18974-06",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-06",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-06-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-06",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Competence assessment",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect dated process reviews and change records",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-07-review",
+              "source": {
+                "entry-id": "OC-18974-07",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-07",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-07-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-07",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Process review records",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review alignment with current project practices and staffing",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-08-review",
+              "source": {
+                "entry-id": "OC-18974-08",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-08",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-08-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-08",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Alignment with practices and roles",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm security policy awareness",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-09-review",
+              "source": {
+                "entry-id": "OC-18974-09",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-09",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-09-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-09",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Policy awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm security objectives awareness",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-10-review",
+              "source": {
+                "entry-id": "OC-18974-10",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-10",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-10-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-10",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Objective awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm expected security contributions awareness",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-11-review",
+              "source": {
+                "entry-id": "OC-18974-11",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-11",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-11-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-11",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Expected contributions",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm consequences of noncompliance awareness",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-12-review",
+              "source": {
+                "entry-id": "OC-18974-12",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-12",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-12-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-12",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Consequences awareness",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Approve scope and limits",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-13-review",
+              "source": {
+                "entry-id": "OC-18974-13",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-13",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-13-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-13",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Scope",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review defined metrics and measurement method",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-14-review",
+              "source": {
+                "entry-id": "OC-18974-14",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-14",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-14-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-14",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Performance metrics",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect actual improvement and review records",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-15-review",
+              "source": {
+                "entry-id": "OC-18974-15",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-15",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-15-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-15",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Continuous improvement evidence",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review the threat model and residual risks for the supplied software and its build and release process",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-16-review",
+              "source": {
+                "entry-id": "OC-18974-16",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-16",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-16-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-16",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Threat identification",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review vulnerability detection sources, coverage and actual results",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-17-review",
+              "source": {
+                "entry-id": "OC-18974-17",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check audit",
+              "id": "OC-18974-17-check-audit",
+              "source": {
+                "entry-id": "CHECK-AUDIT",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-17-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Project-specific checks",
+              "id": "OC-18974-17-project-checks",
+              "source": {
+                "entry-id": "OC-18974-17",
+                "reference-id": "OPENCHAIN-SELFCERT-PROJECT-CHECKS"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-17",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-17-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "project-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 7
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-17",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Known vulnerability detection",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review tracking, triage and corrective action procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-18-review",
+              "source": {
+                "entry-id": "OC-18974-18",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-18",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-18-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-18",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Vulnerability follow-up",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review notification triggers and communication procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-19-review",
+              "source": {
+                "entry-id": "OC-18974-19",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-19",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-19-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-19",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "User notification",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Verify monitoring of all supported supplied software",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-20-review",
+              "source": {
+                "entry-id": "OC-18974-20",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check audit",
+              "id": "OC-18974-20-check-audit",
+              "source": {
+                "entry-id": "CHECK-AUDIT",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check monitor",
+              "id": "OC-18974-20-check-monitor",
+              "source": {
+                "entry-id": "CHECK-MONITOR",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-20",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-20-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-20",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Post-release monitoring",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review repeated security tests and release checks; build alone is insufficient",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-21-review",
+              "source": {
+                "entry-id": "OC-18974-21",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check build",
+              "id": "OC-18974-21-check-build",
+              "source": {
+                "entry-id": "CHECK-BUILD",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check audit",
+              "id": "OC-18974-21-check-audit",
+              "source": {
+                "entry-id": "CHECK-AUDIT",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-18974-21-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-21-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-21",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-21-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-21",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Repeated pre-release security testing",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review risk treatment and release approval gate",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-22-review",
+              "source": {
+                "entry-id": "OC-18974-22",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check audit",
+              "id": "OC-18974-22-check-audit",
+              "source": {
+                "entry-id": "CHECK-AUDIT",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-22-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-22",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-22-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-22",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Risk treatment gate",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review export of risk information with appropriate redaction",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-23-review",
+              "source": {
+                "entry-id": "OC-18974-23",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-23",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-23-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-23",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Risk information export",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Test monitored vulnerability inquiry channel",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-24-review",
+              "source": {
+                "entry-id": "OC-18974-24",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-24",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-24-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-24",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Vulnerability inquiry channel",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review confidential inquiry response and escalation",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-25-review",
+              "source": {
+                "entry-id": "OC-18974-25",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-25",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-25-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-25",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Inquiry response procedure",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm named security roles",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-26-review",
+              "source": {
+                "entry-id": "OC-18974-26",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-26",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-26-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-26",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Named roles",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm adequate staffing and resources for security duties",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-27-review",
+              "source": {
+                "entry-id": "OC-18974-27",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-27",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-27-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-27",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Resources",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm access to suitable vulnerability expertise and escalation",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-28-review",
+              "source": {
+                "entry-id": "OC-18974-28",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-28",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-28-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-28",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Security expertise",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review security responsibility assignment procedure",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-29-review",
+              "source": {
+                "entry-id": "OC-18974-29",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-29",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-29-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-29",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Security responsibilities",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review inventory and source archive across supported lifecycle",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-30-review",
+              "source": {
+                "entry-id": "OC-18974-30",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-30-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-30",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-30-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-30",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Lifecycle component inventory process",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect component records and actual archive",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-31-review",
+              "source": {
+                "entry-id": "OC-18974-31",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check sbom",
+              "id": "OC-18974-31-check-sbom",
+              "source": {
+                "entry-id": "CHECK-SBOM",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check binary",
+              "id": "OC-18974-31-check-binary",
+              "source": {
+                "entry-id": "CHECK-BINARY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-31-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-31",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-31-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-31",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Component records",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Review vulnerability resolution workflow",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-32-review",
+              "source": {
+                "entry-id": "OC-18974-32",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-32",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-32-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 5
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-32",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Vulnerability resolution process",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Inspect vulnerability register including no-action decisions and no-findings scan records",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-33-review",
+              "source": {
+                "entry-id": "OC-18974-33",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check audit",
+              "id": "OC-18974-33-check-audit",
+              "source": {
+                "entry-id": "CHECK-AUDIT",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check supply",
+              "id": "OC-18974-33-check-supply",
+              "source": {
+                "entry-id": "CHECK-SUPPLY",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            },
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Technical check monitor",
+              "id": "OC-18974-33-check-monitor",
+              "source": {
+                "entry-id": "CHECK-MONITOR",
+                "reference-id": "SELFCERT-TECHNICAL-CHECKS-EVAL"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-33",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-33-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "technical-checks",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-33",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Vulnerability action records",
+      "result": "Passed"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Confirm complete program evidence and dated maintainer affirmation",
+          "end": "2026-12-04T01:13:16Z",
+          "message": "Maintainer review pending",
+          "plan": {
+            "entry-id": "AP-OC-18974-34",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-34-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Needs Review",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer"
+          ],
+          "steps-executed": 1
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-34",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer review pending",
+      "name": "Completeness affirmation",
+      "result": "Needs Review"
+    },
+    {
+      "assessment-logs": [
+        {
+          "applicability": [
+            "project"
+          ],
+          "confidence-level": "High",
+          "description": "Verify dated review for this standard and next review no later than 18 months",
+          "end": "2026-12-04T01:13:16Z",
+          "evidence": [
+            {
+              "collected-at": "2026-12-04T01:13:16Z",
+              "description": "Maintainer review",
+              "id": "OC-18974-35-review",
+              "source": {
+                "entry-id": "OC-18974-35",
+                "reference-id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI"
+              },
+              "type": "EvaluationLog"
+            }
+          ],
+          "message": "Maintainer answered yes",
+          "plan": {
+            "entry-id": "AP-OC-18974-35",
+            "reference-id": "SELFCERT-EXAMPLE-POLICY"
+          },
+          "requirement": {
+            "entry-id": "OC-18974-35-01",
+            "reference-id": "OPENCHAIN-SELFCERT"
+          },
+          "result": "Passed",
+          "start": "2026-12-04T01:13:16Z",
+          "steps": [
+            "maintainer-answer",
+            "reviewer-authorized",
+            "review-fresh",
+            "evidence-reviewed",
+            "records-complete",
+            "conformance-review-date"
+          ],
+          "steps-executed": 6
+        }
+      ],
+      "control": {
+        "entry-id": "OC-18974-35",
+        "reference-id": "OPENCHAIN-SELFCERT"
+      },
+      "message": "Maintainer answered yes",
+      "name": "Periodic review",
+      "result": "Passed"
+    }
+  ],
+  "metadata": {
+    "author": {
+      "contact": {
+        "name": ""
+      },
+      "id": "self-assessment-automation/selfcert",
+      "name": "selfcert",
+      "type": "Software",
+      "uri": "https://github.com/self-assessment-automation/pvtr-selfassess",
+      "version": "dev"
+    },
+    "date": "2026-12-04T01:13:16Z",
+    "description": "All 69 checklist assessments evaluated by the selfcert Privateer plugin dev from the Policy and the review logs",
+    "gemara-version": "1.6.0",
+    "id": "OPENCHAIN-SELFCERT-PVTR-EVAL",
+    "mapping-references": [
+      {
+        "id": "OPENCHAIN-SELFCERT",
+        "title": "OpenChain self-certification checklist controls",
+        "version": "1.6.0"
+      },
+      {
+        "description": "Gemara Policy in gemara-policy.json",
+        "id": "SELFCERT-EXAMPLE-POLICY",
+        "title": "Self-certification policy",
+        "version": "1.6.0"
+      },
+      {
+        "id": "OPENCHAIN-SELFCERT-PROJECT-CHECKS",
+        "title": "Evaluation Log OPENCHAIN-SELFCERT-PROJECT-CHECKS",
+        "version": "1.6.0"
+      },
+      {
+        "id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI",
+        "title": "Evaluation Log SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI",
+        "version": "1.6.0"
+      },
+      {
+        "id": "SELFCERT-TECHNICAL-CHECKS-EVAL",
+        "title": "Evaluation Log SELFCERT-TECHNICAL-CHECKS-EVAL",
+        "version": "1.6.0"
+      }
+    ],
+    "type": "EvaluationLog"
+  },
+  "result": "Needs Review",
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example",
+    "type": "Software"
+  }
+}
