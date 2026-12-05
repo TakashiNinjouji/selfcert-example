@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "id": "SELFCERT-TECHNICAL-CHECKS-EVAL",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "description": "Results of the configured technical checks",
+    "author": {
+      "id": "selfcert-ci",
+      "name": "selfcert CI",
+      "type": "Software"
+    },
+    "mapping-references": [
+      {
+        "id": "SELFCERT-TECHNICAL-CHECKS",
+        "title": "Technical checks in gemara-technical-checks.json",
+        "version": "1.6.0"
+      }
+    ]
+  },
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example",
+    "type": "Software",
+    "version": "2df3da79b560f957afdbdfc6b1d17fab459cdbed"
+  },
+  "result": "Passed",
+  "evaluations": [
+    {
+      "name": "Technical check reuse",
+      "result": "Passed",
+      "message": "Check reuse exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-REUSE"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-REUSE-01"
+          },
+          "description": "Run the check reuse",
+          "result": "Passed",
+          "message": "Check reuse exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "reuse"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "reuse-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check build",
+      "result": "Passed",
+      "message": "Check build exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-BUILD"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-BUILD-01"
+          },
+          "description": "Run the check build",
+          "result": "Passed",
+          "message": "Check build exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "build"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "build-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check sbom",
+      "result": "Passed",
+      "message": "Check sbom exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-SBOM"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-SBOM-01"
+          },
+          "description": "Run the check sbom",
+          "result": "Passed",
+          "message": "Check sbom exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "sbom"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "sbom-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check license",
+      "result": "Passed",
+      "message": "Check license exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-LICENSE"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-LICENSE-01"
+          },
+          "description": "Run the check license",
+          "result": "Passed",
+          "message": "Check license exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "license"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "license-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check audit",
+      "result": "Passed",
+      "message": "Check audit exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-AUDIT"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-AUDIT-01"
+          },
+          "description": "Run the check audit",
+          "result": "Passed",
+          "message": "Check audit exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "audit"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "audit-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check binary",
+      "result": "Passed",
+      "message": "Check binary exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-BINARY"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-BINARY-01"
+          },
+          "description": "Run the check binary",
+          "result": "Passed",
+          "message": "Check binary exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "binary"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "binary-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check supply",
+      "result": "Passed",
+      "message": "Check supply exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-SUPPLY"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-SUPPLY-01"
+          },
+          "description": "Run the check supply",
+          "result": "Passed",
+          "message": "Check supply exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "supply"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "supply-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical check monitor",
+      "result": "Passed",
+      "message": "Check monitor exited 0",
+      "control": {
+        "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+        "entry-id": "CHECK-MONITOR"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "SELFCERT-TECHNICAL-CHECKS",
+            "entry-id": "CHECK-MONITOR-01"
+          },
+          "description": "Run the check monitor",
+          "result": "Passed",
+          "message": "Check monitor exited 0",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "monitor"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-05T15:45:02.692285+00:00",
+          "end": "2026-12-05T15:45:02.692285+00:00",
+          "evidence": [
+            {
+              "id": "monitor-exit",
+              "type": "ExitCode",
+              "collected-at": "2026-12-05T15:45:02.692285+00:00",
+              "payload": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
