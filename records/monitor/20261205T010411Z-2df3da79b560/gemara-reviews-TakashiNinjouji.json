@@ -1,0 +1,3436 @@
+{
+  "metadata": {
+    "id": "SELFCERT-EXAMPLE-REVIEWS-TAKASHININJOUJI",
+    "type": "EvaluationLog",
+    "gemara-version": "1.6.0",
+    "description": "Maintainer reviews of the checklist questions, derived from compliance/records/assessments.json; the records stay the source",
+    "author": {
+      "id": "TakashiNinjouji",
+      "name": "TakashiNinjouji",
+      "type": "Human"
+    },
+    "mapping-references": [
+      {
+        "id": "OPENCHAIN-SELFCERT",
+        "title": "OpenChain self-certification checklist controls",
+        "version": "1.6.0"
+      },
+      {
+        "id": "SELFCERT-EXAMPLE-POLICY",
+        "title": "Self-certification policy",
+        "version": "1.6.0",
+        "description": "Gemara Policy in gemara-policy.json"
+      },
+      {
+        "id": "PROJECT-REPOSITORY",
+        "title": "Project repository",
+        "version": "2df3da79b560f957afdbdfc6b1d17fab459cdbed",
+        "description": "Evidence paths are relative to the repository root"
+      }
+    ]
+  },
+  "target": {
+    "id": "selfcert-example",
+    "name": "selfcert-example",
+    "type": "Software",
+    "version": "2df3da79b560f957afdbdfc6b1d17fab459cdbed"
+  },
+  "result": "Passed",
+  "evaluations": [
+    {
+      "name": "License policy",
+      "result": "Passed",
+      "message": "Adopted POLICY.md version 1.0 as the license compliance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-01"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-01-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-01"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "Adopted POLICY.md version 1.0 as the license compliance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-01-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy communication",
+      "result": "Passed",
+      "message": "POL-AWARENESS and CONTRIBUTING.md communicate the policy, and the participant register records the maintainer's acknowledgement of version 1.0 on 2026-12-03.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-02"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-02-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-02"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-AWARENESS and CONTRIBUTING.md communicate the policy, and the participant register records the maintainer's acknowledgement of version 1.0 on 2026-12-03.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-02-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-02-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "CONTRIBUTING.md",
+                "digest": "sha256:5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            },
+            {
+              "id": "OC-5230-02-E3",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Role assignment",
+      "result": "Passed",
+      "message": "POL-ROLES assigns all program roles to the maintainer, and the participant register lists those roles.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-03"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-03-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-03"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-ROLES assigns all program roles to the maintainer, and the participant register lists those roles.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-03-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-5230-03-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Required competencies",
+      "result": "Passed",
+      "message": "The participant register lists the required competencies, and TRAINING.md maps each to its basis.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-04"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-04-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-04"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register lists the required competencies, and TRAINING.md maps each to its basis.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-04-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-5230-04-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/TRAINING.md",
+                "digest": "sha256:6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Competence assessment",
+      "result": "Passed",
+      "message": "The participant register records the maintainer's dated self-assessment of each competence against TRAINING.md.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-05"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-05-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-05"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records the maintainer's dated self-assessment of each competence against TRAINING.md.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-05-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-5230-05-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/TRAINING.md",
+                "digest": "sha256:6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of the policy and its location for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-06"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-06-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-06"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the policy and its location for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-06-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Objective awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of objectives O1 to O3 for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-07"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-07-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-07"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of objectives O1 to O3 for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-07-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Expected contributions",
+      "result": "Passed",
+      "message": "The participant register records awareness of the expected contributions for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-08"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-08-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-08"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the expected contributions for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-08-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Consequences awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-09"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-09-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-09"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-09-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scope process",
+      "result": "Passed",
+      "message": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-10"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-10-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-10"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-10-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-10-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scope statement",
+      "result": "Passed",
+      "message": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-11"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-11-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-11"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-11-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-11-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rights and obligations review",
+      "result": "Passed",
+      "message": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-12"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-12-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-12"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-12-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-12-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "deny.toml",
+                "digest": "sha256:80ff0a4347a4c6c7880e1ab4a893126b0f12f52f1cbd073429fb4ab6ba39b9e8"
+              }
+            },
+            {
+              "id": "OC-5230-12-E3",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Public inquiry channel",
+      "result": "Passed",
+      "message": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-13"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-13-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-13"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-13-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-5230-13-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inquiry response",
+      "result": "Passed",
+      "message": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-14"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-14-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-14"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-14-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Named role holders",
+      "result": "Passed",
+      "message": "The participant register names the maintainer and the roles held.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-15"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-15-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-15"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register names the maintainer and the roles held.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-15-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Staffing and funding",
+      "result": "Passed",
+      "message": "The participant register records the dated assessment that time, tools and funding are sufficient, and the action if they are not.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-16"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-16-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-16"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records the dated assessment that time, tools and funding are sufficient, and the action if they are not.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-16-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Legal expertise",
+      "result": "Passed",
+      "message": "The operations record confirms access to the legal consultation service of the bar association serving the maintainer's residence. No consultation has taken place.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-17"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-17-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-17"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The operations record confirms access to the legal consultation service of the bar association serving the maintainer's residence. No consultation has taken place.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-17-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-17-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Internal responsibilities",
+      "result": "Passed",
+      "message": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-18"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-18-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-18"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-18-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-18-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Noncompliance remediation",
+      "result": "Passed",
+      "message": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-19"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-19-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-19"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-19-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Component review and archive process",
+      "result": "Passed",
+      "message": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-20"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-20-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-20"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-20-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Component records",
+      "result": "Passed",
+      "message": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-21"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-21-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-21"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-21-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Binary distribution procedure",
+      "result": "Passed",
+      "message": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-22"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-22-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-22"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-22-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-5230-22-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "docs/BINARY-RELEASE.md",
+                "digest": "sha256:4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Source distribution procedure",
+      "result": "Passed",
+      "message": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-23"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-23-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-23"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-23-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Integration obligations",
+      "result": "Passed",
+      "message": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-24"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-24-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-24"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-24-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-5230-24-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-24-E3",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "docs/BINARY-RELEASE.md",
+                "digest": "sha256:4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Modified OSS",
+      "result": "Passed",
+      "message": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-25"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-25-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-25"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-25-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Incompatible combinations",
+      "result": "Passed",
+      "message": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-26"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-26-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-26"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-26-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Attribution",
+      "result": "Passed",
+      "message": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-27"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-27-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-27"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-27-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compliance artifact delivery",
+      "result": "Passed",
+      "message": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-28"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-28-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-28"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-28-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-5230-28-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "docs/BINARY-RELEASE.md",
+                "digest": "sha256:4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Artifact retention",
+      "result": "Passed",
+      "message": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-29"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-29-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-29"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-29-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-5230-29-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "docs/BINARY-RELEASE.md",
+                "digest": "sha256:4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Upstream contribution policy",
+      "result": "Passed",
+      "message": "POL-CONTRIBUTION governs contributions to other projects made for this project, and CONTRIBUTING.md refers to it.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-30"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-30-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-30"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-CONTRIBUTION governs contributions to other projects made for this project, and CONTRIBUTING.md refers to it.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-30-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-5230-30-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "CONTRIBUTING.md",
+                "digest": "sha256:5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contribution procedure",
+      "result": "Passed",
+      "message": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-31"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-31-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-31"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-31-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "CONTRIBUTING.md",
+                "digest": "sha256:5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            },
+            {
+              "id": "OC-5230-31-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contribution awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of the upstream contribution policy for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-32"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-32-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-32"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the upstream contribution policy for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-32-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Periodic conformance review",
+      "result": "Passed",
+      "message": "The 5230 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-5230-34"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-5230-34-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-5230-34"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The 5230 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-5230-34-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/conformance.json",
+                "digest": "sha256:a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security policy",
+      "result": "Passed",
+      "message": "Adopted POLICY.md version 1.0 and SECURITY.md as the security assurance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-01"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-01-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-01"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "Adopted POLICY.md version 1.0 and SECURITY.md as the security assurance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-01-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-18974-01-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy communication",
+      "result": "Passed",
+      "message": "POL-AWARENESS communicates the security assurance policy, and the participant register records the acknowledgement of version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-02"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-02-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-02"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-AWARENESS communicates the security assurance policy, and the participant register records the acknowledgement of version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-02-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-18974-02-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Role assignment",
+      "result": "Passed",
+      "message": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the participant register lists them.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-03"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-03-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-03"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the participant register lists them.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-03-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-18974-03-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Competencies",
+      "result": "Passed",
+      "message": "The participant register lists the required security competencies, and TRAINING.md maps vulnerability triage to LFD121.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-04"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-04-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-04"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register lists the required security competencies, and TRAINING.md maps vulnerability triage to LFD121.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-04-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-18974-04-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/TRAINING.md",
+                "digest": "sha256:6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Participant register",
+      "result": "Passed",
+      "message": "The participant register lists the participant and the assigned roles.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-05"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-05-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-05"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register lists the participant and the assigned roles.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-05-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Competence assessment",
+      "result": "Passed",
+      "message": "The participant register records the maintainer's dated self-assessment of security competence against TRAINING.md.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-06"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-06-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-06"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records the maintainer's dated self-assessment of security competence against TRAINING.md.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-06-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-18974-06-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/TRAINING.md",
+                "digest": "sha256:6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Process review records",
+      "result": "Passed",
+      "message": "The operations record holds the dated process review of 2026-12-03 with its findings and actions.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-07"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-07-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-07"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The operations record holds the dated process review of 2026-12-03 with its findings and actions.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-07-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Alignment with practices and roles",
+      "result": "Passed",
+      "message": "The process review of 2026-12-03 compared the procedures with current practice and role assignments.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-08"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-08-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-08"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The process review of 2026-12-03 compared the procedures with current practice and role assignments.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-08-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            },
+            {
+              "id": "OC-18974-08-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Policy awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of the security assurance policy for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-09"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-09-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-09"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the security assurance policy for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-09-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Objective awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of objectives O1 to O3, including O2 for security, for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-10"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-10-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-10"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of objectives O1 to O3, including O2 for security, for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-10-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Expected contributions",
+      "result": "Passed",
+      "message": "The participant register records awareness of the expected security contributions for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-11"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-11-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-11"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the expected security contributions for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-11-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Consequences awareness",
+      "result": "Passed",
+      "message": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-12"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-12-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-12"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-12-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scope",
+      "result": "Passed",
+      "message": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-13"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-13-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-13"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-13-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-18974-13-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Performance metrics",
+      "result": "Passed",
+      "message": "The procedures define four metrics, and the operations record holds their first dated measurement. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-14"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-14-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-14"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures define four metrics, and the operations record holds their first dated measurement. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-14-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-18974-14-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Continuous improvement evidence",
+      "result": "Passed",
+      "message": "The operations record lists five dated improvements with their triggers and references.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-15"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-15-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-15"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The operations record lists five dated improvements with their triggers and references.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-15-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Threat identification",
+      "result": "Passed",
+      "message": "THREATS.md lists threats, treatments and residual risks for the current supply and CI design, and the operations record holds the dated threat review.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-16"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-16-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-16"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "THREATS.md lists threats, treatments and residual risks for the current supply and CI design, and the operations record holds the dated threat review.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-16-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/THREATS.md",
+                "digest": "sha256:ab0ce167eea23da0e38b090d6ed6ba9f88dafeadef4f92fa6026449322b11938"
+              }
+            },
+            {
+              "id": "OC-18974-16-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Known vulnerability detection",
+      "result": "Passed",
+      "message": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-17"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-17-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-17"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-17-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-17-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability follow-up",
+      "result": "Passed",
+      "message": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-18"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-18-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-18"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-18-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-18-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User notification",
+      "result": "Passed",
+      "message": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-19"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-19-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-19"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-19-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-19-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Post-release monitoring",
+      "result": "Passed",
+      "message": "Supported supplied revisions are the head of main; no release has been published. main is evaluated on every change, and the same workflow observes the latest release on schedule or, when the schedule does not run, by a manual run on main. The monitor check confirms a passed monitoring record within 24 hours.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-20"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-20-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-20"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "Supported supplied revisions are the head of main; no release has been published. main is evaluated on every change, and the same workflow observes the latest release on schedule or, when the schedule does not run, by a manual run on main. The monitor check confirms a passed monitoring record within 24 hours.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-20-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-20-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Repeated pre-release security testing",
+      "result": "Passed",
+      "message": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-21"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-21-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-21"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-21-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Risk treatment gate",
+      "result": "Passed",
+      "message": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-22"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-22-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-22"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-22-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Risk information export",
+      "result": "Passed",
+      "message": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-23"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-23-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-23"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-23-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            },
+            {
+              "id": "OC-18974-23-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability inquiry channel",
+      "result": "Passed",
+      "message": "SECURITY.md describes private vulnerability reporting, and a public check on 2026-12-03 confirmed that the channel is enabled. No report was submitted.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-24"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-24-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-24"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "SECURITY.md describes private vulnerability reporting, and a public check on 2026-12-03 confirmed that the channel is enabled. No report was submitted.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-24-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-24-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Inquiry response procedure",
+      "result": "Passed",
+      "message": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-25"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-25-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-25"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-25-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-25-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Named roles",
+      "result": "Passed",
+      "message": "The participant register names the maintainer as holder of the security roles.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-26"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-26-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-26"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register names the maintainer as holder of the security roles.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-26-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Resources",
+      "result": "Passed",
+      "message": "The participant register records the dated assessment that time, tools and funding are sufficient for the security duties.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-27"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-27-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-27"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The participant register records the dated assessment that time, tools and funding are sufficient for the security duties.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-27-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security expertise",
+      "result": "Passed",
+      "message": "The operations record lists routine, guidance and escalation routes to security expertise. They have not yet been used.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-28"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-28-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-28"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The operations record lists routine, guidance and escalation routes to security expertise. They have not yet been used.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-28-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/participants.json",
+                "digest": "sha256:7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            },
+            {
+              "id": "OC-18974-28-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/operations.json",
+                "digest": "sha256:ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security responsibilities",
+      "result": "Passed",
+      "message": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-29"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-29-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-29"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-29-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "POLICY.md",
+                "digest": "sha256:e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            },
+            {
+              "id": "OC-18974-29-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lifecycle component inventory process",
+      "result": "Passed",
+      "message": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-30"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-30-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-30"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-30-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Component records",
+      "result": "Passed",
+      "message": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-31"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-31-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-31"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-31-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability resolution process",
+      "result": "Passed",
+      "message": "The procedures require tracking each finding to closure and checking fixes before closing it. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-32"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-32-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-32"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The procedures require tracking each finding to closure and checking fixes before closing it. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-32-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "SECURITY.md",
+                "digest": "sha256:65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            },
+            {
+              "id": "OC-18974-32-E2",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vulnerability action records",
+      "result": "Passed",
+      "message": "Scan outcomes, including runs with no findings, are kept on the evidence branch with the checked revision and advisory database revision, as the procedures require. No vulnerability has required action or a no-action decision so far.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-33"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-33-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-33"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "Scan outcomes, including runs with no findings, are kept on the evidence branch with the checked revision and advisory database revision, as the procedures require. No vulnerability has required action or a no-action decision so far.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-33-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/PROCEDURES.md",
+                "digest": "sha256:9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Periodic review",
+      "result": "Passed",
+      "message": "The 18974 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+      "control": {
+        "reference-id": "OPENCHAIN-SELFCERT",
+        "entry-id": "OC-18974-35"
+      },
+      "assessment-logs": [
+        {
+          "requirement": {
+            "reference-id": "OPENCHAIN-SELFCERT",
+            "entry-id": "OC-18974-35-01"
+          },
+          "plan": {
+            "reference-id": "SELFCERT-EXAMPLE-POLICY",
+            "entry-id": "AP-OC-18974-35"
+          },
+          "description": "Maintainer review of the evidence for this question",
+          "result": "Passed",
+          "message": "The 18974 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+          "applicability": [
+            "project"
+          ],
+          "steps": [
+            "maintainer-review"
+          ],
+          "steps-executed": 1,
+          "start": "2026-12-03T00:00:00+09:00",
+          "end": "2026-12-03T00:00:00+09:00",
+          "evidence": [
+            {
+              "id": "OC-18974-35-E1",
+              "type": "File",
+              "collected-at": "2026-12-03T00:00:00+09:00",
+              "source": {
+                "reference-id": "PROJECT-REPOSITORY",
+                "coordinate": "compliance/records/conformance.json",
+                "digest": "sha256:a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

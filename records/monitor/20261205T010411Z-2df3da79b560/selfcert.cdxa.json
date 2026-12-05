@@ -1,0 +1,6250 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:4b29141d-6b4d-5a60-a62a-561e2aa1797e",
+  "version": 1,
+  "externalReferences": [
+    {
+      "type": "evidence",
+      "url": "readiness.json",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ff8c5f36c65cb939701331b114877fa9ef7b14da03c25784125dc247062eba95"
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "standards": [
+      {
+        "bom-ref": "standard:5230",
+        "name": "ISO/IEC 5230",
+        "version": "2020",
+        "description": "OpenChain self-certification checklist, paraphrased. The official checklist is authoritative.",
+        "owner": "OpenChain Project",
+        "requirements": [
+          {
+            "bom-ref": "OC-5230-01",
+            "identifier": "OC-5230-01",
+            "text": "Approve the license policy for the defined program",
+            "descriptions": [
+              "License policy"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-02",
+            "identifier": "OC-5230-02",
+            "text": "Check onboarding and notification records for every participant",
+            "descriptions": [
+              "Policy communication"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-03",
+            "identifier": "OC-5230-03",
+            "text": "Confirm all compliance duties have assigned owners",
+            "descriptions": [
+              "Role assignment"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-04",
+            "identifier": "OC-5230-04",
+            "text": "Review role-specific skills and criteria",
+            "descriptions": [
+              "Required competencies"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-05",
+            "identifier": "OC-5230-05",
+            "text": "Assess each participant against those criteria using actual work and training",
+            "descriptions": [
+              "Competence assessment"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-06",
+            "identifier": "OC-5230-06",
+            "text": "Confirm each participant knows the policy and its location",
+            "descriptions": [
+              "Policy awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-07",
+            "identifier": "OC-5230-07",
+            "text": "Confirm each participant acknowledges program objectives",
+            "descriptions": [
+              "Objective awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-08",
+            "identifier": "OC-5230-08",
+            "text": "Confirm each participant acknowledges expected duties",
+            "descriptions": [
+              "Expected contributions"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-09",
+            "identifier": "OC-5230-09",
+            "text": "Confirm each participant understands consequences of noncompliance",
+            "descriptions": [
+              "Consequences awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-10",
+            "identifier": "OC-5230-10",
+            "text": "Review triggers and decision process for scope changes",
+            "descriptions": [
+              "Scope process"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-11",
+            "identifier": "OC-5230-11",
+            "text": "Approve the scope statement, including supplied software boundaries and exclusions",
+            "descriptions": [
+              "Scope statement"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-12",
+            "identifier": "OC-5230-12",
+            "text": "Review actual dependency license texts, rights and obligations and chosen alternatives",
+            "descriptions": [
+              "Rights and obligations review"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-13",
+            "identifier": "OC-5230-13",
+            "text": "Test public inquiry channel and record outcome",
+            "descriptions": [
+              "Public inquiry channel"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-14",
+            "identifier": "OC-5230-14",
+            "text": "Review inquiry handling and escalation procedure",
+            "descriptions": [
+              "Inquiry response"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-15",
+            "identifier": "OC-5230-15",
+            "text": "Confirm named role holders and current assignments",
+            "descriptions": [
+              "Named role holders"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-16",
+            "identifier": "OC-5230-16",
+            "text": "Confirm sufficient time and funding for operation and escalation",
+            "descriptions": [
+              "Staffing and funding"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-17",
+            "identifier": "OC-5230-17",
+            "text": "Confirm access to suitable legal expertise and the escalation route",
+            "descriptions": [
+              "Legal expertise"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-18",
+            "identifier": "OC-5230-18",
+            "text": "Confirm responsibility and escalation assignments",
+            "descriptions": [
+              "Internal responsibilities"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-19",
+            "identifier": "OC-5230-19",
+            "text": "Review correction, withdrawal and closure procedure",
+            "descriptions": [
+              "Noncompliance remediation"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-20",
+            "identifier": "OC-5230-20",
+            "text": "Review component inventory, approval and archive procedure",
+            "descriptions": [
+              "Component review and archive process"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-21",
+            "identifier": "OC-5230-21",
+            "text": "Inspect actual release component records against locked dependencies and archive",
+            "descriptions": [
+              "Component records"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-22",
+            "identifier": "OC-5230-22",
+            "text": "Review binary distribution safeguards even when distribution is not planned",
+            "descriptions": [
+              "Binary distribution procedure"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-23",
+            "identifier": "OC-5230-23",
+            "text": "Review source distribution obligations and delivery checklist",
+            "descriptions": [
+              "Source distribution procedure"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-24",
+            "identifier": "OC-5230-24",
+            "text": "Review integration scenarios and additional obligations",
+            "descriptions": [
+              "Integration obligations"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-25",
+            "identifier": "OC-5230-25",
+            "text": "Review modification detection and upstream notice preservation",
+            "descriptions": [
+              "Modified OSS"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-26",
+            "identifier": "OC-5230-26",
+            "text": "Review incompatible combinations and actual dependency license selection",
+            "descriptions": [
+              "Incompatible combinations"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-27",
+            "identifier": "OC-5230-27",
+            "text": "Inspect attribution procedure and actual notices; REUSE alone is insufficient",
+            "descriptions": [
+              "Attribution"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-28",
+            "identifier": "OC-5230-28",
+            "text": "Review artifact preparation and delivery procedure",
+            "descriptions": [
+              "Compliance artifact delivery"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-29",
+            "identifier": "OC-5230-29",
+            "text": "Review archive retention and retrieval procedure",
+            "descriptions": [
+              "Artifact retention"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-30",
+            "identifier": "OC-5230-30",
+            "text": "Approve upstream contribution policy",
+            "descriptions": [
+              "Upstream contribution policy"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-31",
+            "identifier": "OC-5230-31",
+            "text": "Review upstream approval, rights and recordkeeping procedure",
+            "descriptions": [
+              "Contribution procedure"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-32",
+            "identifier": "OC-5230-32",
+            "text": "Confirm participant awareness of contribution policy",
+            "descriptions": [
+              "Contribution awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-33",
+            "identifier": "OC-5230-33",
+            "text": "Confirm complete program evidence and dated maintainer affirmation",
+            "descriptions": [
+              "Completeness affirmation"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-5230-34",
+            "identifier": "OC-5230-34",
+            "text": "Verify dated review for this standard and next review no later than 18 months",
+            "descriptions": [
+              "Periodic conformance review"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "externalReferences": [
+          {
+            "type": "documentation",
+            "url": "https://github.com/OpenChain-Project/Reference-Material/blob/53c2d2122f3cede7668917e65ff194db77c26a0c/OpenChain-Standards-Self-Certification/Checklist/ISO-IEC-5230/en/iso-5230-2020-Self-Certification-Checklist.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "01b6d746897974b2f4c90f0d4a1d0b607d92696df2aedb58ef55b97c09970152"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "standard:18974",
+        "name": "ISO/IEC 18974",
+        "version": "2023",
+        "description": "OpenChain self-certification checklist, paraphrased. The official checklist is authoritative.",
+        "owner": "OpenChain Project",
+        "requirements": [
+          {
+            "bom-ref": "OC-18974-01",
+            "identifier": "OC-18974-01",
+            "text": "Approve security assurance policy",
+            "descriptions": [
+              "Security policy"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-02",
+            "identifier": "OC-18974-02",
+            "text": "Verify policy communication to all participants",
+            "descriptions": [
+              "Policy communication"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-03",
+            "identifier": "OC-18974-03",
+            "text": "Confirm security assurance responsibilities",
+            "descriptions": [
+              "Role assignment"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-04",
+            "identifier": "OC-18974-04",
+            "text": "Review required role-specific security skills",
+            "descriptions": [
+              "Competencies"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-05",
+            "identifier": "OC-18974-05",
+            "text": "Verify participant roster and role assignment",
+            "descriptions": [
+              "Participant register"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-06",
+            "identifier": "OC-18974-06",
+            "text": "Assess security competence against role criteria",
+            "descriptions": [
+              "Competence assessment"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-07",
+            "identifier": "OC-18974-07",
+            "text": "Inspect dated process reviews and change records",
+            "descriptions": [
+              "Process review records"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-08",
+            "identifier": "OC-18974-08",
+            "text": "Review alignment with current project practices and staffing",
+            "descriptions": [
+              "Alignment with practices and roles"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-09",
+            "identifier": "OC-18974-09",
+            "text": "Confirm security policy awareness",
+            "descriptions": [
+              "Policy awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-10",
+            "identifier": "OC-18974-10",
+            "text": "Confirm security objectives awareness",
+            "descriptions": [
+              "Objective awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-11",
+            "identifier": "OC-18974-11",
+            "text": "Confirm expected security contributions awareness",
+            "descriptions": [
+              "Expected contributions"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-12",
+            "identifier": "OC-18974-12",
+            "text": "Confirm consequences of noncompliance awareness",
+            "descriptions": [
+              "Consequences awareness"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-13",
+            "identifier": "OC-18974-13",
+            "text": "Approve scope and limits",
+            "descriptions": [
+              "Scope"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-14",
+            "identifier": "OC-18974-14",
+            "text": "Review defined metrics and measurement method",
+            "descriptions": [
+              "Performance metrics"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-15",
+            "identifier": "OC-18974-15",
+            "text": "Inspect actual improvement and review records",
+            "descriptions": [
+              "Continuous improvement evidence"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-16",
+            "identifier": "OC-18974-16",
+            "text": "Review the threat model and residual risks for the supplied software and its build and release process",
+            "descriptions": [
+              "Threat identification"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-17",
+            "identifier": "OC-18974-17",
+            "text": "Review vulnerability detection sources, coverage and actual results",
+            "descriptions": [
+              "Known vulnerability detection"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-18",
+            "identifier": "OC-18974-18",
+            "text": "Review tracking, triage and corrective action procedure",
+            "descriptions": [
+              "Vulnerability follow-up"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-19",
+            "identifier": "OC-18974-19",
+            "text": "Review notification triggers and communication procedure",
+            "descriptions": [
+              "User notification"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-20",
+            "identifier": "OC-18974-20",
+            "text": "Verify monitoring of all supported supplied software",
+            "descriptions": [
+              "Post-release monitoring"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-21",
+            "identifier": "OC-18974-21",
+            "text": "Review repeated security tests and release checks; build alone is insufficient",
+            "descriptions": [
+              "Repeated pre-release security testing"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-22",
+            "identifier": "OC-18974-22",
+            "text": "Review risk treatment and release approval gate",
+            "descriptions": [
+              "Risk treatment gate"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-23",
+            "identifier": "OC-18974-23",
+            "text": "Review export of risk information with appropriate redaction",
+            "descriptions": [
+              "Risk information export"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-24",
+            "identifier": "OC-18974-24",
+            "text": "Test monitored vulnerability inquiry channel",
+            "descriptions": [
+              "Vulnerability inquiry channel"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-25",
+            "identifier": "OC-18974-25",
+            "text": "Review confidential inquiry response and escalation",
+            "descriptions": [
+              "Inquiry response procedure"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-26",
+            "identifier": "OC-18974-26",
+            "text": "Confirm named security roles",
+            "descriptions": [
+              "Named roles"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-27",
+            "identifier": "OC-18974-27",
+            "text": "Confirm adequate staffing and resources for security duties",
+            "descriptions": [
+              "Resources"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-28",
+            "identifier": "OC-18974-28",
+            "text": "Confirm access to suitable vulnerability expertise and escalation",
+            "descriptions": [
+              "Security expertise"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-29",
+            "identifier": "OC-18974-29",
+            "text": "Review security responsibility assignment procedure",
+            "descriptions": [
+              "Security responsibilities"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-30",
+            "identifier": "OC-18974-30",
+            "text": "Review inventory and source archive across supported lifecycle",
+            "descriptions": [
+              "Lifecycle component inventory process"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-31",
+            "identifier": "OC-18974-31",
+            "text": "Inspect component records and actual archive",
+            "descriptions": [
+              "Component records"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-32",
+            "identifier": "OC-18974-32",
+            "text": "Review vulnerability resolution workflow",
+            "descriptions": [
+              "Vulnerability resolution process"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-33",
+            "identifier": "OC-18974-33",
+            "text": "Inspect vulnerability register including no-action decisions and no-findings scan records",
+            "descriptions": [
+              "Vulnerability action records"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-34",
+            "identifier": "OC-18974-34",
+            "text": "Confirm complete program evidence and dated maintainer affirmation",
+            "descriptions": [
+              "Completeness affirmation"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "bom-ref": "OC-18974-35",
+            "identifier": "OC-18974-35",
+            "text": "Verify dated review for this standard and next review no later than 18 months",
+            "descriptions": [
+              "Periodic review"
+            ],
+            "properties": [
+              {
+                "name": "selfcert:checklist-ordinal",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "externalReferences": [
+          {
+            "type": "documentation",
+            "url": "https://github.com/OpenChain-Project/Reference-Material/blob/53c2d2122f3cede7668917e65ff194db77c26a0c/OpenChain-Standards-Self-Certification/Checklist/ISO-IEC-18974/en/iso-18974-2023-Self-Certification-Checklist.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "b73eb08b59791ff01c26983b07034a95e4327192aced8bf0221d2069b34f4c0c"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "declarations": {
+    "assessors": [
+      {
+        "bom-ref": "assessor:maintainer",
+        "thirdParty": false,
+        "organization": {
+          "name": "selfcert-example",
+          "contact": [
+            {
+              "name": "TakashiNinjouji"
+            }
+          ]
+        }
+      },
+      {
+        "bom-ref": "assessor:ci",
+        "thirdParty": false,
+        "organization": {
+          "name": "selfcert CI"
+        }
+      }
+    ],
+    "attestations": [
+      {
+        "summary": "Maintainer reviews of the checklist items. No conformance is declared.",
+        "assessor": "assessor:maintainer",
+        "map": [
+          {
+            "requirement": "OC-5230-01",
+            "claims": [
+              "claim:OC-5230-01"
+            ]
+          },
+          {
+            "requirement": "OC-5230-02",
+            "claims": [
+              "claim:OC-5230-02"
+            ]
+          },
+          {
+            "requirement": "OC-5230-03",
+            "claims": [
+              "claim:OC-5230-03"
+            ]
+          },
+          {
+            "requirement": "OC-5230-04",
+            "claims": [
+              "claim:OC-5230-04"
+            ]
+          },
+          {
+            "requirement": "OC-5230-05",
+            "claims": [
+              "claim:OC-5230-05"
+            ]
+          },
+          {
+            "requirement": "OC-5230-06",
+            "claims": [
+              "claim:OC-5230-06"
+            ]
+          },
+          {
+            "requirement": "OC-5230-07",
+            "claims": [
+              "claim:OC-5230-07"
+            ]
+          },
+          {
+            "requirement": "OC-5230-08",
+            "claims": [
+              "claim:OC-5230-08"
+            ]
+          },
+          {
+            "requirement": "OC-5230-09",
+            "claims": [
+              "claim:OC-5230-09"
+            ]
+          },
+          {
+            "requirement": "OC-5230-10",
+            "claims": [
+              "claim:OC-5230-10"
+            ]
+          },
+          {
+            "requirement": "OC-5230-11",
+            "claims": [
+              "claim:OC-5230-11"
+            ]
+          },
+          {
+            "requirement": "OC-5230-12",
+            "claims": [
+              "claim:OC-5230-12"
+            ]
+          },
+          {
+            "requirement": "OC-5230-13",
+            "claims": [
+              "claim:OC-5230-13"
+            ]
+          },
+          {
+            "requirement": "OC-5230-14",
+            "claims": [
+              "claim:OC-5230-14"
+            ]
+          },
+          {
+            "requirement": "OC-5230-15",
+            "claims": [
+              "claim:OC-5230-15"
+            ]
+          },
+          {
+            "requirement": "OC-5230-16",
+            "claims": [
+              "claim:OC-5230-16"
+            ]
+          },
+          {
+            "requirement": "OC-5230-17",
+            "claims": [
+              "claim:OC-5230-17"
+            ]
+          },
+          {
+            "requirement": "OC-5230-18",
+            "claims": [
+              "claim:OC-5230-18"
+            ]
+          },
+          {
+            "requirement": "OC-5230-19",
+            "claims": [
+              "claim:OC-5230-19"
+            ]
+          },
+          {
+            "requirement": "OC-5230-20",
+            "claims": [
+              "claim:OC-5230-20"
+            ]
+          },
+          {
+            "requirement": "OC-5230-21",
+            "claims": [
+              "claim:OC-5230-21"
+            ]
+          },
+          {
+            "requirement": "OC-5230-22",
+            "claims": [
+              "claim:OC-5230-22"
+            ]
+          },
+          {
+            "requirement": "OC-5230-23",
+            "claims": [
+              "claim:OC-5230-23"
+            ]
+          },
+          {
+            "requirement": "OC-5230-24",
+            "claims": [
+              "claim:OC-5230-24"
+            ]
+          },
+          {
+            "requirement": "OC-5230-25",
+            "claims": [
+              "claim:OC-5230-25"
+            ]
+          },
+          {
+            "requirement": "OC-5230-26",
+            "claims": [
+              "claim:OC-5230-26"
+            ]
+          },
+          {
+            "requirement": "OC-5230-27",
+            "claims": [
+              "claim:OC-5230-27"
+            ]
+          },
+          {
+            "requirement": "OC-5230-28",
+            "claims": [
+              "claim:OC-5230-28"
+            ]
+          },
+          {
+            "requirement": "OC-5230-29",
+            "claims": [
+              "claim:OC-5230-29"
+            ]
+          },
+          {
+            "requirement": "OC-5230-30",
+            "claims": [
+              "claim:OC-5230-30"
+            ]
+          },
+          {
+            "requirement": "OC-5230-31",
+            "claims": [
+              "claim:OC-5230-31"
+            ]
+          },
+          {
+            "requirement": "OC-5230-32",
+            "claims": [
+              "claim:OC-5230-32"
+            ]
+          },
+          {
+            "requirement": "OC-5230-34",
+            "claims": [
+              "claim:OC-5230-34"
+            ]
+          },
+          {
+            "requirement": "OC-18974-01",
+            "claims": [
+              "claim:OC-18974-01"
+            ]
+          },
+          {
+            "requirement": "OC-18974-02",
+            "claims": [
+              "claim:OC-18974-02"
+            ]
+          },
+          {
+            "requirement": "OC-18974-03",
+            "claims": [
+              "claim:OC-18974-03"
+            ]
+          },
+          {
+            "requirement": "OC-18974-04",
+            "claims": [
+              "claim:OC-18974-04"
+            ]
+          },
+          {
+            "requirement": "OC-18974-05",
+            "claims": [
+              "claim:OC-18974-05"
+            ]
+          },
+          {
+            "requirement": "OC-18974-06",
+            "claims": [
+              "claim:OC-18974-06"
+            ]
+          },
+          {
+            "requirement": "OC-18974-07",
+            "claims": [
+              "claim:OC-18974-07"
+            ]
+          },
+          {
+            "requirement": "OC-18974-08",
+            "claims": [
+              "claim:OC-18974-08"
+            ]
+          },
+          {
+            "requirement": "OC-18974-09",
+            "claims": [
+              "claim:OC-18974-09"
+            ]
+          },
+          {
+            "requirement": "OC-18974-10",
+            "claims": [
+              "claim:OC-18974-10"
+            ]
+          },
+          {
+            "requirement": "OC-18974-11",
+            "claims": [
+              "claim:OC-18974-11"
+            ]
+          },
+          {
+            "requirement": "OC-18974-12",
+            "claims": [
+              "claim:OC-18974-12"
+            ]
+          },
+          {
+            "requirement": "OC-18974-13",
+            "claims": [
+              "claim:OC-18974-13"
+            ]
+          },
+          {
+            "requirement": "OC-18974-14",
+            "claims": [
+              "claim:OC-18974-14"
+            ]
+          },
+          {
+            "requirement": "OC-18974-15",
+            "claims": [
+              "claim:OC-18974-15"
+            ]
+          },
+          {
+            "requirement": "OC-18974-16",
+            "claims": [
+              "claim:OC-18974-16"
+            ]
+          },
+          {
+            "requirement": "OC-18974-17",
+            "claims": [
+              "claim:OC-18974-17"
+            ]
+          },
+          {
+            "requirement": "OC-18974-18",
+            "claims": [
+              "claim:OC-18974-18"
+            ]
+          },
+          {
+            "requirement": "OC-18974-19",
+            "claims": [
+              "claim:OC-18974-19"
+            ]
+          },
+          {
+            "requirement": "OC-18974-20",
+            "claims": [
+              "claim:OC-18974-20"
+            ]
+          },
+          {
+            "requirement": "OC-18974-21",
+            "claims": [
+              "claim:OC-18974-21"
+            ]
+          },
+          {
+            "requirement": "OC-18974-22",
+            "claims": [
+              "claim:OC-18974-22"
+            ]
+          },
+          {
+            "requirement": "OC-18974-23",
+            "claims": [
+              "claim:OC-18974-23"
+            ]
+          },
+          {
+            "requirement": "OC-18974-24",
+            "claims": [
+              "claim:OC-18974-24"
+            ]
+          },
+          {
+            "requirement": "OC-18974-25",
+            "claims": [
+              "claim:OC-18974-25"
+            ]
+          },
+          {
+            "requirement": "OC-18974-26",
+            "claims": [
+              "claim:OC-18974-26"
+            ]
+          },
+          {
+            "requirement": "OC-18974-27",
+            "claims": [
+              "claim:OC-18974-27"
+            ]
+          },
+          {
+            "requirement": "OC-18974-28",
+            "claims": [
+              "claim:OC-18974-28"
+            ]
+          },
+          {
+            "requirement": "OC-18974-29",
+            "claims": [
+              "claim:OC-18974-29"
+            ]
+          },
+          {
+            "requirement": "OC-18974-30",
+            "claims": [
+              "claim:OC-18974-30"
+            ]
+          },
+          {
+            "requirement": "OC-18974-31",
+            "claims": [
+              "claim:OC-18974-31"
+            ]
+          },
+          {
+            "requirement": "OC-18974-32",
+            "claims": [
+              "claim:OC-18974-32"
+            ]
+          },
+          {
+            "requirement": "OC-18974-33",
+            "claims": [
+              "claim:OC-18974-33"
+            ]
+          },
+          {
+            "requirement": "OC-18974-35",
+            "claims": [
+              "claim:OC-18974-35"
+            ]
+          }
+        ]
+      },
+      {
+        "summary": "Gating technical checks: a failure blocks merges. No conformance is declared.",
+        "assessor": "assessor:ci",
+        "map": [
+          {
+            "requirement": "OC-5230-12",
+            "claims": [
+              "claim:check:license"
+            ]
+          },
+          {
+            "requirement": "OC-5230-21",
+            "claims": [
+              "claim:check:sbom",
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-5230-22",
+            "claims": [
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-5230-24",
+            "claims": [
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-5230-26",
+            "claims": [
+              "claim:check:license"
+            ]
+          },
+          {
+            "requirement": "OC-5230-27",
+            "claims": [
+              "claim:check:reuse",
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-5230-28",
+            "claims": [
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-5230-29",
+            "claims": [
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-18974-17",
+            "claims": [
+              "claim:check:audit"
+            ]
+          },
+          {
+            "requirement": "OC-18974-20",
+            "claims": [
+              "claim:check:audit"
+            ]
+          },
+          {
+            "requirement": "OC-18974-21",
+            "claims": [
+              "claim:check:build",
+              "claim:check:audit",
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-18974-22",
+            "claims": [
+              "claim:check:audit"
+            ]
+          },
+          {
+            "requirement": "OC-18974-31",
+            "claims": [
+              "claim:check:sbom",
+              "claim:check:binary"
+            ]
+          },
+          {
+            "requirement": "OC-18974-33",
+            "claims": [
+              "claim:check:audit"
+            ]
+          }
+        ]
+      },
+      {
+        "summary": "Technical checks that inform items only. No conformance is declared.",
+        "assessor": "assessor:ci",
+        "map": [
+          {
+            "requirement": "OC-5230-12",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-5230-21",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-5230-26",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-5230-27",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-17",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-20",
+            "claims": [
+              "claim:check:monitor"
+            ]
+          },
+          {
+            "requirement": "OC-18974-21",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-22",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-30",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-31",
+            "claims": [
+              "claim:check:supply"
+            ]
+          },
+          {
+            "requirement": "OC-18974-33",
+            "claims": [
+              "claim:check:supply",
+              "claim:check:monitor"
+            ]
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "bom-ref": "claim:OC-5230-01",
+        "target": "target:selfcert-example",
+        "predicate": "Approve the license policy for the defined program",
+        "evidence": [
+          "evidence:review:OC-5230-01"
+        ],
+        "reasoning": "Adopted POLICY.md version 1.0 as the license compliance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-02",
+        "target": "target:selfcert-example",
+        "predicate": "Check onboarding and notification records for every participant",
+        "evidence": [
+          "evidence:review:OC-5230-02"
+        ],
+        "reasoning": "POL-AWARENESS and CONTRIBUTING.md communicate the policy, and the participant register records the maintainer's acknowledgement of version 1.0 on 2026-12-03.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "CONTRIBUTING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-03",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm all compliance duties have assigned owners",
+        "evidence": [
+          "evidence:review:OC-5230-03"
+        ],
+        "reasoning": "POL-ROLES assigns all program roles to the maintainer, and the participant register lists those roles.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-04",
+        "target": "target:selfcert-example",
+        "predicate": "Review role-specific skills and criteria",
+        "evidence": [
+          "evidence:review:OC-5230-04"
+        ],
+        "reasoning": "The participant register lists the required competencies, and TRAINING.md maps each to its basis.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/TRAINING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-05",
+        "target": "target:selfcert-example",
+        "predicate": "Assess each participant against those criteria using actual work and training",
+        "evidence": [
+          "evidence:review:OC-5230-05"
+        ],
+        "reasoning": "The participant register records the maintainer's dated self-assessment of each competence against TRAINING.md.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/TRAINING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-06",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm each participant knows the policy and its location",
+        "evidence": [
+          "evidence:review:OC-5230-06"
+        ],
+        "reasoning": "The participant register records awareness of the policy and its location for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-07",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm each participant acknowledges program objectives",
+        "evidence": [
+          "evidence:review:OC-5230-07"
+        ],
+        "reasoning": "The participant register records awareness of objectives O1 to O3 for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-08",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm each participant acknowledges expected duties",
+        "evidence": [
+          "evidence:review:OC-5230-08"
+        ],
+        "reasoning": "The participant register records awareness of the expected contributions for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-09",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm each participant understands consequences of noncompliance",
+        "evidence": [
+          "evidence:review:OC-5230-09"
+        ],
+        "reasoning": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-10",
+        "target": "target:selfcert-example",
+        "predicate": "Review triggers and decision process for scope changes",
+        "evidence": [
+          "evidence:review:OC-5230-10"
+        ],
+        "reasoning": "POL-SCOPE requires each scope change to be reviewed and recorded, and the procedures require a scope review at least every 12 months and after material changes. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-11",
+        "target": "target:selfcert-example",
+        "predicate": "Approve the scope statement, including supplied software boundaries and exclusions",
+        "evidence": [
+          "evidence:review:OC-5230-11"
+        ],
+        "reasoning": "POL-SCOPE defines the two supply tiers, the main head and published releases with their assets, and lists what falls outside the program. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-12",
+        "target": "target:selfcert-example",
+        "predicate": "Review actual dependency license texts, rights and obligations and chosen alternatives",
+        "evidence": [
+          "evidence:review:OC-5230-12",
+          "evidence:check:license",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures and deny.toml define the license review, cargo-deny checks the licenses, and the supply check confirms a supply record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "deny.toml",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "80ff0a4347a4c6c7880e1ab4a893126b0f12f52f1cbd073429fb4ab6ba39b9e8"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-13",
+        "target": "target:selfcert-example",
+        "predicate": "Test public inquiry channel and record outcome",
+        "evidence": [
+          "evidence:review:OC-5230-13"
+        ],
+        "reasoning": "Issue 35 confirmed that the public issue tracker accepts and displays license inquiries, and the procedures name the channel and its seven-day acknowledgement target. Acknowledgement of an external reporter within that target has not been exercised. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-14",
+        "target": "target:selfcert-example",
+        "predicate": "Review inquiry handling and escalation procedure",
+        "evidence": [
+          "evidence:review:OC-5230-14"
+        ],
+        "reasoning": "The procedures name the public issue tracker, set a seven-day acknowledgement target and require recording each inquiry from receipt to closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-15",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm named role holders and current assignments",
+        "evidence": [
+          "evidence:review:OC-5230-15"
+        ],
+        "reasoning": "The participant register names the maintainer and the roles held.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-16",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm sufficient time and funding for operation and escalation",
+        "evidence": [
+          "evidence:review:OC-5230-16"
+        ],
+        "reasoning": "The participant register records the dated assessment that time, tools and funding are sufficient, and the action if they are not.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-17",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm bar association consultation route and access to suitable legal expertise",
+        "evidence": [
+          "evidence:review:OC-5230-17"
+        ],
+        "reasoning": "The operations record confirms access to the legal consultation service of the bar association serving the maintainer's residence. No consultation has taken place.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-18",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm responsibility and escalation assignments",
+        "evidence": [
+          "evidence:review:OC-5230-18"
+        ],
+        "reasoning": "POL-ROLES makes the maintainer accountable for all program roles, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-19",
+        "target": "target:selfcert-example",
+        "predicate": "Review correction, withdrawal and closure procedure",
+        "evidence": [
+          "evidence:review:OC-5230-19"
+        ],
+        "reasoning": "The Stop and resume procedure keeps an affected pull request unmerged or release unpublished, records the reason and correction and notifies users when warranted. POL-CONSEQUENCES requires correction or withdrawal. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-20",
+        "target": "target:selfcert-example",
+        "predicate": "Review component inventory, approval and archive procedure",
+        "evidence": [
+          "evidence:review:OC-5230-20"
+        ],
+        "reasoning": "The Record the supply procedure defines the component inventory, approval and three storage layers, retained for at least three years after last supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-21",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect actual release component records against locked dependencies and archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-21",
+          "evidence:check:sbom",
+          "evidence:check:binary",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures define component records for each supply, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-22",
+        "target": "target:selfcert-example",
+        "predicate": "Review binary distribution safeguards even when distribution is not planned. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-22",
+          "evidence:check:binary"
+        ],
+        "reasoning": "docs/BINARY-RELEASE.md and the supply procedure require component-level obligation review and approval before any binary is distributed, with manual approval of the exact candidate. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "docs/BINARY-RELEASE.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-23",
+        "target": "target:selfcert-example",
+        "predicate": "Review source distribution obligations and delivery checklist",
+        "evidence": [
+          "evidence:review:OC-5230-23"
+        ],
+        "reasoning": "The License and upstream checks procedure covers source obligations, notices, license texts and source materials and checks that recipients can retrieve them. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-24",
+        "target": "target:selfcert-example",
+        "predicate": "Review integration scenarios and additional obligations. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-24",
+          "evidence:check:binary"
+        ],
+        "reasoning": "docs/BINARY-RELEASE.md covers Rust standard library, native static inputs and external dynamic libraries as integration cases with their obligations, and the policy and procedures require meeting them before supply. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "docs/BINARY-RELEASE.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-25",
+        "target": "target:selfcert-example",
+        "predicate": "Review modification detection and upstream notice preservation",
+        "evidence": [
+          "evidence:review:OC-5230-25"
+        ],
+        "reasoning": "The License and upstream checks procedure requires reviewing changes and preserving upstream attribution and notices. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-26",
+        "target": "target:selfcert-example",
+        "predicate": "Review incompatible combinations and actual dependency license selection",
+        "evidence": [
+          "evidence:review:OC-5230-26",
+          "evidence:check:license",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures exclude incompatible combinations, cargo-deny checks the licenses, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-27",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect attribution procedure and actual notices; REUSE alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-27",
+          "evidence:check:reuse",
+          "evidence:check:binary",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures require preserving notices and attribution, REUSE checks project files, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-28",
+        "target": "target:selfcert-example",
+        "predicate": "Review artifact preparation and delivery procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-28",
+          "evidence:check:binary"
+        ],
+        "reasoning": "docs/BINARY-RELEASE.md defines the distribution archive contents, including license texts, notices and required materials, and the procedures require delivering them with the supplied software. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "docs/BINARY-RELEASE.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-29",
+        "target": "target:selfcert-example",
+        "predicate": "Review archive retention and retrieval procedure. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-5230-29",
+          "evidence:check:binary"
+        ],
+        "reasoning": "The procedures keep supply records in three storage layers and retain them for at least three years after last supply, and docs/BINARY-RELEASE.md describes retrieval and verification of release evidence. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "docs/BINARY-RELEASE.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "4c1a0ee3e14d6e292ba32ee53111d16ffc15eab125a1ea4c730dfbc4819a6d83"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-30",
+        "target": "target:selfcert-example",
+        "predicate": "Approve upstream contribution policy",
+        "evidence": [
+          "evidence:review:OC-5230-30"
+        ],
+        "reasoning": "POL-CONTRIBUTION governs contributions to other projects made for this project, and CONTRIBUTING.md refers to it.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "CONTRIBUTING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-31",
+        "target": "target:selfcert-example",
+        "predicate": "Review upstream approval, rights and recordkeeping procedure",
+        "evidence": [
+          "evidence:review:OC-5230-31"
+        ],
+        "reasoning": "CONTRIBUTING.md and the procedures require checking rights and confidentiality, following the upstream rules and recording the upstream link or the reason for keeping a change locally. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "CONTRIBUTING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "5396dfe3e30f5fad1bf01eaf9f6c667c9a5049a1bb65e6c7c5aa1a8aa4351baf"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-32",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm participant awareness of contribution policy",
+        "evidence": [
+          "evidence:review:OC-5230-32"
+        ],
+        "reasoning": "The participant register records awareness of the upstream contribution policy for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-5230-33",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm complete program evidence and dated maintainer affirmation"
+      },
+      {
+        "bom-ref": "claim:OC-5230-34",
+        "target": "target:selfcert-example",
+        "predicate": "Verify dated review for this standard and next review no later than 18 months",
+        "evidence": [
+          "evidence:review:OC-5230-34"
+        ],
+        "reasoning": "The 5230 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/conformance.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-01",
+        "target": "target:selfcert-example",
+        "predicate": "Approve security assurance policy",
+        "evidence": [
+          "evidence:review:OC-18974-01"
+        ],
+        "reasoning": "Adopted POLICY.md version 1.0 and SECURITY.md as the security assurance policy for the program defined in POL-SCOPE. The supply records on the evidence branch and the main-supply-gate ruleset are in operation.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-02",
+        "target": "target:selfcert-example",
+        "predicate": "Verify policy communication to all participants",
+        "evidence": [
+          "evidence:review:OC-18974-02"
+        ],
+        "reasoning": "POL-AWARENESS communicates the security assurance policy, and the participant register records the acknowledgement of version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-03",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm security assurance responsibilities",
+        "evidence": [
+          "evidence:review:OC-18974-03"
+        ],
+        "reasoning": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the participant register lists them.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-04",
+        "target": "target:selfcert-example",
+        "predicate": "Review required role-specific security skills",
+        "evidence": [
+          "evidence:review:OC-18974-04"
+        ],
+        "reasoning": "The participant register lists the required security competencies, and TRAINING.md maps vulnerability triage to LFD121.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/TRAINING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-05",
+        "target": "target:selfcert-example",
+        "predicate": "Verify participant roster and role assignment",
+        "evidence": [
+          "evidence:review:OC-18974-05"
+        ],
+        "reasoning": "The participant register lists the participant and the assigned roles.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-06",
+        "target": "target:selfcert-example",
+        "predicate": "Assess security competence against role criteria",
+        "evidence": [
+          "evidence:review:OC-18974-06"
+        ],
+        "reasoning": "The participant register records the maintainer's dated self-assessment of security competence against TRAINING.md.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/TRAINING.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "6f1de7850077b431c91912a083364102cbc6830b287b47bc9131faf1140d5180"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-07",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect dated process reviews and change records",
+        "evidence": [
+          "evidence:review:OC-18974-07"
+        ],
+        "reasoning": "The operations record holds the dated process review of 2026-12-03 with its findings and actions.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-08",
+        "target": "target:selfcert-example",
+        "predicate": "Review alignment with current project practices and staffing",
+        "evidence": [
+          "evidence:review:OC-18974-08"
+        ],
+        "reasoning": "The process review of 2026-12-03 compared the procedures with current practice and role assignments.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-09",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm security policy awareness",
+        "evidence": [
+          "evidence:review:OC-18974-09"
+        ],
+        "reasoning": "The participant register records awareness of the security assurance policy for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-10",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm security objectives awareness",
+        "evidence": [
+          "evidence:review:OC-18974-10"
+        ],
+        "reasoning": "The participant register records awareness of objectives O1 to O3, including O2 for security, for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-11",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm expected security contributions awareness",
+        "evidence": [
+          "evidence:review:OC-18974-11"
+        ],
+        "reasoning": "The participant register records awareness of the expected security contributions for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-12",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm consequences of noncompliance awareness",
+        "evidence": [
+          "evidence:review:OC-18974-12"
+        ],
+        "reasoning": "The participant register records awareness of the consequences of not following the program for version 1.0.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-13",
+        "target": "target:selfcert-example",
+        "predicate": "Approve scope and limits",
+        "evidence": [
+          "evidence:review:OC-18974-13"
+        ],
+        "reasoning": "POL-SCOPE defines the supplied and supported software for security assurance and lists the exclusions. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-14",
+        "target": "target:selfcert-example",
+        "predicate": "Review defined metrics and measurement method",
+        "evidence": [
+          "evidence:review:OC-18974-14"
+        ],
+        "reasoning": "The procedures define four metrics, and the operations record holds their first dated measurement. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-15",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect actual improvement and review records",
+        "evidence": [
+          "evidence:review:OC-18974-15"
+        ],
+        "reasoning": "The operations record lists five dated improvements with their triggers and references.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-16",
+        "target": "target:selfcert-example",
+        "predicate": "Review threat model and residual risks for supplied source and CI",
+        "evidence": [
+          "evidence:review:OC-18974-16"
+        ],
+        "reasoning": "THREATS.md lists threats, treatments and residual risks for the current supply and CI design, and the operations record holds the dated threat review.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/THREATS.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ab0ce167eea23da0e38b090d6ed6ba9f88dafeadef4f92fa6026449322b11938"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-17",
+        "target": "target:selfcert-example",
+        "predicate": "Review vulnerability detection sources, coverage and actual results",
+        "evidence": [
+          "evidence:review:OC-18974-17",
+          "evidence:check:audit",
+          "evidence:check:supply"
+        ],
+        "reasoning": "SECURITY.md and the procedures define known vulnerability detection, RustSec scans each candidate, and the supply check confirms the scan digest in the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-18",
+        "target": "target:selfcert-example",
+        "predicate": "Review tracking, triage and corrective action procedure",
+        "evidence": [
+          "evidence:review:OC-18974-18"
+        ],
+        "reasoning": "The procedures define triage and tracking of affected components, severity, evidence, ownership, treatment and closure. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-19",
+        "target": "target:selfcert-example",
+        "predicate": "Review notification triggers and communication procedure",
+        "evidence": [
+          "evidence:review:OC-18974-19"
+        ],
+        "reasoning": "SECURITY.md and the procedures require notifying affected users by advisory or release note when they need to act. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-20",
+        "target": "target:selfcert-example",
+        "predicate": "Verify monitoring of all supported supplied revisions, not just current main",
+        "evidence": [
+          "evidence:review:OC-18974-20",
+          "evidence:check:audit",
+          "evidence:check:monitor"
+        ],
+        "reasoning": "Supported supplied revisions are the head of main; no release has been published. main is evaluated on every change, and the same workflow observes the latest release on schedule or, when the schedule does not run, by a manual run on main. The monitor check confirms a passed monitoring record within 24 hours.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-21",
+        "target": "target:selfcert-example",
+        "predicate": "Review repeated security tests and release checks; build alone is insufficient. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-18974-21",
+          "evidence:check:build",
+          "evidence:check:audit",
+          "evidence:check:binary",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures require tests and scans before each supply, CI repeats the build, audit and binary checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-22",
+        "target": "target:selfcert-example",
+        "predicate": "Review risk treatment and release approval gate",
+        "evidence": [
+          "evidence:review:OC-18974-22",
+          "evidence:check:audit",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures stop supply while risks are untreated, the merge gate enforces the checks, and the supply check confirms the supply record. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-23",
+        "target": "target:selfcert-example",
+        "predicate": "Review export of risk information with appropriate redaction",
+        "evidence": [
+          "evidence:review:OC-18974-23"
+        ],
+        "reasoning": "The procedures require sharing public-safe SBOM and risk information, and SECURITY.md keeps confidential details out of public channels. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-24",
+        "target": "target:selfcert-example",
+        "predicate": "Test monitored vulnerability inquiry channel",
+        "evidence": [
+          "evidence:review:OC-18974-24"
+        ],
+        "reasoning": "SECURITY.md describes private vulnerability reporting, and a public check on 2026-12-03 confirmed that the channel is enabled. No report was submitted.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-25",
+        "target": "target:selfcert-example",
+        "predicate": "Review confidential inquiry response and escalation",
+        "evidence": [
+          "evidence:review:OC-18974-25"
+        ],
+        "reasoning": "SECURITY.md names the private vulnerability reporting channel, and the procedures define acknowledgement, escalation and recording without exposing sensitive details. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-26",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm named security roles",
+        "evidence": [
+          "evidence:review:OC-18974-26"
+        ],
+        "reasoning": "The participant register names the maintainer as holder of the security roles.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-27",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm adequate staffing and resources for security duties",
+        "evidence": [
+          "evidence:review:OC-18974-27"
+        ],
+        "reasoning": "The participant register records the dated assessment that time, tools and funding are sufficient for the security duties.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-28",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm access to suitable vulnerability expertise and escalation",
+        "evidence": [
+          "evidence:review:OC-18974-28"
+        ],
+        "reasoning": "The operations record lists routine, guidance and escalation routes to security expertise. They have not yet been used.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/participants.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "7c3bba53834535b3f988c4fa47e4a945247c6dc0397281078200311393fff246"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/records/operations.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "ae76898c2f9645c3808e98c89014cb9dd799a4c78370071060e323ddcb25ead0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-29",
+        "target": "target:selfcert-example",
+        "predicate": "Review security responsibility assignment procedure",
+        "evidence": [
+          "evidence:review:OC-18974-29"
+        ],
+        "reasoning": "POL-ROLES assigns the security assurance responsibilities to the maintainer, and the procedures require dated records of role assignments. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "POLICY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "e5c9315e10186b7582a21a7dbeefc193d1b9d94a4a4f8974e51e63f573fd5497"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-30",
+        "target": "target:selfcert-example",
+        "predicate": "Review inventory and source archive across supported lifecycle",
+        "evidence": [
+          "evidence:review:OC-18974-30",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures define the component inventory for the supported lifecycle, and the supply check confirms the record for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-31",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect component records and actual archive. When a binary is distributed, review target-specific GNU binary inventory and distribution evidence.",
+        "evidence": [
+          "evidence:review:OC-18974-31",
+          "evidence:check:sbom",
+          "evidence:check:binary",
+          "evidence:check:supply"
+        ],
+        "reasoning": "The procedures define component records, and the supply check confirms that the evidence branch records the SBOM digests for the supplied main revision. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-32",
+        "target": "target:selfcert-example",
+        "predicate": "Review vulnerability resolution workflow",
+        "evidence": [
+          "evidence:review:OC-18974-32"
+        ],
+        "reasoning": "The procedures require tracking each finding to closure and checking fixes before closing it. Re-reviewed after one sentence on manual monitoring runs was added to the security section of compliance/PROCEDURES.md. The other sections are unchanged.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "SECURITY.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "65df5093c74bf46bb7d692dc5b1ce60074525c520fdb1d5aff322c505a8312d6"
+              }
+            ]
+          },
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-33",
+        "target": "target:selfcert-example",
+        "predicate": "Inspect vulnerability register including no-action decisions and no-findings scan records",
+        "evidence": [
+          "evidence:review:OC-18974-33",
+          "evidence:check:audit",
+          "evidence:check:supply",
+          "evidence:check:monitor"
+        ],
+        "reasoning": "Scan outcomes, including runs with no findings, are kept on the evidence branch with the checked revision and advisory database revision, as the procedures require. No vulnerability has required action or a no-action decision so far.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/PROCEDURES.md",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "9ae40ec3af978f72e9122fb68872b841fb9203dec530bb71684c7c4820e78575"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:OC-18974-34",
+        "target": "target:selfcert-example",
+        "predicate": "Confirm complete program evidence and dated maintainer affirmation"
+      },
+      {
+        "bom-ref": "claim:OC-18974-35",
+        "target": "target:selfcert-example",
+        "predicate": "Verify dated review for this standard and next review no later than 18 months",
+        "evidence": [
+          "evidence:review:OC-18974-35"
+        ],
+        "reasoning": "The 18974 program conformance review dated 2026-12-03 is recorded, with the next review due 2027-12-03.",
+        "externalReferences": [
+          {
+            "type": "evidence",
+            "url": "compliance/records/conformance.json",
+            "hashes": [
+              {
+                "alg": "SHA-256",
+                "content": "a0721e6cf312e25d31c45e39447c9d63704c3917816403cc4fc0ce95958c324d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bom-ref": "claim:check:reuse",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check reuse exits with code 0",
+        "evidence": [
+          "evidence:check:reuse"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:build",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check build exits with code 0",
+        "evidence": [
+          "evidence:check:build"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:sbom",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check sbom exits with code 0",
+        "evidence": [
+          "evidence:check:sbom"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:license",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check license exits with code 0",
+        "evidence": [
+          "evidence:check:license"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:audit",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check audit exits with code 0",
+        "evidence": [
+          "evidence:check:audit"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:binary",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check binary exits with code 0",
+        "evidence": [
+          "evidence:check:binary"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:supply",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check supply exits with code 0",
+        "evidence": [
+          "evidence:check:supply"
+        ]
+      },
+      {
+        "bom-ref": "claim:check:monitor",
+        "target": "target:selfcert-example",
+        "predicate": "Technical check monitor exits with code 0",
+        "evidence": [
+          "evidence:check:monitor"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "bom-ref": "evidence:review:OC-5230-01",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-02",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "CONTRIBUTING.md",
+            "contents": {
+              "url": "CONTRIBUTING.md"
+            }
+          },
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-03",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-04",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "compliance/TRAINING.md",
+            "contents": {
+              "url": "compliance/TRAINING.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-05",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "compliance/TRAINING.md",
+            "contents": {
+              "url": "compliance/TRAINING.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-06",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-07",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-08",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-09",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-10",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-11",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-12",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "deny.toml",
+            "contents": {
+              "url": "deny.toml"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-13",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-14",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-15",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-16",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-17",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-18",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-19",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-20",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-21",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-22",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "docs/BINARY-RELEASE.md",
+            "contents": {
+              "url": "docs/BINARY-RELEASE.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-23",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-24",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "docs/BINARY-RELEASE.md",
+            "contents": {
+              "url": "docs/BINARY-RELEASE.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-25",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-26",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-27",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-28",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "docs/BINARY-RELEASE.md",
+            "contents": {
+              "url": "docs/BINARY-RELEASE.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-29",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "docs/BINARY-RELEASE.md",
+            "contents": {
+              "url": "docs/BINARY-RELEASE.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-30",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "CONTRIBUTING.md",
+            "contents": {
+              "url": "CONTRIBUTING.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-31",
+        "data": [
+          {
+            "name": "CONTRIBUTING.md",
+            "contents": {
+              "url": "CONTRIBUTING.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-32",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-5230-34",
+        "data": [
+          {
+            "name": "compliance/records/conformance.json",
+            "contents": {
+              "url": "compliance/records/conformance.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-01",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-02",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-03",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-04",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "compliance/TRAINING.md",
+            "contents": {
+              "url": "compliance/TRAINING.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-05",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-06",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "compliance/TRAINING.md",
+            "contents": {
+              "url": "compliance/TRAINING.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-07",
+        "data": [
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-08",
+        "data": [
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          },
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-09",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-10",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-11",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-12",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-13",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-14",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-15",
+        "data": [
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-16",
+        "data": [
+          {
+            "name": "compliance/THREATS.md",
+            "contents": {
+              "url": "compliance/THREATS.md"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-17",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-18",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-19",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-20",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-21",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-22",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-23",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          },
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-24",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-25",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-26",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-27",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-28",
+        "data": [
+          {
+            "name": "compliance/records/participants.json",
+            "contents": {
+              "url": "compliance/records/participants.json"
+            }
+          },
+          {
+            "name": "compliance/records/operations.json",
+            "contents": {
+              "url": "compliance/records/operations.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-29",
+        "data": [
+          {
+            "name": "POLICY.md",
+            "contents": {
+              "url": "POLICY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-30",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-31",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-32",
+        "data": [
+          {
+            "name": "SECURITY.md",
+            "contents": {
+              "url": "SECURITY.md"
+            }
+          },
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-33",
+        "data": [
+          {
+            "name": "compliance/PROCEDURES.md",
+            "contents": {
+              "url": "compliance/PROCEDURES.md"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:review:OC-18974-35",
+        "data": [
+          {
+            "name": "compliance/records/conformance.json",
+            "contents": {
+              "url": "compliance/records/conformance.json"
+            }
+          }
+        ],
+        "reviewer": {
+          "name": "TakashiNinjouji"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:reuse",
+        "propertyName": "selfcert:check:reuse:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#reuse"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:build",
+        "propertyName": "selfcert:check:build:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#build"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:sbom",
+        "propertyName": "selfcert:check:sbom:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#sbom"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:license",
+        "propertyName": "selfcert:check:license:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#license"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:audit",
+        "propertyName": "selfcert:check:audit:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#audit"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:binary",
+        "propertyName": "selfcert:check:binary:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#binary"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:supply",
+        "propertyName": "selfcert:check:supply:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#supply"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      },
+      {
+        "bom-ref": "evidence:check:monitor",
+        "propertyName": "selfcert:check:monitor:exit",
+        "data": [
+          {
+            "name": "output/technical-results.json#monitor"
+          }
+        ],
+        "author": {
+          "name": "selfcert CI"
+        }
+      }
+    ],
+    "targets": {
+      "components": [
+        {
+          "type": "application",
+          "bom-ref": "target:selfcert-example",
+          "name": "selfcert-example",
+          "version": "2df3da79b560f957afdbdfc6b1d17fab459cdbed"
+        }
+      ]
+    }
+  },
+  "properties": [
+    {
+      "name": "selfcert:as-of",
+      "value": "2026-12-05"
+    },
+    {
+      "name": "selfcert:commit",
+      "value": "2df3da79b560f957afdbdfc6b1d17fab459cdbed"
+    },
+    {
+      "name": "selfcert:status",
+      "value": "NOT_DECLARED"
+    },
+    {
+      "name": "selfcert:readiness",
+      "value": "NOT_READY"
+    },
+    {
+      "name": "selfcert:technical-result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:check:reuse:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:reuse:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:build:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:build:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:sbom:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:sbom:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:license:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:license:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:audit:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:audit:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:binary:role",
+      "value": "gating"
+    },
+    {
+      "name": "selfcert:check:binary:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:supply:role",
+      "value": "item-only"
+    },
+    {
+      "name": "selfcert:check:supply:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:check:monitor:role",
+      "value": "item-only"
+    },
+    {
+      "name": "selfcert:check:monitor:exit",
+      "value": "0"
+    },
+    {
+      "name": "selfcert:item:OC-5230-01:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-01:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-01:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-01:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-01:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-02:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-02:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-02:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-02:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-02:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-03:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-03:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-03:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-03:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-03:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-04:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-04:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-04:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-04:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-04:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-05:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-05:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-05:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-05:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-05:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-06:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-06:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-06:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-06:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-06:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-07:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-07:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-07:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-07:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-07:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-08:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-08:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-08:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-08:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-08:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-09:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-09:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-09:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-09:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-09:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-10:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-10:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-10:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-10:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-10:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-11:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-11:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-11:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-11:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-11:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-12:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-12:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-12:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-12:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-12:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-13:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-13:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-13:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-13:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-13:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-14:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-14:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-14:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-14:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-14:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-15:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-15:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-15:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-15:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-15:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-16:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-16:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-16:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-16:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-16:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-17:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-17:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-17:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-17:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-17:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-18:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-18:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-18:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-18:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-18:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-19:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-19:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-19:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-19:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-19:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-20:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-20:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-20:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-20:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-20:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-21:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-21:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-21:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-21:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-21:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-22:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-22:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-22:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-22:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-22:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-23:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-23:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-23:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-23:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-23:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-24:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-24:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-24:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-24:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-24:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-25:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-25:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-25:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-25:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-25:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-26:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-26:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-26:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-26:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-26:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-27:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-27:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-27:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-27:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-27:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-28:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-28:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-28:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-28:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-28:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-29:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-29:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-29:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-5230-29:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-29:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-30:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-30:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-30:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-30:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-30:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-31:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-31:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-31:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-31:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-31:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-32:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-32:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-32:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-32:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-32:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-5230-33:result",
+      "value": "Needs Review"
+    },
+    {
+      "name": "selfcert:item:OC-5230-33:answer",
+      "value": "pending"
+    },
+    {
+      "name": "selfcert:item:OC-5230-33:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-34:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-5230-34:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-5230-34:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-5230-34:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-5230-34:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-01:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-01:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-01:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-01:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-01:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-02:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-02:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-02:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-02:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-02:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-03:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-03:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-03:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-03:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-03:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-04:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-04:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-04:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-04:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-04:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-05:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-05:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-05:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-05:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-05:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-06:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-06:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-06:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-06:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-06:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-07:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-07:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-07:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-07:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-07:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-08:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-08:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-08:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-08:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-08:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-09:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-09:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-09:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-09:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-09:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-10:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-10:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-10:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-10:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-10:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-11:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-11:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-11:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-11:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-11:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-12:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-12:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-12:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-12:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-12:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-13:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-13:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-13:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-13:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-13:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-14:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-14:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-14:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-14:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-14:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-15:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-15:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-15:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-15:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-15:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-16:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-16:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-16:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-16:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-16:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-17:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-17:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-17:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-17:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-17:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-18:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-18:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-18:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-18:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-18:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-19:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-19:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-19:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-19:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-19:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-20:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-20:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-20:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-20:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-20:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-21:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-21:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-21:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-21:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-21:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-22:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-22:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-22:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-22:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-22:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-23:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-23:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-23:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-23:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-23:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-24:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-24:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-24:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-24:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-24:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-25:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-25:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-25:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-25:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-25:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-26:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-26:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-26:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-26:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-26:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-27:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-27:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-27:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-27:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-27:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-28:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-28:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-28:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-28:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-28:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-29:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-29:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-29:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-29:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-29:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-30:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-30:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-30:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-30:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-30:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-31:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-31:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-31:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-31:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-31:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-32:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-32:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-32:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-32:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-32:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-33:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-33:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-33:method",
+      "value": "hybrid"
+    },
+    {
+      "name": "selfcert:item:OC-18974-33:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-33:reviewedAt",
+      "value": "2026-12-03"
+    },
+    {
+      "name": "selfcert:item:OC-18974-34:result",
+      "value": "Needs Review"
+    },
+    {
+      "name": "selfcert:item:OC-18974-34:answer",
+      "value": "pending"
+    },
+    {
+      "name": "selfcert:item:OC-18974-34:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-35:result",
+      "value": "Passed"
+    },
+    {
+      "name": "selfcert:item:OC-18974-35:answer",
+      "value": "yes"
+    },
+    {
+      "name": "selfcert:item:OC-18974-35:method",
+      "value": "manual"
+    },
+    {
+      "name": "selfcert:item:OC-18974-35:reviewer",
+      "value": "TakashiNinjouji"
+    },
+    {
+      "name": "selfcert:item:OC-18974-35:reviewedAt",
+      "value": "2026-12-03"
+    }
+  ]
+}
