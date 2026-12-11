@@ -1,0 +1,77 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "monitor",
+  "commit": "2df3da79b560f957afdbdfc6b1d17fab459cdbed",
+  "recordedAt": "2026-12-11T15:21:20Z",
+  "run": {
+    "id": "48812093676",
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/48812093676"
+  },
+  "evaluation": {
+    "result": "failure"
+  },
+  "lockfileSha256": "fa575e71dd5b5ea2bccc8a1cb89bfecb2b1f46832b0913e9bc5888d8ad8864b5",
+  "digests": {
+    "development-audit.json": "5de7b1dd2029c7a7d95d301d98125ba8c634ffc490b03a68608278057ab2f5cf",
+    "audit.log": "5b1f4eb4de0e358cf3957a36676ccd35321e7ac53dab14ac0b6d300c5371761f",
+    "release-monitor.json": "78f906f5474a19aaa7ed8ea35f311eddfcca4309cc9dbfb1f0cc6c14868b9e92",
+    "gemara-evaluation.json": "5e5665facd681667b506e3b7d777dfa441007b2151d7fae56ba57843c3f5a1a9",
+    "readiness.json": "60af58a7b07741dffe47ee1f53bca0cb031c778eb313ee62bff2e9e34ddec794"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 1
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 1
+    }
+  ],
+  "advisoryDatabaseCommit": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+  "checklist": {
+    "technicalResult": "Failed",
+    "coverage": {
+      "5230": {
+        "Failed": 0,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 33
+      },
+      "18974": {
+        "Failed": 5,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 29
+      }
+    },
+    "pending": 7,
+    "status": "NOT_DECLARED"
+  }
+}
