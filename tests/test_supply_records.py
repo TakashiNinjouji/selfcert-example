@@ -47,8 +47,15 @@ class SupplyRecords(unittest.TestCase):
 
     def test_failed_evaluation_is_recorded_but_does_not_pass(self):
         r = results([supply(result='failure'), monitor('2026-12-03T06:00:00Z', result='failure')])
-        self.assertEqual((r['supply']['exit'], r['monitor']['exit']), (1, 1))
+        self.assertEqual(r['supply']['exit'], 1)
         self.assertIn('failure', r['supply']['message'])
+
+    def test_failed_monitoring_run_still_shows_that_monitoring_operates(self):
+        # A fresh record of a failed monitoring run is not a monitoring gap, and must not
+        # make every later run fail.
+        r = results([supply(), monitor('2026-12-03T06:00:00Z', result='failure')])
+        self.assertEqual(r['monitor']['exit'], 0)
+        self.assertIn('evaluation failure', r['monitor']['message'])
 
     def test_unreadable_records_are_reported(self):
         r = results([supply()], invalid=['records/supply/broken.json'])
