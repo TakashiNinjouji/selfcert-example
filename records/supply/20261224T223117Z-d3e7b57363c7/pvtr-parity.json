@@ -1,0 +1,13 @@
+{
+  "reference": "output/gemara-checklist-evaluation.json",
+  "other": "output/pvtr-checklist-evaluation.json",
+  "items": 69,
+  "matching": 69,
+  "matchingResults": {
+    "Passed": 67,
+    "Needs Review": 2
+  },
+  "differences": [],
+  "stepDifferences": [],
+  "evidenceDifferences": []
+}
