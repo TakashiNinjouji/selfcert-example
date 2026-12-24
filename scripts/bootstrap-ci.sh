@@ -26,8 +26,8 @@ fi
 test "$(git -C .cache/gemara rev-parse HEAD)" = 14a8b1c02e1b7152781c0af7b6bcd07012f9763c
 
 spdx_base=https://raw.githubusercontent.com/spdx/spdx-spec/414545c631addfe29be98ef1ae1904f43a7290f2/v3.0.1/rdf
-curl -fsSL "$spdx_base/spdx-context.jsonld" -o .cache/context.jsonld.download
-curl -fsSL "$spdx_base/spdx-model.ttl" -o .cache/model.ttl.download
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$spdx_base/spdx-context.jsonld" -o .cache/context.jsonld.download
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 "$spdx_base/spdx-model.ttl" -o .cache/model.ttl.download
 sha256sum --check <<'CHECKSUMS'
 c72b0928f094c83e5c127784edb1ebca2af74a104fcacc007c332b23cbc788bd  .cache/context.jsonld.download
 30ebb4af2d70a9809044ef46f44cc3dc5125226d70f818a50ed2e1d5f404c593  .cache/model.ttl.download
