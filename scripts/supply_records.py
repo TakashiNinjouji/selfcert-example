@@ -283,7 +283,11 @@ def check(records, head, at, lock_digest=lockfile_digest, invalid=(), history=((
         latest = max(monitors, key=when)
         age = at - when(latest)
         fresh = dt.timedelta(0) <= age <= MONITOR_MAX_AGE
-        ok = fresh and passed(latest)
+        # The check reports a monitoring gap (no fresh record). It does not require the
+        # monitoring run to have passed: that run's own result depends on this check, so a
+        # single failure would keep every later run failing. Findings are reported by the
+        # audit check of the run that observes them.
+        ok = fresh
         state = ('fresh' if fresh else 'stale') + ', evaluation ' + str(latest.get('evaluation', {}).get('result'))
         monitor = {'id': 'monitor', 'exit': 0 if ok else 1,
                    'message': f"Latest monitoring record {when(latest).isoformat()} "
