@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "id": "SELFCERT-TECHNICAL-CHECKS",
+    "type": "ControlCatalog",
+    "gemara-version": "1.6.0",
+    "description": "The technical checks configured in selfcert.json",
+    "author": {
+      "id": "selfcert-ci",
+      "name": "selfcert CI",
+      "type": "Software"
+    },
+    "applicability-groups": [
+      {
+        "id": "project",
+        "title": "Project",
+        "description": "Supplied software and the program that governs it"
+      }
+    ]
+  },
+  "title": "Technical checks",
+  "groups": [
+    {
+      "id": "technical",
+      "title": "Technical checks",
+      "description": "Checks run by the project CI"
+    }
+  ],
+  "controls": [
+    {
+      "id": "CHECK-REUSE",
+      "title": "Technical check reuse",
+      "objective": "The configured technical check reuse succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-REUSE-01",
+          "text": "The check reuse exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-BUILD",
+      "title": "Technical check build",
+      "objective": "The configured technical check build succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-BUILD-01",
+          "text": "The check build exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-SBOM",
+      "title": "Technical check sbom",
+      "objective": "The configured technical check sbom succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-SBOM-01",
+          "text": "The check sbom exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-LICENSE",
+      "title": "Technical check license",
+      "objective": "The configured technical check license succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-LICENSE-01",
+          "text": "The check license exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-AUDIT",
+      "title": "Technical check audit",
+      "objective": "The configured technical check audit succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-AUDIT-01",
+          "text": "The check audit exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-BINARY",
+      "title": "Technical check binary",
+      "objective": "The configured technical check binary succeeds and decides the technical result",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-BINARY-01",
+          "text": "The check binary exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-SUPPLY",
+      "title": "Technical check supply",
+      "objective": "The configured technical check supply succeeds",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-SUPPLY-01",
+          "text": "The check supply exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    },
+    {
+      "id": "CHECK-MONITOR",
+      "title": "Technical check monitor",
+      "objective": "The configured technical check monitor succeeds",
+      "group": "technical",
+      "assessment-requirements": [
+        {
+          "id": "CHECK-MONITOR-01",
+          "text": "The check monitor exits 0",
+          "applicability": [
+            "project"
+          ],
+          "state": "Active"
+        }
+      ],
+      "state": "Active"
+    }
+  ]
+}
