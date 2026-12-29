@@ -1,0 +1,42 @@
+{
+  "reviews-stale": {
+    "asOf": "2028-02-02",
+    "technical": {},
+    "matchingResults": {
+      "Needs Review": 68,
+      "Unknown": 1
+    },
+    "differences": [],
+    "stepDifferences": [],
+    "evidenceDifferences": []
+  },
+  "conformance-review-expired": {
+    "asOf": "2028-08-20",
+    "technical": {},
+    "matchingResults": {
+      "Needs Review": 68,
+      "Unknown": 1
+    },
+    "differences": [],
+    "stepDifferences": [],
+    "evidenceDifferences": []
+  },
+  "technical-failed-and-missing": {
+    "asOf": "2026-12-29",
+    "technical": {
+      "audit": 1,
+      "license": 1,
+      "monitor": 127,
+      "supply": 127
+    },
+    "matchingResults": {
+      "Passed": 56,
+      "Failed": 7,
+      "Unknown": 4,
+      "Needs Review": 2
+    },
+    "differences": [],
+    "stepDifferences": [],
+    "evidenceDifferences": []
+  }
+}
