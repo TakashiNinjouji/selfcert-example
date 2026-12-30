@@ -1,0 +1,111 @@
+{
+  "schema": "selfcert-example/supply-record/v1",
+  "kind": "monitor",
+  "commit": "29f3a171a179f239036748e1e4ebe24e214c84f2",
+  "recordedAt": "2026-12-30T23:45:22Z",
+  "run": {
+    "id": "52825528604",
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "url": "https://github.com/TakashiNinjouji/selfcert-example/actions/runs/52825528604"
+  },
+  "evaluation": {
+    "result": "success"
+  },
+  "lockfileSha256": "28b1d6c6a9bf93098975b325ac0b0d8dfa9ee730b397d130ae1ccd91f013ba91",
+  "digests": {
+    "Cargo.lock": "28b1d6c6a9bf93098975b325ac0b0d8dfa9ee730b397d130ae1ccd91f013ba91",
+    "cargo-metadata.json": "af1648f97ecb9fe665f3671d126f1446669a51d69137376efb4bdd6da31c3605",
+    "sbom-source.spdx.json": "41af4b3772915cbb14c5d5887d0c243e1481660de14d7944080b308658381590",
+    "sbom-binary.spdx.json": "8e27c869dda5bf113b5ade5d0d1c9c68020fc0f973f32dd3b34d910f6f8451bf",
+    "development-audit.json": "e46fa175486aeb3b7864f04be3396f6d482ab3d582e7041d0cded8ea42edb104",
+    "audit.log": "381d22c2358fc59c19875e0d737212820c5af4cf91f74a96a00d7f01c85716e7",
+    "distribution-inventory.json": "bef370d154020fad696cbd5e1e00dc6f473ec7246d63f7e9a01399b0432ad78c",
+    "release-monitor.json": "9e544791ec28a82f1133bb2af5a2495058456ab041968c73808ef85ac903177c",
+    "gemara-evaluation.json": "7661131c6a1c12fbd84bf9dabc37708629d6010c888544bcb344a93a61d699c1",
+    "gemara-checklist-evaluation.json": "8348122079ac06c73ff5aa50405c0bdbb4883afcf5cb874ecae96ccb0671a537",
+    "readiness.json": "96b72d6fb63be83f267252bf42f8659a613a6ede1fdc30a3f4eed52936611553",
+    "decision.json": "2520ba24b8438c1dac6fffb06eb85857fa194f6564e3f41c7284ddd85d1d0388",
+    "selfcert.cdxa.json": "ee6c0eade6180cccf0fbb097d52b17b5399f828221b8751d2dc7827c12591d21",
+    "gemara-policy.json": "eaf4e7b839695a98627eb945e67c39536b7a22407b0ffe2266a4a1b6635e984c",
+    "gemara-technical-checks.json": "35269f49b6febee3fddcefea94e758efac990f998d44d4a3bf5cc8c7b53f789d",
+    "gemara-technical-evaluation.json": "6088bd479e35b18f76deffe7321720752c22f64761270b2dd9f99ef435772273",
+    "gemara-project-checks.json": "645e014f37cf6f2701e571885442968d2d49c443ced24b231c773a6914d14da4",
+    "pvtr-checklist-evaluation.json": "e22efa3ba90d665e80f82be479fb2376bfc8e9884989f8a81f5c229fc133b4a7",
+    "pvtr-parity.json": "636e02bc3cd5c54d98549fac16dc9b322f6daf4038113bf6500b32400fbd2320",
+    "pvtr-parity-scenarios.json": "817759f2bd7721c773f2a3934dd9064016b08795a6c17b0acbeb675ad411fb07",
+    "gemara-reviews-TakashiNinjouji.json": "04671cd81c49e30c27dbd7cde2812d48479b47037c7b671935dff0942f9644ff"
+  },
+  "technical": [
+    {
+      "id": "reuse",
+      "exit": 0
+    },
+    {
+      "id": "build",
+      "exit": 0
+    },
+    {
+      "id": "sbom",
+      "exit": 0
+    },
+    {
+      "id": "license",
+      "exit": 0
+    },
+    {
+      "id": "audit",
+      "exit": 0
+    },
+    {
+      "id": "binary",
+      "exit": 0
+    },
+    {
+      "id": "supply",
+      "exit": 0
+    },
+    {
+      "id": "monitor",
+      "exit": 0
+    }
+  ],
+  "advisoryDatabaseCommit": "3231c6234257742c4c9db43aa07cf9eaad7f9279",
+  "checklist": {
+    "technicalResult": "Passed",
+    "coverage": {
+      "5230": {
+        "Failed": 0,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 33
+      },
+      "18974": {
+        "Failed": 0,
+        "Unknown": 0,
+        "Needs Review": 1,
+        "Passed": 34
+      }
+    },
+    "pending": 2,
+    "status": "NOT_DECLARED"
+  },
+  "attestation": {
+    "signerWorkflow": "TakashiNinjouji/selfcert-example/.github/workflows/ci.yml",
+    "predicateType": "https://github.com/TakashiNinjouji/selfcert-example/predicates/self-assessment/v1",
+    "subjects": [
+      "gemara-checklist-evaluation.json",
+      "readiness.json",
+      "selfcert.cdxa.json",
+      "gemara-policy.json",
+      "gemara-technical-checks.json",
+      "gemara-technical-evaluation.json",
+      "gemara-project-checks.json",
+      "pvtr-checklist-evaluation.json",
+      "pvtr-parity.json",
+      "pvtr-parity-scenarios.json",
+      "gemara-reviews-TakashiNinjouji.json"
+    ],
+    "copies": "records/monitor/20261230T234522Z-29f3a171a179/"
+  }
+}
